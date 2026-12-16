@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 町の花屋 花束の注文カード（画面の見本）</title>
+<style>
+  :root {
+    /* 色の組（色の組.md の 3「きりっと・誌面」） */
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --ink: #191713;
+    --sub: #5d594f;
+    --main: #191713;
+    --on-main: #faf9f5;
+    --accent: #c53d22;
+
+    --line: rgba(25, 23, 19, .13);
+    --radius: 8px;
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: var(--s1) var(--s2);
+    background: var(--ink); color: var(--bg);
+    font-size: 14px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: var(--s3) var(--s2) var(--s6); }
+  .mise { padding-bottom: var(--s2); }
+  .mise h1 { font-size: 22px; line-height: 1.4; letter-spacing: .03em; }
+  .mise p { color: var(--sub); font-size: 14px; }
+  h2 { font-size: 18px; line-height: 1.4; margin-bottom: var(--s2); }
+  .block { margin-top: var(--s4); }
+  .note { color: var(--sub); font-size: 14px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .tabs { display: flex; gap: var(--s3); border-bottom: 1px solid var(--line); margin-bottom: var(--s3); }
+  .tab {
+    appearance: none; background: none; border: 0; padding: var(--s1) 0; margin-bottom: -1px;
+    font: inherit; font-weight: 700; color: var(--sub); cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--main); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 12px 24px; border-radius: var(--radius);
+    border: 1px solid var(--main); background: var(--main); color: var(--on-main);
+    font: inherit; font-weight: 700; line-height: 1.4; cursor: pointer; text-decoration: none;
+  }
+  .btn-block { display: flex; width: 100%; }
+  .tab:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .list > li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2);
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .list .side { color: var(--sub); font-size: 14px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s2) var(--s3); }
+
+  .field { display: block; margin-bottom: var(--s3); }
+  .label { display: block; font-size: 14px; font-weight: 700; margin-bottom: var(--s1); }
+  .input {
+    display: block; width: 100%; min-height: 48px; padding: 12px 16px;
+    border: 1px solid var(--sub); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* この見本だけの部品 */
+  .kekka { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .kekka li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .kekka .mei { display: flex; justify-content: space-between; gap: var(--s2); font-weight: 700; word-break: auto-phrase; }
+  .kekka .toki { font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .kekka .naiyou { display: block; color: var(--accent); font-size: 14px; font-weight: 700; }
+  .kotae { margin-top: var(--s2); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<div class="wrap">
+  <header class="mise">
+    <h1>花束の注文カード</h1>
+    <p>見本用 町の花屋（店主が見る画面）</p>
+  </header>
+
+  <nav class="tabs" aria-label="画面の切り替え">
+    <button type="button" class="tab" data-go="今日の制作カード" aria-current="page">今日の制作カード</button>
+    <button type="button" class="tab" data-go="注文を書く">注文を書く</button>
+  </nav>
+
+  <main>
+    <section data-screen="今日の制作カード">
+      <h2>受け取りの時間順</h2>
+      <ul class="kekka" id="kekka">
+        <li><span class="mei"><span>11:00 受け取り 誕生日</span><span class="toki num">Aさま</span></span><span class="naiyou">予算 5,000円・黄色系</span></li>
+        <li><span class="mei"><span>15:30 受け取り お見舞い</span><span class="toki num">Bさま</span></span><span class="naiyou">予算 3,000円・淡いピンク</span></li>
+      </ul>
+    </section>
+
+    <section data-screen="注文を書く" hidden>
+      <label class="field"><span class="label">使い道</span><input autocomplete="off" class="input" id="youto" type="text" value="誕生日"></label>
+      <label class="field"><span class="label">予算</span><input autocomplete="off" class="input" id="yosan" type="text" value="5,000円"></label>
+      <label class="field"><span class="label">色の希望</span><input autocomplete="off" class="input" id="iro" type="text" value="黄色系"></label>
+      <label class="field"><span class="label">受け取りの時間</span><input autocomplete="off" class="input" id="jikan" type="text" value="11:00"></label>
+      <button type="button" class="btn btn-block" id="kaku">この注文をカードにする</button>
+      <p class="note kotae" id="kotae" aria-live="polite">押すと、「今日の制作カード」に入ります（見本なので、閉じると消えます）。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    if (e.target.closest('#kaku')) {
+      var youto = document.getElementById('youto').value.trim();
+      var yosan = document.getElementById('yosan').value.trim();
+      var iro = document.getElementById('iro').value.trim();
+      var jikan = document.getElementById('jikan').value.trim();
+      var kotae = document.getElementById('kotae');
+      if (!youto || !jikan) { kotae.textContent = '使い道と受け取りの時間を入れてください。'; return; }
+      var li = document.createElement('li');
+      var m = document.createElement('span'); m.className = 'mei';
+      var a = document.createElement('span'); a.textContent = jikan + ' 受け取り ' + youto;
+      var tk = document.createElement('span'); tk.className = 'toki num'; tk.textContent = '新しい注文';
+      m.appendChild(a); m.appendChild(tk); li.appendChild(m);
+      var n = document.createElement('span'); n.className = 'naiyou';
+      n.textContent = [yosan ? '予算 ' + yosan : '', iro].filter(Boolean).join('・');
+      if (n.textContent) { li.appendChild(n); }
+      document.getElementById('kekka').appendChild(li);
+      kotae.textContent = 'カードにしました。「今日の制作カード」に出ます（見本なので、閉じると消えます）。';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 はるドッグスクール おうち練習ふり返り帳（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：犬のしつけ教室の上質＝生成りのキャンバス・深い藍の帆布・革のリードのキャメル・真鍮の金具（設計書 §5.1） */
+    --bg: #f5f1e8;
+    --surface: #fffdf8;
+    --ink: #222a33;
+    --sub: #5b636b;
+    --main: #1f2d3d;
+    --on-main: #f8f4ea;
+    --accent: #8a4f22;
+    --gold: #b0905c;
+    --gold-hi: #d8bd86;
+    --gold-ink: #725c32;
+    --rose: #d9d2c2;
+    --lacquer: #141c26;
+
+    --radius: 16px;
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 6px var(--s2);
+    background: #141c26; color: var(--bg);
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase;
+  }
+
+  /* 上の面：深い藍の帆布に真鍮の額縁と柴犬 */
+  .mise {
+    position: relative; overflow: hidden;
+    background: var(--main); color: var(--on-main);
+    padding: 13px 24px 11px; min-height: 128px;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 2px 4px rgba(14, 22, 32, .2), 0 12px 28px rgba(14, 22, 32, .24);
+  }
+  .mise::after {
+    content: ""; position: absolute; inset: 9px; pointer-events: none;
+    border: 1px solid rgba(216, 189, 134, .45); border-radius: 4px 4px 22px 22px;
+  }
+  .mise .gaku {
+    position: absolute; right: 18px; bottom: 14px; width: 114px; height: 114px;
+    border-radius: 57px 57px 10px 10px; background: var(--bg);
+    border: 1px solid var(--gold-hi);
+    box-shadow: 0 0 0 4px var(--main), 0 0 0 5px rgba(216, 189, 134, .55), 0 10px 22px rgba(8, 14, 22, .38);
+  }
+  .mise .gaku svg { display: block; width: 100%; height: 100%; }
+  .mise .yago { font-family: var(--serif); color: var(--gold-hi); font-size: 12px; letter-spacing: .36em; }
+  .mise .yago::after { content: ""; display: block; width: 28px; height: 1px; background: var(--gold-hi); margin-top: 6px; opacity: .8; }
+  .mise h1 { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.3; letter-spacing: .1em; margin-top: 6px; }
+  .mise p { position: relative; color: var(--rose); font-size: 12px; letter-spacing: .04em; margin-top: 6px; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px var(--s6); }
+
+  .tabs { display: flex; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; margin: 10px 0 6px;
+          box-shadow: 0 0 0 1px rgba(176, 144, 92, .35), 0 4px 12px rgba(34, 42, 51, .06); }
+  .tab {
+    appearance: none; flex: 1; border: 0; background: none; padding: 6px 0; border-radius: 999px;
+    font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--sub); cursor: pointer;
+  }
+  .tab[aria-current="page"] { background: var(--main); color: var(--on-main); box-shadow: 0 1px 2px rgba(14, 22, 32, .2), 0 4px 10px rgba(14, 22, 32, .18); }
+
+  .kyou { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .kyou h2 { font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: .12em; }
+  .kyou .ken { color: var(--gold-ink); font-family: var(--serif); font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .kekka { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .kekka li {
+    position: relative; background: var(--surface); border-radius: var(--radius);
+    padding: 7px 16px 7px 20px;
+    box-shadow: 0 1px 2px rgba(34, 42, 51, .06), 0 10px 24px rgba(34, 42, 51, .08);
+  }
+  .kekka li::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gold); }
+  .kekka li::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(176, 144, 92, .22); border-radius: 12px; pointer-events: none; }
+  .kekka .mei { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; }
+  .kekka .kou { font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: .03em; }
+  .kekka .sama { color: var(--sub); font-family: var(--serif); font-size: 13px; white-space: nowrap; }
+  .kekka .komari { display: flex; align-items: center; gap: 8px; margin-top: 0; line-height: 1.5; color: var(--accent); font-size: 14px; font-weight: 700; }
+  .kekka .renshu { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
+  .ashi { flex: none; width: 14px; height: 14px; }
+
+  .note { color: var(--sub); font-size: 13px; }
+  .field { display: block; margin-bottom: 14px; }
+  .label { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--gold-ink); margin-bottom: 6px; }
+  .input {
+    display: block; width: 100%; min-height: 48px; padding: 12px 16px;
+    border: 1px solid rgba(176, 144, 92, .45); border-radius: 12px;
+    background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .btn {
+    display: flex; width: 100%; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 24px; border-radius: 999px; border: 0;
+    background: var(--main); color: var(--on-main);
+    font: inherit; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(216, 189, 134, .6) inset, 0 6px 16px rgba(14, 22, 32, .2);
+  }
+  .tab:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .kotae { margin-top: 12px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<header class="mise">
+  <div class="gaku" aria-hidden="true">
+    <svg viewBox="0,0,128,128" xmlns="http://www.w3.org/2000/svg">
+      <!-- 足あと（真鍮色） -->
+      <g fill="#e3cfa6"><ellipse cx="16" cy="27" rx="3.2" ry="2.6"/><circle cx="12.8" cy="22.4" r="1.2"/><circle cx="14.9" cy="20.8" r="1.2"/><circle cx="17.3" cy="20.8" r="1.2"/><circle cx="19.3" cy="22.5" r="1.2"/><ellipse cx="30" cy="18" rx="3.2" ry="2.6"/><circle cx="26.8" cy="13.4" r="1.2"/><circle cx="28.9" cy="11.8" r="1.2"/><circle cx="31.3" cy="11.8" r="1.2"/><circle cx="33.3" cy="13.5" r="1.2"/></g>
+      <!-- 床の影 -->
+      <ellipse cx="64" cy="117" rx="36" ry="4" fill="#ddd6c8"/>
+      <!-- 革のリード（キャメル）と真鍮の金具 -->
+      <path d="M64,82 C80,92,100,88,108,70 C113,58,110,44,102,36" stroke="#8a4f22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="101" cy="33" rx="5" ry="7" stroke="#8a4f22" stroke-width="2.4" fill="none"/>
+      <!-- しっぽ（巻き尾） -->
+      <path d="M84,100 C100,98,106,82,98,74 C91,68,84,76,90,82 C93,85,97,82,95,79" stroke="#c8783a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M90,80 C92,82,95,81,95,79" stroke="#f6ead6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- 後ろ足 -->
+      <ellipse cx="44" cy="109" rx="10" ry="7.5" fill="#b86a30"/>
+      <ellipse cx="84" cy="109" rx="10" ry="7.5" fill="#b86a30"/>
+      <!-- 胴 -->
+      <path d="M42,114 C38,98,42,82,52,73 L76,73 C86,82,90,98,86,114 Z" fill="#c8783a"/>
+      <path d="M52,75 C50,90,54,103,64,109 C74,103,78,90,76,75 Z" fill="#f6ead6"/>
+      <!-- 前足 -->
+      <rect x="52" y="96" width="9" height="20" rx="4.5" fill="#f6ead6"/>
+      <rect x="67" y="96" width="9" height="20" rx="4.5" fill="#f6ead6"/>
+      <path d="M53,113 L60,113 M68,113 L75,113" stroke="#d9c7a8" stroke-width="0.8"/>
+      <!-- 耳 -->
+      <path d="M45,46 L43,21 L59,34 Z" fill="#c8783a"/>
+      <path d="M83,46 L85,21 L69,34 Z" fill="#c8783a"/>
+      <path d="M47,41 L46.5,27 L55,35 Z" fill="#e9b98d"/>
+      <path d="M81,41 L81.5,27 L73,35 Z" fill="#e9b98d"/>
+      <!-- 頭 -->
+      <path d="M42,56 C40,42,48,31,64,31 C80,31,88,42,86,56 C86,68,76,76,64,76 C52,76,42,68,42,56 Z" fill="#c8783a"/>
+      <path d="M48,59 C48,68,56,75,64,75 C72,75,80,68,80,59 C75,54,69,55,64,60 C59,55,53,54,48,59 Z" fill="#f6ead6"/>
+      <circle cx="55" cy="46.5" r="2.3" fill="#f6ead6"/>
+      <circle cx="73" cy="46.5" r="2.3" fill="#f6ead6"/>
+      <!-- 目・鼻・口 -->
+      <ellipse cx="56" cy="52.5" rx="2.5" ry="2.9" fill="#2a1d18"/>
+      <ellipse cx="72" cy="52.5" rx="2.5" ry="2.9" fill="#2a1d18"/>
+      <circle cx="56.9" cy="51.4" r="0.8" fill="#fffdf8"/>
+      <circle cx="72.9" cy="51.4" r="0.8" fill="#fffdf8"/>
+      <path d="M60,61 C60,58.8,68,58.8,68,61 C68,63.6,64,65,64,65 C64,65,60,63.6,60,61 Z" fill="#2a1d18"/>
+      <path d="M64,65 C64,68,61.5,69.2,59.5,68.2 M64,65 C64,68,66.5,69.2,68.5,68.2" stroke="#2a1d18" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <!-- 赤い首輪と真鍮の鑑札 -->
+      <path d="M47,72 C56,78,72,78,81,72 L81,76.5 C72,82.5,56,82.5,47,76.5 Z" fill="#9a3a32"/>
+      <circle cx="64" cy="82" r="3.4" fill="#b0905c"/>
+      <circle cx="64" cy="82" r="1.6" fill="#d8bd86"/>
+    </svg>
+  </div>
+  <p class="yago">HARU DOG SCHOOL</p>
+  <h1>おうち練習<br>ふり返り帳</h1>
+  <p>見本用 はるドッグスクール</p>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="画面の切り替え">
+    <button type="button" class="tab" data-go="レッスン前に見る" aria-current="page">レッスン前に見る</button>
+    <button type="button" class="tab" data-go="練習を書く">練習を書く</button>
+  </nav>
+
+  <main>
+    <section data-screen="レッスン前に見る">
+      <div class="kyou"><h2>今日のワンちゃんの練習</h2><span class="ken num">本日 2頭</span></div>
+      <ul class="kekka" id="kekka">
+        <li><span class="mei"><span class="kou">マテ（5秒） 今週12回</span><span class="sama">こむぎ</span></span><span class="komari"><svg class="ashi" viewBox="0,0,14,14" aria-hidden="true"><g fill="#8a4f22"><ellipse cx="7" cy="9.5" rx="3.4" ry="2.8"/><circle cx="3" cy="5.2" r="1.4"/><circle cx="5.6" cy="3.2" r="1.4"/><circle cx="8.4" cy="3.2" r="1.4"/><circle cx="11" cy="5.2" r="1.4"/></g></svg><span>チャイムで吠えてしまう</span></span><span class="renshu">飼い主さんより：玄関の前だとマテが続かない</span></li>
+        <li><span class="mei"><span class="kou">オイデ 今週8回</span><span class="sama">ラテ</span></span><span class="komari"><svg class="ashi" viewBox="0,0,14,14" aria-hidden="true"><g fill="#8a4f22"><ellipse cx="7" cy="9.5" rx="3.4" ry="2.8"/><circle cx="3" cy="5.2" r="1.4"/><circle cx="5.6" cy="3.2" r="1.4"/><circle cx="8.4" cy="3.2" r="1.4"/><circle cx="11" cy="5.2" r="1.4"/></g></svg><span>公園だと戻ってこない</span></span><span class="renshu">飼い主さんより：家の中ではできる</span></li>
+      </ul>
+    </section>
+
+    <section data-screen="練習を書く" hidden>
+      <label class="field"><span class="label">ワンちゃん</span><input autocomplete="off" class="input" id="inu" type="text" value="こむぎ"></label>
+      <label class="field"><span class="label">練習の項目（トレーナーが決めた物）</span><input autocomplete="off" class="input" id="kou" type="text" value="マテ（5秒）"></label>
+      <label class="field"><span class="label">今週の回数</span><input autocomplete="off" class="input" id="kai" type="text" inputmode="numeric" value="12"></label>
+      <label class="field"><span class="label">困った事</span><input autocomplete="off" class="input" id="komari" type="text" value="チャイムで吠えてしまう"></label>
+      <button type="button" class="btn" id="kaku">この記録を残す</button>
+      <p class="note kotae" id="kotae" aria-live="polite">押すと、「レッスン前に見る」に入ります（見本なので、閉じると消えます）。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    if (e.target.closest('#kaku')) {
+      var inu = document.getElementById('inu').value.trim();
+      var kou = document.getElementById('kou').value.trim();
+      var kai = document.getElementById('kai').value.trim();
+      var komari = document.getElementById('komari').value.trim();
+      var kotae = document.getElementById('kotae');
+      if (!kou || !kai) { kotae.textContent = '練習の項目と回数を入れてください。'; return; }
+      var li = document.createElement('li');
+      var m = document.createElement('span'); m.className = 'mei';
+      var a = document.createElement('span'); a.className = 'kou'; a.textContent = kou + ' 今週' + kai + '回';
+      var s = document.createElement('span'); s.className = 'sama'; s.textContent = inu || 'ワンちゃん';
+      m.appendChild(a); m.appendChild(s); li.appendChild(m);
+      if (komari) { var k = document.createElement('span'); k.className = 'komari'; k.textContent = komari; li.appendChild(k); }
+      document.getElementById('kekka').appendChild(li);
+      kotae.textContent = '残しました。「レッスン前に見る」に出ます（見本なので、閉じると消えます）。';
+    }
+  });
+})();
+</script>
+</body>
+</html>

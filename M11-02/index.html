@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 くら酒店 樽の回収控え（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：町の酒屋の上質＝生成りの和紙・藍の前掛け・杉玉の緑・銀の樽・金の細線（設計書 §5.1） */
+    --bg: #f6f2ea;
+    --surface: #fffdf8;
+    --ink: #1f2530;
+    --sub: #575f6b;
+    --main: #1c2a45;
+    --on-main: #f7f3ea;
+    --accent: #3f5a2e;
+    --gold: #b0905c;
+    --gold-hi: #d8bd86;
+    --gold-ink: #6f5a31;
+    --rose: #d6d0c2;
+
+    --radius: 16px;
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 6px var(--s2);
+    background: #121b2e; color: var(--bg);
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase;
+  }
+
+  /* 上の面：藍の前掛けの地に金の額縁、杉玉と銀の樽 */
+  .mise {
+    position: relative; overflow: hidden;
+    background: var(--main); color: var(--on-main);
+    padding: 13px 24px 11px; min-height: 128px;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 2px 4px rgba(12, 20, 36, .2), 0 12px 28px rgba(12, 20, 36, .24);
+  }
+  .mise::after {
+    content: ""; position: absolute; inset: 9px; pointer-events: none;
+    border: 1px solid rgba(216, 189, 134, .45); border-radius: 4px 4px 22px 22px;
+  }
+  .mise .gaku {
+    position: absolute; right: 18px; bottom: 14px; width: 114px; height: 114px;
+    border-radius: 57px 57px 10px 10px; background: var(--bg);
+    border: 1px solid var(--gold-hi);
+    box-shadow: 0 0 0 4px var(--main), 0 0 0 5px rgba(216, 189, 134, .55), 0 10px 22px rgba(8, 14, 26, .38);
+  }
+  .mise .gaku svg { display: block; width: 100%; height: 100%; }
+  .mise .yago { font-family: var(--serif); color: var(--gold-hi); font-size: 12px; letter-spacing: .36em; }
+  .mise .yago::after { content: ""; display: block; width: 28px; height: 1px; background: var(--gold-hi); margin-top: 6px; opacity: .8; }
+  .mise h1 { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.3; letter-spacing: .1em; margin-top: 6px; }
+  .mise p { position: relative; color: var(--rose); font-size: 12px; letter-spacing: .04em; margin-top: 6px; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px var(--s6); }
+
+  .tabs { display: flex; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px; margin: 10px 0 6px;
+          box-shadow: 0 0 0 1px rgba(176, 144, 92, .35), 0 4px 12px rgba(31, 37, 48, .06); }
+  .tab {
+    appearance: none; flex: 1; border: 0; background: none; padding: 6px 0; border-radius: 999px;
+    font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--sub); cursor: pointer;
+  }
+  .tab[aria-current="page"] { background: var(--main); color: var(--on-main); box-shadow: 0 1px 2px rgba(12, 20, 36, .2), 0 4px 10px rgba(12, 20, 36, .18); }
+
+  .kyou { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .kyou h2 { font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: .12em; }
+  .kyou .ken { color: var(--gold-ink); font-family: var(--serif); font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .kekka { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .kekka li {
+    position: relative; background: var(--surface); border-radius: var(--radius);
+    padding: 7px 16px 7px 20px;
+    box-shadow: 0 1px 2px rgba(31, 37, 48, .06), 0 10px 24px rgba(31, 37, 48, .08);
+  }
+  .kekka li::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gold); }
+  .kekka li::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(176, 144, 92, .22); border-radius: 12px; pointer-events: none; }
+  .kekka .kou { display: block; font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: .03em; }
+  .kekka .uchi { display: flex; align-items: center; gap: 8px; line-height: 1.5; color: var(--accent); font-size: 14px; font-weight: 700; }
+  .kekka .hi { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
+  .taru { flex: none; width: 12px; height: 14px; }
+
+  .note { color: var(--sub); font-size: 13px; }
+  .field { display: block; margin-bottom: 14px; }
+  .label { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--gold-ink); margin-bottom: 6px; }
+  .input {
+    display: block; width: 100%; min-height: 48px; padding: 12px 16px;
+    border: 1px solid rgba(176, 144, 92, .45); border-radius: 12px;
+    background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .btn {
+    display: flex; width: 100%; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 24px; border-radius: 999px; border: 0;
+    background: var(--main); color: var(--on-main);
+    font: inherit; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(216, 189, 134, .6) inset, 0 6px 16px rgba(12, 20, 36, .2);
+  }
+  .tab:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .kotae { margin-top: 12px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<header class="mise">
+  <div class="gaku" aria-hidden="true">
+    <svg viewBox="0,0,128,128" xmlns="http://www.w3.org/2000/svg">
+      <!-- 吊り縄 -->
+      <path d="M40,0 L40,10" stroke="#8a6a3a" stroke-width="2"/>
+      <!-- 杉玉（緑の葉の玉） -->
+      <circle cx="40" cy="30" r="20" fill="#3f5a2e"/>
+      <g fill="#56763f"><circle cx="31" cy="22" r="6"/><circle cx="44" cy="18" r="6"/><circle cx="52" cy="28" r="6"/><circle cx="34" cy="36" r="6"/><circle cx="47" cy="40" r="5"/><circle cx="26" cy="31" r="5"/></g>
+      <g fill="#6f8f52"><circle cx="35" cy="19" r="3"/><circle cx="48" cy="24" r="3"/><circle cx="30" cy="29" r="3"/><circle cx="41" cy="33" r="3"/><circle cx="50" cy="35" r="2.6"/></g>
+      <path d="M33,12 C38,10,44,10,48,13" stroke="#c9b07a" stroke-width="1.4" fill="none"/>
+      <!-- 床の影 -->
+      <ellipse cx="78" cy="118" rx="34" ry="4" fill="#ddd6c8"/>
+      <!-- 銀の樽（胴） -->
+      <path d="M52,62 C50,80,50,98,52,116 L104,116 C106,98,106,80,104,62 Z" fill="#c5ccd3"/>
+      <path d="M58,62 C56,80,56,98,58,116 L66,116 C64,98,64,80,66,62 Z" fill="#e6ebef"/>
+      <path d="M94,62 C96,80,96,98,94,116 L100,116 C102,98,102,80,100,62 Z" fill="#a9b2bb"/>
+      <!-- 樽の上の縁と口金 -->
+      <ellipse cx="78" cy="62" rx="26" ry="5" fill="#dfe4e8" stroke="#9aa3ac" stroke-width="1"/>
+      <rect x="72" y="52" width="12" height="9" rx="2" fill="#8f99a3"/>
+      <rect x="70" y="50" width="16" height="4" rx="2" fill="#b0905c"/>
+      <!-- 補強の帯 -->
+      <path d="M51,78 C68,82,88,82,105,78" stroke="#9aa3ac" stroke-width="2.4" fill="none"/>
+      <path d="M51,100 C68,104,88,104,105,100" stroke="#9aa3ac" stroke-width="2.4" fill="none"/>
+      <!-- 取っ手の穴 -->
+      <rect x="64" y="66" width="10" height="4" rx="2" fill="#7d8790"/>
+      <rect x="84" y="66" width="10" height="4" rx="2" fill="#7d8790"/>
+      <!-- 金の細線の札 -->
+      <rect x="70" y="86" width="16" height="9" rx="1.5" fill="#f6f2ea" stroke="#b0905c" stroke-width="1"/>
+      <!-- 一升瓶 -->
+      <path d="M18,116 L18,78 C18,72,22,68,22,62 L22,52 L28,52 L28,62 C28,68,32,72,32,78 L32,116 Z" fill="#2f4a3c"/>
+      <rect x="21" y="48" width="8" height="5" rx="1" fill="#b0905c"/>
+      <rect x="19" y="86" width="12" height="16" rx="1" fill="#f6f2ea"/>
+      <path d="M22,90 L28,90 M22,94 L28,94 M22,98 L26,98" stroke="#1c2a45" stroke-width="1"/>
+    </svg>
+  </div>
+  <p class="yago">KURA SAKETEN</p>
+  <h1>樽の<br>回収控え</h1>
+  <p>見本用 くら酒店</p>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="画面の切り替え">
+    <button type="button" class="tab" data-go="残りを見る" aria-current="page">残りを見る</button>
+    <button type="button" class="tab" data-go="納品・回収を書く">納品・回収を書く</button>
+  </nav>
+
+  <main>
+    <section data-screen="残りを見る">
+      <div class="kyou"><h2>まだ戻っていない樽</h2><span class="ken num">合わせて 4本</span></div>
+      <ul class="kekka" id="kekka">
+        <li><span class="kou">居酒屋みなと 樽の残り3本</span><span class="uchi"><svg class="taru" viewBox="0,0,12,14" aria-hidden="true"><path d="M1,2 C0.5,6,0.5,8,1,12 L11,12 C11.5,8,11.5,6,11,2 Z" fill="#3f5a2e"/><path d="M1,5 L11,5 M1,9 L11,9" stroke="#f6f2ea" stroke-width="1"/></svg><span>納品5本・回収2本</span></span><span class="hi">最後の配達：12月17日（木）</span></li>
+        <li><span class="kou">焼き鳥とりよし 樽の残り1本</span><span class="uchi"><svg class="taru" viewBox="0,0,12,14" aria-hidden="true"><path d="M1,2 C0.5,6,0.5,8,1,12 L11,12 C11.5,8,11.5,6,11,2 Z" fill="#3f5a2e"/><path d="M1,5 L11,5 M1,9 L11,9" stroke="#f6f2ea" stroke-width="1"/></svg><span>納品3本・回収2本</span></span><span class="hi">最後の配達：12月16日（水）</span></li>
+      </ul>
+    </section>
+
+    <section data-screen="納品・回収を書く" hidden>
+      <label class="field"><span class="label">お店</span><input autocomplete="off" class="input" id="mise" type="text" value="居酒屋みなと"></label>
+      <label class="field"><span class="label">納品した樽（本）</span><input autocomplete="off" class="input" id="nou" type="text" inputmode="numeric" value="2"></label>
+      <label class="field"><span class="label">回収した樽（本）</span><input autocomplete="off" class="input" id="kai" type="text" inputmode="numeric" value="1"></label>
+      <button type="button" class="btn" id="kaku">この配達を書き残す</button>
+      <p class="note kotae" id="kotae" aria-live="polite">押すと、「残りを見る」に入ります（見本なので、閉じると消えます）。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  function seisu(v) { var n = parseInt(v, 10); return (isNaN(n) || n < 0) ? null : n; }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    if (e.target.closest('#kaku')) {
+      var mise = document.getElementById('mise').value.trim();
+      var nou = seisu(document.getElementById('nou').value.trim());
+      var kai = seisu(document.getElementById('kai').value.trim());
+      var kotae = document.getElementById('kotae');
+      if (!mise || nou === null || kai === null) { kotae.textContent = 'お店と、納品・回収の本数（0以上の数）を入れてください。'; return; }
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.className = 'kou'; a.textContent = mise + ' 今日の配達';
+      var u = document.createElement('span'); u.className = 'uchi'; u.textContent = '納品' + nou + '本・回収' + kai + '本';
+      li.appendChild(a); li.appendChild(u);
+      document.getElementById('kekka').appendChild(li);
+      kotae.textContent = '書き残しました。「残りを見る」に出ます（見本なので、閉じると消えます）。';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 みどり荘 退去後の準備板（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：上質な賃貸＝生成りの漆喰・墨色の青灰・真鍮の金・植栽の緑・素焼きの赤（設計書 §5.1） */
+    --bg: #f5f1ea;
+    --surface: #fffdf9;
+    --ink: #1e232b;
+    --sub: #545b66;
+    --main: #27313d;
+    --on-main: #f6f1e7;
+    --accent: #2f5e45;
+    --wait: #8e4326;
+    --gold: #b08d57;
+    --gold-hi: #dcc18c;
+    --gold-ink: #6b5530;
+    --rose: #d9d2c4;
+
+    --radius: 16px;
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  /* PC の画面を縮めて見せるので、字は大きめ（一番小さい字 30px 前後） */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 32px; line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  h1, h2, p, ul { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 6px var(--s2);
+    background: #161c24; color: var(--bg);
+    font-size: 32px; line-height: 1.4; text-align: center;
+  }
+
+  .dan { display: grid; grid-template-columns: 400px 1fr; gap: 36px; padding: 24px 36px 32px 0; }
+
+  /* 左の面：墨色の青灰に真鍮の額縁、白い漆喰のアパートと鍵 */
+  .mise {
+    position: relative; overflow: hidden;
+    background: var(--main); color: var(--on-main);
+    padding: 30px 32px 28px 40px; min-height: 690px;
+    border-radius: 0 32px 32px 0;
+    box-shadow: 0 2px 4px rgba(16, 22, 30, .2), 0 14px 32px rgba(16, 22, 30, .26);
+  }
+  .mise::after {
+    content: ""; position: absolute; inset: 12px 12px 12px 0; pointer-events: none;
+    border: 1px solid rgba(220, 193, 140, .45); border-left: 0; border-radius: 0 24px 24px 0;
+  }
+  .mise .yago { font-family: var(--serif); color: var(--gold-hi); font-size: 32px; letter-spacing: .3em; }
+  .mise .yago::after { content: ""; display: block; width: 44px; height: 1px; background: var(--gold-hi); margin-top: 10px; opacity: .8; }
+  .mise h1 { font-family: var(--serif); font-weight: 600; font-size: 52px; line-height: 1.3; letter-spacing: .1em; margin-top: 14px; }
+  .mise .mei { color: var(--rose); font-size: 32px; letter-spacing: .04em; margin-top: 10px; }
+  .mise .e {
+    position: absolute; left: 28px; right: 24px; bottom: 22px; height: 330px;
+    border-radius: 170px 170px 14px 14px; background: var(--bg);
+    border: 1px solid var(--gold-hi);
+    box-shadow: 0 0 0 5px var(--main), 0 0 0 6px rgba(220, 193, 140, .55), 0 12px 26px rgba(10, 14, 20, .4);
+    overflow: hidden;
+  }
+  .mise .e svg { display: block; width: 100%; height: 100%; }
+
+  .migi { padding-top: 4px; }
+  .tabs { display: flex; gap: 6px; background: var(--surface); border-radius: 999px; padding: 6px; margin-bottom: 20px;
+          box-shadow: 0 0 0 1px rgba(176, 141, 87, .35), 0 4px 12px rgba(30, 35, 43, .06); }
+  .tab {
+    appearance: none; flex: 1; border: 0; background: none; padding: 8px 0; border-radius: 999px;
+    font: inherit; font-size: 32px; font-weight: 700; letter-spacing: .06em; color: var(--sub); cursor: pointer;
+  }
+  .tab[aria-current="page"] { background: var(--main); color: var(--on-main); box-shadow: 0 1px 2px rgba(16, 22, 30, .2), 0 4px 10px rgba(16, 22, 30, .18); }
+  .tab:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .kyou { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+  .kyou h2 { font-family: var(--serif); font-weight: 600; font-size: 38px; letter-spacing: .1em; }
+  .kyou .ken { color: var(--gold-ink); font-family: var(--serif); font-size: 32px; letter-spacing: .06em; white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .kekka { list-style: none; padding: 0; display: grid; gap: 14px; }
+  .kekka li {
+    position: relative; background: var(--surface); border-radius: var(--radius);
+    padding: 12px 24px 12px 30px;
+    box-shadow: 0 1px 2px rgba(30, 35, 43, .06), 0 10px 24px rgba(30, 35, 43, .08);
+  }
+  .kekka li::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--gold); }
+  .kekka li.naka::before { background: var(--accent); }
+  .kekka li::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(176, 141, 87, .22); border-radius: 12px; pointer-events: none; }
+  .kekka .kou { display: block; font-family: var(--serif); font-weight: 600; font-size: 38px; letter-spacing: .03em; }
+  .kekka .uchi { display: flex; align-items: center; gap: 12px; color: var(--sub); font-size: 32px; line-height: 1.45; }
+  .kekka .wake { color: var(--wait); font-weight: 700; }
+  .kekka li.naka .wake { color: var(--accent); }
+  .maru { flex: none; width: 22px; height: 22px; }
+
+  .field { display: block; margin-bottom: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .label { display: block; font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: .08em; color: var(--gold-ink); margin-bottom: 6px; }
+  .input {
+    display: block; width: 100%; min-height: 72px; padding: 8px 20px;
+    border: 1px solid rgba(176, 141, 87, .55); border-radius: 12px;
+    background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .input:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .btn {
+    display: flex; width: 100%; align-items: center; justify-content: center;
+    min-height: 76px; padding: 12px 24px; border-radius: 999px; border: 0;
+    background: var(--main); color: var(--on-main);
+    font: inherit; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(220, 193, 140, .6) inset, 0 6px 16px rgba(16, 22, 30, .2);
+  }
+  .note { color: var(--sub); font-size: 32px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<div class="dan">
+  <header class="mise">
+    <p class="yago">MIDORI-SO</p>
+    <h1>退去後の<br>準備板</h1>
+    <p class="mei">見本用 みどり荘</p>
+    <div class="e" aria-hidden="true">
+      <svg viewBox="0,0,340,330" xmlns="http://www.w3.org/2000/svg">
+        <!-- 空 -->
+        <rect x="0" y="0" width="340" height="330" fill="#e9eef1"/>
+        <circle cx="270" cy="70" r="26" fill="#f4e6c4"/>
+        <!-- 遠くの木 -->
+        <ellipse cx="34" cy="232" rx="40" ry="62" fill="#5d8065"/>
+        <ellipse cx="22" cy="250" rx="26" ry="40" fill="#4a6d53"/>
+        <ellipse cx="312" cy="238" rx="38" ry="56" fill="#5d8065"/>
+        <!-- 建物：白い漆喰の2階建て -->
+        <rect x="58" y="118" width="226" height="196" fill="#fbf8f2"/>
+        <rect x="58" y="118" width="226" height="196" fill="none" stroke="#c9bfae" stroke-width="1.2"/>
+        <!-- 屋根 -->
+        <path d="M46,120 L170,82 L296,120 Z" fill="#3a4654"/>
+        <path d="M46,120 L296,120" stroke="#b08d57" stroke-width="2"/>
+        <!-- 2階の廊下と手すり -->
+        <rect x="58" y="206" width="226" height="8" fill="#e2dbcf"/>
+        <path d="M58,196 L284,196" stroke="#8a7a62" stroke-width="2"/>
+        <g stroke="#8a7a62" stroke-width="1.4"><path d="M70,196 L70,206"/><path d="M96,196 L96,206"/><path d="M122,196 L122,206"/><path d="M148,196 L148,206"/><path d="M174,196 L174,206"/><path d="M200,196 L200,206"/><path d="M226,196 L226,206"/><path d="M252,196 L252,206"/><path d="M278,196 L278,206"/></g>
+        <!-- 2階の窓と扉（1つだけ灯りの消えた空き部屋） -->
+        <g>
+          <rect x="74" y="140" width="40" height="34" rx="2" fill="#f2d79a"/>
+          <rect x="134" y="138" width="26" height="58" rx="2" fill="#9a6b45"/>
+          <rect x="178" y="140" width="40" height="34" rx="2" fill="#cfd8de"/>
+          <rect x="238" y="138" width="26" height="58" rx="2" fill="#9a6b45"/>
+          <path d="M94,140 L94,174 M74,157 L114,157" stroke="#fbf8f2" stroke-width="2"/>
+          <path d="M198,140 L198,174 M178,157 L218,157" stroke="#fbf8f2" stroke-width="2"/>
+          <circle cx="155" cy="168" r="1.8" fill="#dcc18c"/>
+          <circle cx="259" cy="168" r="1.8" fill="#dcc18c"/>
+        </g>
+        <!-- 1階の窓と扉 -->
+        <g>
+          <rect x="74" y="232" width="40" height="34" rx="2" fill="#f2d79a"/>
+          <rect x="134" y="230" width="26" height="62" rx="2" fill="#9a6b45"/>
+          <rect x="178" y="232" width="40" height="34" rx="2" fill="#f2d79a"/>
+          <rect x="238" y="230" width="26" height="62" rx="2" fill="#9a6b45"/>
+          <path d="M94,232 L94,266 M74,249 L114,249" stroke="#fbf8f2" stroke-width="2"/>
+          <path d="M198,232 L198,266 M178,249 L218,249" stroke="#fbf8f2" stroke-width="2"/>
+          <circle cx="155" cy="262" r="1.8" fill="#dcc18c"/>
+          <circle cx="259" cy="262" r="1.8" fill="#dcc18c"/>
+        </g>
+        <!-- 植え込みと地面 -->
+        <rect x="0" y="300" width="340" height="30" fill="#d9cfbf"/>
+        <g fill="#4a6d53"><ellipse cx="72" cy="300" rx="22" ry="12"/><ellipse cx="112" cy="302" rx="18" ry="10"/><ellipse cx="214" cy="301" rx="20" ry="11"/><ellipse cx="282" cy="300" rx="24" ry="12"/></g>
+        <g fill="#6f9a77"><circle cx="64" cy="295" r="6"/><circle cx="80" cy="293" r="5"/><circle cx="220" cy="294" r="6"/><circle cx="288" cy="293" r="6"/></g>
+        <!-- 手前の鍵と真鍮の札 -->
+        <g>
+          <circle cx="196" cy="248" r="17" fill="#c9a66b" stroke="#8a6a3a" stroke-width="1.6"/>
+          <circle cx="196" cy="248" r="6" fill="#d9cfbf" stroke="#8a6a3a" stroke-width="1.2"/>
+          <rect x="211" y="244" width="56" height="8" rx="2" fill="#c9a66b" stroke="#8a6a3a" stroke-width="1.2"/>
+          <path d="M248,252 L248,261 L254,261 L254,252 M259,252 L259,258 L264,258 L264,252" fill="#c9a66b" stroke="#8a6a3a" stroke-width="1.2"/>
+          <path d="M182,238 C170,228,162,234,160,244" stroke="#8a6a3a" stroke-width="1.6" fill="none"/>
+          <rect x="134" y="242" width="30" height="40" rx="5" fill="#fffdf9" stroke="#b08d57" stroke-width="1.6"/>
+          <circle cx="149" cy="248" r="2.4" fill="#8a6a3a"/>
+          <path d="M140,262 L158,262 M140,270 L154,270" stroke="#27313d" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <div class="migi">
+    <nav class="tabs" aria-label="画面の切り替え">
+      <button type="button" class="tab" data-go="準備の一覧" aria-current="page">準備の一覧</button>
+      <button type="button" class="tab" data-go="作業を書く">作業を書く</button>
+    </nav>
+
+    <main>
+      <section data-screen="準備の一覧">
+        <div class="kyou"><h2>募集開始までの作業</h2><span class="ken num">残り 3つ</span></div>
+        <ul class="kekka" id="kekka">
+          <li class="naka"><span class="kou">203号室 修理 作業中</span><span class="uchi"><svg class="maru" viewBox="0,0,22,22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#2f5e45" stroke-width="2.4"/><path d="M11,2 A9,9,0,0,1,11,20 Z" fill="#2f5e45"/></svg><span>担当 山本工務店・12/19予定 <span class="wake">壁紙の張り替え中</span></span></span></li>
+          <li><span class="kou">203号室 清掃 修理待ち</span><span class="uchi"><svg class="maru" viewBox="0,0,22,22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#b08d57" stroke-width="2.4"/></svg><span>担当 すみれクリーン・12/20予定 <span class="wake">張り替えの後に入る</span></span></span></li>
+          <li><span class="kou">203号室 撮影 清掃待ち</span><span class="uchi"><svg class="maru" viewBox="0,0,22,22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#b08d57" stroke-width="2.4"/></svg><span>担当 大家・12/22予定 <span class="wake">清掃の後に撮る</span></span></span></li>
+        </ul>
+      </section>
+
+      <section data-screen="作業を書く" hidden>
+        <div class="row">
+          <label class="field"><span class="label">部屋</span><input autocomplete="off" class="input" id="heya" type="text" value="203号室"></label>
+          <label class="field"><span class="label">作業</span><input autocomplete="off" class="input" id="sagyo" type="text" value="鍵の交換"></label>
+        </div>
+        <div class="row">
+          <label class="field"><span class="label">担当</span><input autocomplete="off" class="input" id="tanto" type="text" value="あおば鍵店"></label>
+          <label class="field"><span class="label">予定日</span><input autocomplete="off" class="input" id="yotei" type="text" value="12/21"></label>
+        </div>
+        <label class="field"><span class="label">待っている理由（あれば）</span><input autocomplete="off" class="input" id="wake" type="text" value="入居が決まってから"></label>
+        <button type="button" class="btn" id="kaku">この作業を書き残す</button>
+        <p class="note" id="kotae" aria-live="polite">押すと「準備の一覧」に入ります（見本なので、閉じると消えます）。</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  function v(id) { return document.getElementById(id).value.trim(); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    if (e.target.closest('#kaku')) {
+      var kotae = document.getElementById('kotae');
+      if (!v('heya') || !v('sagyo') || !v('tanto')) { kotae.textContent = '部屋・作業・担当を入れてください。'; return; }
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.className = 'kou'; a.textContent = v('heya') + ' ' + v('sagyo');
+      var u = document.createElement('span'); u.className = 'uchi';
+      u.textContent = '担当 ' + v('tanto') + (v('yotei') ? '・' + v('yotei') + '予定' : '') + (v('wake') ? '　' + v('wake') : '');
+      li.appendChild(a); li.appendChild(u);
+      document.getElementById('kekka').appendChild(li);
+      var n = document.querySelectorAll('#kekka li').length;
+      document.querySelector('.kyou .ken').textContent = '残り ' + n + 'つ';
+      kotae.textContent = '書き残しました。「準備の一覧」に出ます（見本なので、閉じると消えます）。';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,13 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* スマホでは「スマホ版」が既定。「PC版で見る」を押すと ?pc=1 付きで開き直し、PC の幅（1280）で描く（横向きにするとPCの形で触れる） */
+  if (/[?&]pc=1/.test(location.search)) {
+    document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+    document.documentElement.className += ' pc';
+  }
+</script>
 <title>見本用 みどり荘 退去後の準備板（画面の見本）</title>
 <style>
   :root {
@@ -118,10 +125,57 @@
     box-shadow: 0 0 0 1px rgba(220, 193, 140, .6) inset, 0 6px 16px rgba(16, 22, 30, .2);
   }
   .note { color: var(--sub); font-size: 32px; margin-top: 12px; }
+
+  /* 端末の切替（スマホ・タブレットの時だけ出す。PC では出さん＝画面写真は今までどおり） */
+  #kirikae {
+    display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 8px 16px; background: var(--surface); color: var(--sub);
+    border-bottom: 1px solid rgba(176, 141, 87, .35); font-size: 14px; line-height: 1.4;
+  }
+  #kirikae button {
+    appearance: none; border: 1px solid var(--gold); background: var(--main); color: var(--on-main);
+    border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  html.pc #kirikae { font-size: 26px; gap: 20px; padding: 12px 24px; }
+  html.pc #kirikae button { padding: 10px 28px; }
+
+  /* スマホ版（狭い画面）：1列・字はスマホの大きさ */
+  @media (max-width: 1099px) {
+    body { font-size: 16px; line-height: 1.6; }
+    #mihon-obi { font-size: 12px; padding: 6px 12px; }
+    .dan { grid-template-columns: 1fr; gap: 16px; padding: 0 0 32px; }
+    .mise { min-height: 0; padding: 20px 20px 16px; border-radius: 0 0 24px 24px; }
+    .mise::after { inset: 8px; border: 1px solid rgba(220, 193, 140, .45); border-top: 0; border-radius: 0 0 18px 18px; }
+    .mise .yago { font-size: 12px; }
+    .mise .yago::after { width: 32px; margin-top: 6px; }
+    .mise h1 { font-size: 26px; margin-top: 8px; letter-spacing: .08em; }
+    .mise h1 br { display: none; }
+    .mise .mei { font-size: 13px; margin-top: 4px; }
+    .mise .e { position: relative; left: auto; right: auto; bottom: auto; height: 150px; margin-top: 14px; border-radius: 80px 80px 12px 12px; }
+    .mise .e svg { height: 100%; }
+    .migi { padding: 0 16px; }
+    .tabs { margin-bottom: 16px; }
+    .tab { font-size: 15px; padding: 10px 0; }
+    .kyou h2 { font-size: 19px; }
+    .kyou .ken { font-size: 14px; }
+    .kekka { gap: 10px; }
+    .kekka li { padding: 12px 16px 12px 20px; }
+    .kekka li::before { top: 14px; bottom: 14px; }
+    .kekka .kou { font-size: 17px; }
+    .kekka .uchi { font-size: 14px; gap: 8px; align-items: flex-start; }
+    .maru { width: 16px; height: 16px; margin-top: 3px; }
+    .row { gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .label { font-size: 13px; margin-bottom: 4px; }
+    .input { min-height: 48px; padding: 8px 12px; font-size: 16px; }
+    .btn { min-height: 52px; font-size: 16px; }
+    .note { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
 <p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+<div id="kirikae" hidden><span id="kirikae-ima"></span><button type="button" id="kirikae-btn"></button></div>
 
 <div class="dan">
   <header class="mise">
@@ -221,6 +275,22 @@
   </div>
 </div>
 
+<script>
+(function () {
+  /* 切替は手に持つ端末・狭い窓の時だけ出す（PC の広い画面では出さん＝画面写真は今までどおり） */
+  var pc = /[?&]pc=1/.test(location.search);
+  var te = Math.min(screen.width, screen.height) < 900 || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  if (!(pc || te || innerWidth < 1100)) { return; }
+  var bar = document.getElementById('kirikae');
+  document.getElementById('kirikae-ima').textContent = pc ? 'PC版で表示中（横向きにすると見やすいです）' : 'スマホ版で表示中';
+  var b = document.getElementById('kirikae-btn');
+  b.textContent = pc ? 'スマホ版に戻す' : 'PC版で見る';
+  b.addEventListener('click', function () {
+    location.replace(location.pathname + (pc ? '' : '?pc=1'));
+  });
+  bar.hidden = false;
+})();
+</script>
 <script>
 (function () {
   function show(id) {

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* スマホでは「スマホ版」が既定。「PC版で見る」を押すと ?pc=1 付きで開き直し、PC の幅（1280）で描く（横向きにするとPCの形で触れる） */
+  if (/[?&]pc=1/.test(location.search)) {
+    document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1280');
+    document.documentElement.className += ' pc';
+  }
+</script>
+<title>見本用 町の雑貨店 委託の精算ノート（画面の見本）</title>
+<style>
+  :root {
+    /* 色の組（色の組.md の 2「清潔・実用」） */
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --ink: #1b2130;
+    --sub: #5a6274;
+    --main: #3543ad;
+    --on-main: #ffffff;
+    --accent: #1e7f4f;
+
+    --line: rgba(27, 33, 48, .13);
+    --radius: 10px;
+    --s1: 12px; --s2: 20px; --s3: 32px; --s4: 44px; --s5: 64px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+  }
+  /* PC の画面を縮めて見せるので、字は大きめ（一番小さい字 32px） */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 34px; line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  h1, h2, p, ul, table { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 8px var(--s2);
+    background: var(--ink); color: var(--bg);
+    font-size: 32px; line-height: 1.4; text-align: center;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: var(--s2) var(--s3) var(--s4); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
+  .top h1 { font-size: 44px; line-height: 1.3; }
+  .top p { color: var(--sub); font-size: 32px; white-space: nowrap; }
+
+  .tabs { display: flex; gap: var(--s4); border-bottom: 2px solid var(--line); margin: var(--s2) 0 var(--s2); }
+  .tab {
+    appearance: none; background: none; border: 0; padding: 6px 0; margin-bottom: -2px;
+    font: inherit; font-weight: 700; color: var(--sub); cursor: pointer;
+    border-bottom: 4px solid transparent;
+  }
+  .tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--main); }
+  .tab:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 72px; padding: 12px 36px; border-radius: var(--radius);
+    border: 1px solid var(--main); background: var(--main); color: var(--on-main);
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s2); }
+  .label { display: block; font-size: 32px; font-weight: 700; color: var(--sub); }
+  .input {
+    display: block; width: 100%; min-height: 72px; padding: 8px 16px;
+    border: 1px solid var(--sub); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .note { color: var(--sub); font-size: 32px; margin-top: var(--s2); }
+
+  .hyou { width: 100%; border-collapse: collapse; background: var(--surface);
+          border: 1px solid var(--line); border-radius: var(--radius); font-variant-numeric: tabular-nums; }
+  .hyou th, .hyou td { padding: 10px 24px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .hyou th:first-child, .hyou td:first-child { text-align: left; }
+  .hyou thead th { color: var(--sub); font-size: 32px; }
+  .hyou tbody tr:last-child td { border-bottom: 0; }
+  .shiharai { color: var(--accent); font-weight: 700; }
+  .uriage { font-weight: 700; }
+  /* 端末の切替（スマホ・タブレットの時だけ出す。PC では出さん＝画面写真は今までどおり） */
+  #kirikae {
+    display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 8px 16px; background: var(--surface); color: var(--sub);
+    border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.4;
+  }
+  #kirikae button {
+    appearance: none; border: 1px solid var(--main); background: var(--main); color: var(--on-main);
+    border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  html.pc #kirikae { font-size: 26px; gap: 20px; padding: 12px 24px; }
+  html.pc #kirikae button { padding: 10px 28px; }
+
+  /* スマホ版（狭い画面）：1列・字はスマホの大きさ・精算の表は作家ごとのカードに */
+  @media (max-width: 1099px) {
+    body { font-size: 16px; line-height: 1.6; }
+    #mihon-obi { font-size: 12px; padding: 6px 12px; }
+    .wrap { padding: 16px 16px 32px; }
+    .top { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .top h1 { font-size: 24px; }
+    .top p { font-size: 13px; }
+    .tabs { gap: 20px; margin: 16px 0; }
+    .tab { font-size: 15px; padding: 8px 0; }
+    .row { grid-template-columns: 1fr; gap: 12px; }
+    .label { font-size: 13px; margin-bottom: 4px; }
+    .input { min-height: 48px; padding: 8px 12px; font-size: 16px; }
+    .btn { min-height: 52px; width: 100%; font-size: 16px; }
+    .note { font-size: 13px; margin-top: 16px; }
+    .hyou, .hyou tbody { display: block; border: 0; background: none; }
+    .hyou thead { display: none; }
+    .hyou tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 8px; margin-bottom: 12px;
+               background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+    .hyou th, .hyou td { padding: 0; border: 0; white-space: normal; text-align: left; font-size: 15px; }
+    .hyou td:first-child { grid-column: 1 / -1; font-size: 16px; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+    .hyou td[data-l]::before { content: attr(data-l); display: block; color: var(--sub); font-size: 12px; font-weight: 400; }
+    .hyou tbody tr:last-child td:first-child { border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+<div id="kirikae" hidden><span id="kirikae-ima"></span><button type="button" id="kirikae-btn"></button></div>
+
+<div class="wrap">
+  <header class="top">
+    <h1>委託の精算ノート</h1>
+    <p>見本用 町の雑貨店</p>
+  </header>
+
+  <nav class="tabs" aria-label="画面の切り替え">
+    <button type="button" class="tab" data-go="売れた数をつける" aria-current="page">売れた数をつける</button>
+    <button type="button" class="tab" data-go="作家ごとの精算">作家ごとの精算</button>
+  </nav>
+
+  <main>
+    <section data-screen="売れた数をつける">
+      <div class="row">
+        <label><span class="label">作家</span><input class="input" id="sakka" autocomplete="off" value="作家A"></label>
+        <label><span class="label">商品</span><input class="input" id="shohin" autocomplete="off" value="小皿"></label>
+        <label><span class="label">売れた数</span><input class="input" id="kazu" autocomplete="off" type="number" inputmode="numeric" value="3"></label>
+      </div>
+      <p class="note"><button type="button" class="btn" id="tsukeru">つける</button></p>
+      <p class="note" id="kotae" aria-live="polite">月末に「作家ごとの精算」で、決めた手数料の割合で計算した表が出ます。</p>
+    </section>
+
+    <section data-screen="作家ごとの精算" hidden>
+      <table class="hyou">
+        <thead><tr><th>12月分</th><th>返品</th><th>手数料 30%</th><th>お支払い</th></tr></thead>
+        <tbody>
+          <tr><td class="uriage">作家A 売上 18,400円</td><td data-l="返品">0円</td><td data-l="手数料 30%">5,520円</td><td data-l="お支払い" class="shiharai">12,880円</td></tr>
+          <tr><td class="uriage">作家B 売上 9,600円</td><td data-l="返品">1,200円</td><td data-l="手数料 30%">2,520円</td><td data-l="お支払い" class="shiharai">5,880円</td></tr>
+          <tr><td class="uriage">作家C 売上 6,300円</td><td data-l="返品">0円</td><td data-l="手数料 30%">1,890円</td><td data-l="お支払い" class="shiharai">4,410円</td></tr>
+        </tbody>
+      </table>
+      <p class="note">作家さんごとの確認用の表として、そのまま見せられます。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* 切替は手に持つ端末・狭い窓の時だけ出す（PC の広い画面では出さん＝画面写真は今までどおり） */
+  var pc = /[?&]pc=1/.test(location.search);
+  var te = Math.min(screen.width, screen.height) < 900 || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  if (!(pc || te || innerWidth < 1100)) { return; }
+  var bar = document.getElementById('kirikae');
+  document.getElementById('kirikae-ima').textContent = pc ? 'PC版で表示中（横向きにすると見やすいです）' : 'スマホ版で表示中';
+  var b = document.getElementById('kirikae-btn');
+  b.textContent = pc ? 'スマホ版に戻す' : 'PC版で見る';
+  b.addEventListener('click', function () {
+    location.replace(location.pathname + (pc ? '' : '?pc=1'));
+  });
+  bar.hidden = false;
+})();
+</script>
+<script>
+(function () {
+  function show(id) {
+    var s = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== id; }
+    var t = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < t.length; j++) {
+      if (t[j].getAttribute('data-go') === id) { t[j].setAttribute('aria-current', 'page'); }
+      else { t[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); show(g.getAttribute('data-go')); return; }
+    if (e.target.closest('#tsukeru')) {
+      var n = parseInt(document.getElementById('kazu').value, 10);
+      var k = document.getElementById('kotae');
+      if (isNaN(n) || n < 0) { k.textContent = '売れた数は、0以上の数で入れてください。'; return; }
+      k.textContent = document.getElementById('sakka').value + 'の「' + document.getElementById('shohin').value + '」を ' + n + ' 個つけました（見本なので、閉じると消えます）。';
+    }
+  });
+})();
+</script>
+</body>
+</html>

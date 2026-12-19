@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 しろたえクリーニング 洗い戻しの所在メモ（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：洗い立ての麻の白・澄んだ水の青緑・紺の糸・シャンパンゴールドの金具（設計書 §5.1） */
+    --bg: #f4f3ef;
+    --surface: #fffefb;
+    --ink: #17212e;
+    --sub: #56606c;
+    --main: #1e3048;
+    --on-main: #f7f6f2;
+    --accent: #1b6b72;
+    --gold: #b59a68;
+    --gold-ink: #6c5733;
+    --kami: #fbf6ea;
+    --radius: 14px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 6px 16px;
+    background: #121c2a; color: var(--bg);
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase;
+  }
+
+  /* 上の面：明るい作業場の白壁に、銀のレールと透明なカバーの服 */
+  .mise { position: relative; height: 120px; overflow: hidden; background: var(--surface);
+          border-bottom: 1px solid rgba(181, 154, 104, .45); }
+  .mise svg { position: absolute; right: -6px; top: 0; width: 184px; height: 120px; display: block; }
+  .mise .moji { position: relative; padding: 12px 0 0 20px; width: 175px; }
+  .mise .yago { font-family: var(--serif); color: var(--gold-ink); font-size: 12px; letter-spacing: .3em; }
+  .mise h1 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.3; letter-spacing: .08em; margin-top: 4px; color: var(--main); }
+  .mise .mei { color: var(--sub); font-size: 12px; margin-top: 4px; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px 48px; }
+
+  .tabs { display: flex; margin: 0 -18px 10px; padding: 0 18px; border-bottom: 1px solid rgba(30, 48, 72, .12); background: var(--surface); }
+  .tab {
+    appearance: none; flex: 1; border: 0; background: none; padding: 7px 0 5px; margin-bottom: -1px;
+    font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .08em; color: var(--sub); cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab[aria-current="page"] { color: var(--main); border-bottom-color: var(--gold); }
+  .tab:focus-visible, .btn:focus-visible, .sagasu-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* 番号を入れる所：本物の紙タグ（穴と金の縁） */
+  .fuda {
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    background: var(--kami); padding: 6px 12px 6px 46px;
+    border-radius: 6px 14px 14px 6px;
+    box-shadow: 0 1px 2px rgba(23, 33, 46, .08), 0 8px 18px rgba(23, 33, 46, .10);
+    clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
+  }
+  .fuda::before { content: ""; position: absolute; left: 22px; top: 50%; width: 10px; height: 10px; margin-top: -5px;
+                  border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--gold); }
+  .fuda .label { display: block; font-family: var(--serif); font-size: 12px; letter-spacing: .24em; color: var(--gold-ink); }
+  .fuda .input {
+    display: block; width: 100%; border: 0; border-bottom: 1px solid rgba(181, 154, 104, .6); background: none;
+    padding: 0 0 2px; font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: .12em; color: var(--main);
+    font-variant-numeric: tabular-nums; min-height: 40px;
+  }
+  .fuda .input:focus { outline: none; border-bottom-color: var(--accent); }
+  .sagasu-btn {
+    appearance: none; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--main); color: var(--on-main); font: inherit; font-family: var(--serif); font-weight: 600; font-size: 15px;
+    box-shadow: 0 0 0 1px rgba(217, 196, 154, .7) inset, 0 6px 14px rgba(18, 28, 42, .25);
+  }
+
+  /* 店の中の見取り図：持ち場4つと、いま服がある所 */
+  .zu { margin-top: 10px; background: var(--surface); border-radius: var(--radius); padding: 6px 14px 12px;
+        box-shadow: 0 1px 2px rgba(23, 33, 46, .06), 0 10px 24px rgba(23, 33, 46, .08); }
+  .zu h2 { font-family: var(--serif); font-weight: 600; font-size: 13px; letter-spacing: .14em; color: var(--gold-ink); }
+  .zu svg { display: block; width: 100%; height: auto; margin-top: 2px; }
+  .ba { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 13px; color: var(--sub); margin-top: 4px; }
+  .ba span.ima { color: var(--accent); font-weight: 700; }
+  .st .pin, .modori path, .modori polygon { display: none; }
+  .st.ima .pin { display: inline; }
+  .st.ima .maru { fill: #1b6b72; stroke: #1b6b72; }
+  .modori.m0 .p0, .modori.m1 .p1, .modori.m2 .p2 { display: inline; }
+
+  .ima-no { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 8px;
+            border-top: 1px solid rgba(181, 154, 104, .35); }
+  .ima-no strong { font-family: var(--serif); font-size: 18px; color: var(--accent); letter-spacing: .04em; }
+  .ima-no .toki { color: var(--sub); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .shina { color: var(--sub); font-size: 13px; margin-top: 2px; }
+
+  /* 戻しを書く */
+  .field { display: block; margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .label2 { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--gold-ink); margin-bottom: 4px; }
+  .input2 {
+    display: block; width: 100%; min-height: 48px; padding: 10px 14px;
+    border: 1px solid rgba(181, 154, 104, .5); border-radius: 10px;
+    background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+  }
+  .input2:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .btn {
+    display: flex; width: 100%; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 24px; border-radius: 999px; border: 0;
+    background: var(--main); color: var(--on-main);
+    font: inherit; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(217, 196, 154, .6) inset, 0 6px 16px rgba(18, 28, 42, .2);
+  }
+  .note { color: var(--sub); font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<header class="mise">
+  <svg viewBox="0,0,220,140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="134" y="0" width="86" height="140" fill="#eef4f3"/>
+    <path d="M176,0 L176,140 M134,70 L220,70" stroke="#e2ebea" stroke-width="2"/>
+    <path d="M0,16 L220,16" stroke="#9aa4ae" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30,0 L30,16 M124,0 L124,16 M202,0 L202,16" stroke="#9aa4ae" stroke-width="2"/>
+    <path d="M48,16 C48,21,53,21,53,25" stroke="#8d97a2" stroke-width="2" fill="none"/>
+    <path d="M53,25 L31,34 L75,34 Z" fill="none" stroke="#8d97a2" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35,34 L47,30 L53,44 L59,30 L71,34 L76,64 L70,66 L70,126 L36,126 L36,66 L30,64 Z" fill="#2b3f5c" stroke="#1e3048" stroke-width="1"/>
+    <path d="M47,30 L53,62 L59,30" fill="none" stroke="#5d7290" stroke-width="1.2"/>
+    <circle cx="53" cy="76" r="1.6" fill="#d9c49a"/><circle cx="53" cy="92" r="1.6" fill="#d9c49a"/>
+    <path d="M26,30 L80,30 L84,60 L84,132 L22,132 L22,60 Z" fill="none" stroke="#b9d3d6" stroke-width="1"/>
+    <path d="M114,16 C114,21,119,21,119,25" stroke="#8d97a2" stroke-width="2" fill="none"/>
+    <path d="M119,25 L97,34 L141,34 Z" fill="none" stroke="#8d97a2" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M101,34 L112,30 L119,40 L126,30 L137,34 L144,60 L137,63 L136,128 L102,128 L101,63 L94,60 Z" fill="#ffffff" stroke="#c8d1d9" stroke-width="1.1"/>
+    <path d="M112,30 L115,42 L119,40 L123,42 L126,30" fill="#f1f4f7" stroke="#c8d1d9" stroke-width="1"/>
+    <path d="M119,40 L119,128" stroke="#d8dee4" stroke-width="1"/>
+    <circle cx="119" cy="56" r="1.2" fill="#c8d1d9"/><circle cx="119" cy="74" r="1.2" fill="#c8d1d9"/><circle cx="119" cy="92" r="1.2" fill="#c8d1d9"/><circle cx="119" cy="110" r="1.2" fill="#c8d1d9"/>
+    <path d="M92,30 L146,30 L150,58 L150,134 L88,134 L88,58 Z" fill="none" stroke="#b9d3d6" stroke-width="1"/>
+    <path d="M141,40 L152,52" stroke="#b59a68" stroke-width="1"/>
+    <path d="M150,46 L176,46 L176,62 L150,62 L145,54 Z" fill="#fbf6ea" stroke="#b59a68" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="151" cy="54" r="1.6" fill="#b59a68"/>
+    <path d="M157,51 L171,51 M157,56 L166,56" stroke="#1e3048" stroke-width="1.1"/>
+    <path d="M188,16 C188,21,193,21,193,25" stroke="#8d97a2" stroke-width="2" fill="none"/>
+    <path d="M193,25 L175,33 L211,33 Z" fill="none" stroke="#8d97a2" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M182,33 L188,30 L193,36 L198,30 L204,33 L206,60 L214,130 L172,130 L180,60 Z" fill="#efe6d4" stroke="#d6c9ae" stroke-width="1"/>
+    <path d="M181,60 L205,60" stroke="#d6c9ae" stroke-width="1"/>
+  </svg>
+  <div class="moji">
+    <p class="yago">SHIROTAE</p>
+    <h1>洗い戻しの<br>所在メモ</h1>
+    <p class="mei">見本用 しろたえクリーニング</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="画面の切り替え">
+    <button type="button" class="tab" data-go="番号で探す" aria-current="page">番号で探す</button>
+    <button type="button" class="tab" data-go="戻しを書く">戻しを書く</button>
+  </nav>
+
+  <main>
+    <section data-screen="番号で探す">
+      <div class="fuda">
+        <label><span class="label">TAG No.</span><input autocomplete="off" class="input" id="bango" type="text" inputmode="numeric" value="1287" aria-label="タグ番号"></label>
+        <button type="button" class="sagasu-btn" id="sagasu">探す</button>
+      </div>
+
+      <div class="zu" aria-live="polite">
+        <svg viewBox="0,4,320,54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40,46 L280,46" stroke="#d9c49a" stroke-width="2"/>
+          <g class="modori m1">
+            <path class="p0" d="M280,34 C250,4,70,4,40,32" fill="none" stroke="#1b6b72" stroke-width="2"/>
+            <polygon class="p0" points="40,35,33,25,46,26" fill="#1b6b72"/>
+            <path class="p1" d="M280,34 C258,8,142,8,120,32" fill="none" stroke="#1b6b72" stroke-width="2"/>
+            <polygon class="p1" points="120,35,113,25,126,25" fill="#1b6b72"/>
+            <path class="p2" d="M280,34 C266,14,214,14,200,32" fill="none" stroke="#1b6b72" stroke-width="2"/>
+            <polygon class="p2" points="200,35,193,25,206,25" fill="#1b6b72"/>
+          </g>
+          <g class="st st0"><circle class="maru" cx="40" cy="46" r="9" fill="#fffefb" stroke="#b59a68" stroke-width="2"/><g class="pin"><circle cx="40" cy="46" r="3.5" fill="#fffefb"/><circle cx="40" cy="46" r="14" fill="none" stroke="#1b6b72" stroke-width="1.2"/></g></g>
+          <g class="st st1 ima"><circle class="maru" cx="120" cy="46" r="9" fill="#fffefb" stroke="#b59a68" stroke-width="2"/><g class="pin"><circle cx="120" cy="46" r="3.5" fill="#fffefb"/><circle cx="120" cy="46" r="14" fill="none" stroke="#1b6b72" stroke-width="1.2"/></g></g>
+          <g class="st st2"><circle class="maru" cx="200" cy="46" r="9" fill="#fffefb" stroke="#b59a68" stroke-width="2"/><g class="pin"><circle cx="200" cy="46" r="3.5" fill="#fffefb"/><circle cx="200" cy="46" r="14" fill="none" stroke="#1b6b72" stroke-width="1.2"/></g></g>
+          <g class="st st3"><circle class="maru" cx="280" cy="46" r="9" fill="#fffefb" stroke="#b59a68" stroke-width="2"/><g class="pin"><circle cx="280" cy="46" r="3.5" fill="#fffefb"/></g></g>
+        </svg>
+        <div class="ba"><span id="ba0">受付</span><span id="ba1" class="ima">洗い場</span><span id="ba2">シミ抜き</span><span id="ba3">仕上げ</span></div>
+        <div class="ima-no"><strong id="r-ima">洗い場 田中さん受取</strong><span class="toki" id="r-toki">12/19 14:20</span></div>
+        <p class="shina" id="r-shina">タグ 1287・白いワイシャツ・えりの汚れ残り</p>
+      </div>
+    </section>
+
+    <section data-screen="戻しを書く" hidden>
+      <label class="field"><span class="label2">タグ番号</span><input autocomplete="off" class="input2" id="k-bango" type="text" inputmode="numeric" value="1302"></label>
+      <div class="row">
+        <label class="field"><span class="label2">戻し元</span><input autocomplete="off" class="input2" id="k-moto" type="text" value="仕上げ"></label>
+        <label class="field"><span class="label2">戻し先</span><input autocomplete="off" class="input2" id="k-saki" type="text" value="シミ抜き"></label>
+      </div>
+      <label class="field"><span class="label2">理由</span><input autocomplete="off" class="input2" id="k-riyu" type="text" value="袖口の輪じみが残り"></label>
+      <button type="button" class="btn" id="kaku">この戻しを書き残す</button>
+      <p class="note" id="kotae" aria-live="polite">書き残すと、「番号で探す」の見取り図に今の場所が出ます（見本なので、閉じると消えます）。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var BA = ['受付', '洗い場', 'シミ抜き', '仕上げ'];
+  var data = {
+    '1287': { ba: 1, ima: '洗い場 田中さん受取', toki: '12/19 14:20', shina: '白いワイシャツ・えりの汚れ残り' },
+    '1264': { ba: 2, ima: 'シミ抜き 木村さん受取', toki: '12/19 11:40', shina: '紺のスラックス・すそのシミ残り' }
+  };
+  function hyouji(no) {
+    var d = data[no];
+    for (var i = 0; i < 4; i++) {
+      var on = !!d && d.ba === i;
+      document.querySelector('.st' + i).classList.toggle('ima', on);
+      document.getElementById('ba' + i).classList.toggle('ima', on);
+    }
+    var m = document.querySelector('.modori');
+    m.classList.remove('m0', 'm1', 'm2');
+    if (d && d.ba < 3) { m.classList.add('m' + d.ba); }
+    document.getElementById('r-ima').textContent = d ? d.ima : 'この番号の戻しはありません';
+    document.getElementById('r-toki').textContent = d ? d.toki : '';
+    document.getElementById('r-shina').textContent = 'タグ ' + no + (d ? '・' + d.shina : '・まだ書かれていません');
+  }
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  function v(id) { return document.getElementById(id).value.trim(); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    if (e.target.closest('#sagasu')) { hyouji(v('bango') || '1287'); return; }
+    if (e.target.closest('#kaku')) {
+      var kotae = document.getElementById('kotae');
+      if (!v('k-bango') || !v('k-moto') || !v('k-saki')) { kotae.textContent = 'タグ番号・戻し元・戻し先を入れてください。'; return; }
+      var ba = BA.indexOf(v('k-saki'));
+      data[v('k-bango')] = { ba: ba < 0 ? 1 : ba, ima: v('k-saki') + ' 受け取りの印まだ', toki: '今', shina: (v('k-riyu') || '理由の記入なし') };
+      kotae.textContent = '書き残しました。「番号で探す」で ' + v('k-bango') + ' を探すと、見取り図に出ます（見本なので、閉じると消えます）。';
+    }
+  });
+})();
+</script>
+</body>
+</html>

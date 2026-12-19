@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 喫茶こもれび 歌の順番メモ（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：昼の喫茶のクリーム・ビロードの葡萄色・真鍮の金・胡桃の焦げ茶（設計書 §5.1） */
+    --bg: #f5ede0;
+    --surface: #fffaf2;
+    --ink: #2a1d18;
+    --sub: #6a5a50;
+    --main: #5a1f2b;
+    --on-main: #fbf3e4;
+    --accent: #7b2a39;
+    --gold: #b8914f;
+    --gold-ink: #6e5228;
+    --radius: 14px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 6px 16px;
+    background: #24161a; color: var(--bg);
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase;
+  }
+
+  /* 上の面：葡萄色のビロードの幕と、スポットライトのマイク */
+  .mise { position: relative; height: 90px; overflow: hidden; background: var(--main); }
+  .mise svg { position: absolute; left: 50%; top: 0; width: 360px; height: 112px; margin-left: -180px; display: block; }
+  .mise .moji { position: relative; text-align: center; padding-top: 8px; color: var(--on-main); }
+  .mise .yago { font-family: var(--serif); color: #d9bd86; font-size: 12px; letter-spacing: .4em; }
+  .mise h1 { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .14em; margin-top: 2px; }
+  .mise .mei { color: #e8d6c0; font-size: 12px; margin-top: 2px; letter-spacing: .06em; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 10px; }
+
+  /* 切り替え：真鍮の縁の2つの札 */
+  .kirikae { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 8px; padding: 4px;
+             background: #ecdfcb; border-radius: 999px; box-shadow: 0 0 0 1px rgba(184, 145, 79, .45) inset; }
+  .kirikae button {
+    appearance: none; border: 0; border-radius: 999px; padding: 4px 0; cursor: pointer;
+    background: none; color: var(--sub); font: inherit; font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: .1em;
+  }
+  .kirikae button[aria-current="page"] { background: var(--surface); color: var(--main);
+    box-shadow: 0 1px 2px rgba(42, 29, 24, .1), 0 4px 10px rgba(42, 29, 24, .1); }
+  button:focus-visible, .input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* 次の番：電球の縁取りの看板 */
+  .kanban { position: relative; background: #2e1418; color: var(--on-main); border-radius: 16px; padding: 12px 18px 12px;
+            box-shadow: 0 0 0 2px var(--gold) inset, 0 2px 4px rgba(42, 29, 24, .12), 0 12px 26px rgba(42, 29, 24, .22); }
+  .kanban svg.denkyu { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .kanban .naka { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+  .kanban .next { font-family: var(--serif); color: #e2c48a; font-size: 12px; letter-spacing: .32em; }
+  .kanban .dare { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .06em; line-height: 1.3; margin-top: 2px; }
+  .kanban .kyoku { color: #f0dcc0; font-size: 15px; margin-top: 2px; }
+  .kanban .kyoku::before { content: "♪ "; color: #e2c48a; }
+  .utatta {
+    appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 10px 16px; min-height: 44px;
+    background: var(--gold); color: #2a1d18; font: inherit; font-family: var(--serif); font-weight: 700; font-size: 14px; letter-spacing: .08em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+  }
+
+  /* 受付の順：喫茶の伝票の札 */
+  .jun h2 { font-family: var(--serif); font-weight: 600; font-size: 13px; letter-spacing: .16em; color: var(--gold-ink); margin: 10px 0 6px; }
+  .fuda { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .fuda li {
+    display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px;
+    background: var(--surface); border-radius: 10px; padding: 5px 12px 5px 10px;
+    border-left: 3px dashed rgba(184, 145, 79, .7);
+    box-shadow: 0 1px 2px rgba(42, 29, 24, .06), 0 6px 14px rgba(42, 29, 24, .08);
+  }
+  .fuda .ban { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+               font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--main); box-shadow: 0 0 0 1.5px var(--gold) inset; }
+  .fuda .t { font-weight: 700; font-size: 15px; }
+  .fuda .k { color: var(--sub); font-size: 13px; }
+  .fuda .gyo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .fuda .shirushi { font-size: 12px; color: var(--sub); white-space: nowrap; }
+  .fuda .kasanari { color: var(--accent); font-weight: 700; }
+  .fuda li.zumi { opacity: .55; }
+  .fuda li.zumi .t { text-decoration: line-through; }
+
+  /* 受付する */
+  .field { display: block; margin-bottom: 12px; }
+  .label { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--gold-ink); margin-bottom: 4px; }
+  .input {
+    display: block; width: 100%; min-height: 48px; padding: 10px 14px;
+    border: 1px solid rgba(184, 145, 79, .55); border-radius: 10px;
+    background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+  }
+  .btn {
+    display: flex; width: 100%; align-items: center; justify-content: center;
+    min-height: 52px; padding: 12px 24px; border-radius: 999px; border: 0;
+    background: var(--main); color: var(--on-main);
+    font: inherit; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(217, 189, 134, .6) inset, 0 6px 16px rgba(42, 29, 24, .22);
+  }
+  .note { color: var(--sub); font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<header class="mise">
+  <svg viewBox="0,0,360,112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,0 L360,0 L360,10 C330,16,300,16,270,10 C240,16,210,16,180,10 C150,16,120,16,90,10 C60,16,30,16,0,10 Z" fill="#3d1219"/>
+    <path d="M0,10 C30,16,60,16,90,10 C120,16,150,16,180,10 C210,16,240,16,270,10 C300,16,330,16,360,10" fill="none" stroke="#b8914f" stroke-width="1.5"/>
+    <path d="M0,0 L58,0 C52,30,40,60,46,112 L0,112 Z" fill="#4a1722"/>
+    <path d="M14,0 C10,40,8,80,12,112 M30,0 C26,40,24,80,28,112 M44,4 C40,40,34,80,38,112" fill="none" stroke="#3a1119" stroke-width="2"/>
+    <path d="M360,0 L302,0 C308,30,320,60,314,112 L360,112 Z" fill="#4a1722"/>
+    <path d="M346,0 C350,40,352,80,348,112 M330,0 C334,40,336,80,332,112 M316,4 C320,40,326,80,322,112" fill="none" stroke="#3a1119" stroke-width="2"/>
+    <path d="M40,58 C48,54,54,54,58,60" fill="none" stroke="#b8914f" stroke-width="2"/>
+    <circle cx="40" cy="58" r="3" fill="#b8914f"/>
+    <path d="M320,58 C312,54,306,54,302,60" fill="none" stroke="#b8914f" stroke-width="2"/>
+    <circle cx="320" cy="58" r="3" fill="#b8914f"/>
+    <path d="M300,112 L300,86" stroke="#c9a564" stroke-width="2"/>
+    <path d="M292,112 L308,112" stroke="#c9a564" stroke-width="2"/>
+    <path d="M300,86 L288,74" stroke="#c9a564" stroke-width="2"/>
+    <ellipse cx="285" cy="71" rx="5" ry="7" fill="#d9bd86" stroke="#8a6a38" stroke-width="1"/>
+  </svg>
+  <div class="moji">
+    <p class="yago">KOMOREBI</p>
+    <h1>歌の順番メモ</h1>
+    <p class="mei">見本用 喫茶こもれび</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="kirikae" aria-label="画面の切り替え">
+    <button type="button" data-go="順番を見る" aria-current="page">順番を見る</button>
+    <button type="button" data-go="受付する">受付する</button>
+  </nav>
+
+  <main>
+    <section data-screen="順番を見る">
+      <div class="kanban" aria-live="polite">
+        <svg class="denkyu" viewBox="0,0,328,100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="8" r="2.2" fill="#f4d68c"/><circle cx="50" cy="8" r="2.2" fill="#f4d68c"/><circle cx="84" cy="8" r="2.2" fill="#f4d68c"/><circle cx="118" cy="8" r="2.2" fill="#f4d68c"/><circle cx="152" cy="8" r="2.2" fill="#f4d68c"/><circle cx="186" cy="8" r="2.2" fill="#f4d68c"/><circle cx="220" cy="8" r="2.2" fill="#f4d68c"/><circle cx="254" cy="8" r="2.2" fill="#f4d68c"/><circle cx="288" cy="8" r="2.2" fill="#f4d68c"/><circle cx="312" cy="8" r="2.2" fill="#f4d68c"/>
+          <circle cx="16" cy="92" r="2.2" fill="#f4d68c"/><circle cx="50" cy="92" r="2.2" fill="#f4d68c"/><circle cx="84" cy="92" r="2.2" fill="#f4d68c"/><circle cx="118" cy="92" r="2.2" fill="#f4d68c"/><circle cx="152" cy="92" r="2.2" fill="#f4d68c"/><circle cx="186" cy="92" r="2.2" fill="#f4d68c"/><circle cx="220" cy="92" r="2.2" fill="#f4d68c"/><circle cx="254" cy="92" r="2.2" fill="#f4d68c"/><circle cx="288" cy="92" r="2.2" fill="#f4d68c"/><circle cx="312" cy="92" r="2.2" fill="#f4d68c"/>
+        </svg>
+        <div class="naka">
+          <div>
+            <p class="next">NEXT STAGE</p>
+            <p class="dare" id="n-dare">次は 5番テーブル</p>
+            <p class="kyoku" id="n-kyoku">港の夕焼け</p>
+          </div>
+          <button type="button" class="utatta" id="utatta">歌った</button>
+        </div>
+      </div>
+
+      <div class="jun">
+        <h2>受付の順</h2>
+        <ol class="fuda" id="fuda"></ol>
+      </div>
+    </section>
+
+    <section data-screen="受付する" hidden>
+      <label class="field"><span class="label">店内の番号</span><input autocomplete="off" class="input" id="u-ban" type="text" value="3番テーブル"></label>
+      <label class="field"><span class="label">希望の曲</span><input autocomplete="off" class="input" id="u-kyoku" type="text" value="港の夕焼け"></label>
+      <button type="button" class="btn" id="uketsuke">受付の順に入れる</button>
+      <p class="note" id="kotae" aria-live="polite">入れると「順番を見る」の一番下に並びます。同じ曲があれば印が付きます（見本なので、閉じると消えます）。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var jun = [
+    { ban: '5番テーブル', kyoku: '港の夕焼け', zumi: false },
+    { ban: 'カウンター2', kyoku: '雪の駅まで', zumi: false },
+    { ban: '3番テーブル', kyoku: '港の夕焼け', zumi: false }
+  ];
+  function kasanaru(i) {
+    for (var j = 0; j < jun.length; j++) { if (j !== i && !jun[j].zumi && jun[j].kyoku === jun[i].kyoku) { return true; } }
+    return false;
+  }
+  function kaku() {
+    var ol = document.getElementById('fuda');
+    ol.textContent = '';
+    var tsugi = -1, n = 0;
+    for (var i = 0; i < jun.length; i++) {
+      var r = jun[i];
+      if (!r.zumi && tsugi < 0) { tsugi = i; }
+      var li = document.createElement('li');
+      if (r.zumi) { li.className = 'zumi'; }
+      var b = document.createElement('span'); b.className = 'ban'; b.textContent = String(i + 1);
+      var d = document.createElement('div'); d.className = 'gyo';
+      var t = document.createElement('span'); t.className = 't'; t.textContent = r.ban;
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = r.kyoku;
+      d.appendChild(t); d.appendChild(k);
+      var s = document.createElement('span'); s.className = 'shirushi';
+      if (r.zumi) { s.textContent = '歌った'; }
+      else if (kasanaru(i)) { s.className = 'shirushi kasanari'; s.textContent = '同じ曲あり'; }
+      else { n++; s.textContent = '待ち'; }
+      li.appendChild(b); li.appendChild(d); li.appendChild(s);
+      ol.appendChild(li);
+    }
+    document.getElementById('n-dare').textContent = tsugi < 0 ? '受付はありません' : '次は ' + jun[tsugi].ban;
+    document.getElementById('n-kyoku').textContent = tsugi < 0 ? '—' : jun[tsugi].kyoku;
+    return tsugi;
+  }
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  function v(id) { return document.getElementById(id).value.trim(); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    if (e.target.closest('#utatta')) {
+      var i = kaku();
+      if (i >= 0) { jun[i].zumi = true; kaku(); }
+      return;
+    }
+    if (e.target.closest('#uketsuke')) {
+      var kotae = document.getElementById('kotae');
+      if (!v('u-ban') || !v('u-kyoku')) { kotae.textContent = '店内の番号と希望の曲を入れてください。'; return; }
+      jun.push({ ban: v('u-ban'), kyoku: v('u-kyoku'), zumi: false });
+      kaku();
+      kotae.textContent = v('u-ban') + ' を ' + jun.length + '番目に入れました。「順番を見る」で確かめられます（見本なので、閉じると消えます）。';
+    }
+  });
+  kaku();
+})();
+</script>
+</body>
+</html>

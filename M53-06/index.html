@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 そよかぜ空調 機種別の持参道具メモ（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：洗い上がりの白・澄んだ空色・深い藍・真鍮の細線（設計書 §5.1） */
+    --bg: #eaf1f3;
+    --surface: #fbfdfd;
+    --ink: #16252e;
+    --sub: #485b65;
+    --main: #1c3a4b;
+    --on-main: #f2f8fa;
+    --accent: #2b6f67;
+    --gold: #b08a4a;
+    --gold-ink: #6b5222;
+    --radius: 14px;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 16px; line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+
+  #mihon-obi {
+    position: sticky; top: 0; z-index: 10;
+    display: block; margin: 0; padding: 6px 16px;
+    background: #16252e; color: var(--bg);
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase;
+  }
+
+  /* 上の面：洗い上がりの白い壁に、エアコンと澄んだ風 */
+  .mise { position: relative; height: 80px; overflow: hidden; background: #f6fafb;
+          box-shadow: 0 -1px 0 rgba(28, 58, 75, .14) inset; }
+  .mise svg { position: absolute; right: -20px; top: 4px; width: 170px; height: 90px; display: block; }
+  .mise .moji { position: relative; padding: 6px 0 0 18px; width: 70%; }
+  .mise .yago { font-family: var(--serif); color: var(--gold-ink); font-size: 12px; letter-spacing: .34em; }
+  .mise h1 { font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; color: var(--main); margin-top: 3px; }
+  .mise .mei { color: var(--sub); font-size: 12px; margin-top: 3px; letter-spacing: .04em; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 8px; }
+
+  /* 切り替え：リモコンのボタン */
+  .kirikae { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 6px;
+             padding: 6px; border-radius: 18px; background: #dfe8eb;
+             box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(28, 58, 75, .1) inset; }
+  .kirikae button {
+    appearance: none; border: 0; cursor: pointer; min-height: 34px; border-radius: 12px;
+    background: var(--surface); color: var(--sub); font: inherit; font-family: var(--serif); font-weight: 600; font-size: 14px; letter-spacing: .06em;
+    box-shadow: 0 1px 2px rgba(22, 37, 46, .08), 0 3px 8px rgba(22, 37, 46, .08);
+  }
+  .kirikae button[aria-current="page"] { background: var(--main); color: var(--on-main);
+    box-shadow: 0 1px 3px rgba(22, 37, 46, .35) inset; }
+  button:focus-visible, .input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* 銘板：本体の横に貼ってある型番のシール */
+  .meiban { position: relative; padding: 6px 14px 7px; border-radius: 8px;
+            background: #e4eaec; color: var(--ink);
+            box-shadow: 0 0 0 1px rgba(28, 58, 75, .22) inset, 0 1px 0 #fff inset, 0 4px 12px rgba(22, 37, 46, .08); }
+  .meiban::before, .meiban::after { content: ""; position: absolute; top: 9px; width: 7px; height: 7px; border-radius: 50%;
+            background: #b9c5ca; box-shadow: 0 0 0 1px rgba(22, 37, 46, .25) inset; }
+  .meiban::before { left: 6px; } .meiban::after { right: 6px; }
+  .meiban .r1 { display: flex; align-items: baseline; gap: 10px; padding-left: 6px; }
+  .meiban .kata { font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: .08em; color: var(--main); }
+  .meiban .hou { margin-left: auto; font-size: 12px; color: var(--sub); white-space: nowrap; padding-right: 6px; }
+  .meiban .r2 { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; padding-left: 6px; }
+  .tag { font-size: 12px; padding: 1px 9px; border-radius: 999px; background: var(--surface); color: var(--sub);
+         box-shadow: 0 0 0 1px rgba(28, 58, 75, .2) inset; }
+  .tag.tsuyo { background: var(--main); color: var(--on-main); box-shadow: 0 0 0 1px rgba(176, 138, 74, .7) inset; }
+
+  /* 主役：軽バンの荷台を後ろから。棚ごとに積む物 */
+  .nidai { margin-top: 8px; position: relative; padding: 6px 12px 8px; border-radius: 26px 26px 14px 14px;
+           background: #f3f6f7; box-shadow: 0 0 0 3px #ffffff inset, 0 0 0 4px rgba(28, 58, 75, .18) inset, 0 8px 20px rgba(22, 37, 46, .12); }
+  .nidai .midashi { display: flex; align-items: baseline; gap: 8px; margin: 0 4px 2px; }
+  .nidai h2 { font-family: var(--serif); font-size: 15px; letter-spacing: .1em; color: var(--main); font-weight: 700; }
+  .nidai .kazu { margin-left: auto; font-size: 13px; color: var(--sub); white-space: nowrap; }
+  .nidai .kazu b { font-family: var(--serif); font-size: 18px; color: var(--accent); }
+  .tana { list-style: none; margin: 0; padding: 3px 4px 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+          border-bottom: 4px solid #c9d4d8; }
+  .dan { margin: 2px 4px 0; font-size: 12px; letter-spacing: .2em; color: var(--gold-ink); font-family: var(--serif); }
+  .hako { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer;
+          appearance: none; border: 0; font: inherit; color: var(--ink);
+          padding: 4px 10px; border-radius: 10px; background: var(--surface); line-height: 1.25; font-size: 14px;
+          box-shadow: 0 1px 2px rgba(22, 37, 46, .07), 0 4px 10px rgba(22, 37, 46, .08); }
+  .hako .chk { flex: none; width: 18px; height: 18px; border-radius: 5px; box-shadow: 0 0 0 1.5px rgba(28, 58, 75, .45) inset; position: relative; }
+  .hako[aria-pressed="true"] .chk { background: var(--accent); box-shadow: none; }
+  .hako[aria-pressed="true"] .chk::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px;
+          border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .hako .mei { display: block; }
+  .hako .wake { display: block; font-size: 12px; color: var(--sub); }
+  .hako.kono { box-shadow: 0 0 0 1.5px var(--gold) inset, 0 4px 10px rgba(22, 37, 46, .1); }
+  .hako.kono .wake { color: var(--gold-ink); }
+
+  .matome { margin-top: 10px; display: flex; gap: 10px; align-items: center;
+            padding: 8px 14px; border-radius: var(--radius); background: var(--main); color: var(--on-main);
+            box-shadow: 0 0 0 1px rgba(176, 138, 74, .6) inset, 0 6px 16px rgba(22, 37, 46, .2); font-size: 14px; }
+  .matome .m1 { font-family: var(--serif); font-size: 12px; letter-spacing: .14em; color: #e3cf9f; white-space: nowrap; }
+
+  /* 訪問先を確かめる */
+  .field { display: block; margin-bottom: 10px; }
+  .narabi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .label { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--gold-ink); margin-bottom: 4px; }
+  .input { display: block; width: 100%; min-height: 48px; padding: 10px 14px;
+           border: 1px solid rgba(28, 58, 75, .35); border-radius: 10px;
+           background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+  .shashin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .shashin span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 58px; padding: 4px;
+                  border-radius: 10px; font-size: 12px; line-height: 1.35; background: var(--surface); color: var(--sub);
+                  box-shadow: 0 1px 2px rgba(22, 37, 46, .07), 0 4px 10px rgba(22, 37, 46, .07); }
+  .shashin span.mada { background: transparent; box-shadow: 0 0 0 1.5px rgba(43, 111, 103, .55) inset; color: var(--accent); }
+  .mikakunin { list-style: none; margin: 0 0 10px; padding: 0; }
+  .mikakunin li { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; border-bottom: 1px solid rgba(28, 58, 75, .12); font-size: 14px; }
+  .mikakunin li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-1px); }
+  .btn { display: flex; width: 100%; align-items: center; justify-content: center;
+         min-height: 52px; padding: 12px 24px; border-radius: 12px; border: 0;
+         background: var(--main); color: var(--on-main);
+         font: inherit; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; cursor: pointer;
+         box-shadow: 0 0 0 1px rgba(176, 138, 74, .6) inset, 0 6px 16px rgba(22, 37, 46, .22); }
+  .note { color: var(--sub); font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<header class="mise">
+  <svg viewBox="0,0,240,128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="22" y="40" width="214" height="3" rx="1.5" fill="#d9e3e6"/>
+    <rect x="30" y="8" width="200" height="58" rx="14" fill="#c9d5da"/>
+    <rect x="30" y="6" width="200" height="56" rx="14" fill="#ffffff"/>
+    <rect x="30" y="6" width="200" height="56" rx="14" fill="none" stroke="#b7c6cc" stroke-width="1.2"/>
+    <path d="M44,14 L216,14" stroke="#e6eef0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M42,22 L218,22 M42,27 L218,27" stroke="#edf3f4" stroke-width="1" stroke-linecap="round"/>
+    <rect x="36" y="44" width="188" height="14" rx="6" fill="#e3ebee"/>
+    <path d="M42,49 L218,49 M42,53 L218,53" stroke="#c6d3d8" stroke-width="1" stroke-linecap="round"/>
+    <path d="M38,58 C80,66,180,66,222,58" fill="none" stroke="#9fb3bb" stroke-width="1.4"/>
+    <circle cx="206" cy="33" r="2.6" fill="#2b6f67"/>
+    <rect x="182" y="31" width="16" height="4" rx="2" fill="#dce6e9"/>
+    <rect x="40" y="30" width="22" height="3" rx="1.5" fill="#b08a4a"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M58,72 C70,86,64,98,78,110 C90,120,104,114,112,122" stroke="#9cc7d6" stroke-width="2.2"/>
+      <path d="M96,72 C106,88,100,100,114,110 C124,118,138,114,148,122" stroke="#b6d8e3" stroke-width="2"/>
+      <path d="M134,72 C142,86,138,96,150,106 C160,114,172,110,182,118" stroke="#9cc7d6" stroke-width="2.2"/>
+      <path d="M172,72 C178,82,176,92,186,100 C194,106,204,104,212,110" stroke="#c9e3eb" stroke-width="1.8"/>
+      <path d="M76,80 C80,84,80,88,86,90" stroke="#b08a4a" stroke-width="1.2"/>
+      <path d="M152,82 C156,86,156,90,162,92" stroke="#b08a4a" stroke-width="1.2"/>
+    </g>
+    <g fill="#ffffff" stroke="#a9cfdc" stroke-width="1">
+      <circle cx="92" cy="98" r="3"/><circle cx="128" cy="92" r="2.2"/><circle cx="168" cy="104" r="2.6"/><circle cx="64" cy="112" r="2"/>
+    </g>
+  </svg>
+  <div class="moji">
+    <p class="yago">SOYOKAZE AIRCARE</p>
+    <h1>機種別の持参道具メモ</h1>
+    <p class="mei">見本用 そよかぜ空調</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="kirikae" aria-label="画面の切り替え">
+    <button type="button" data-go="持っていく物" aria-current="page">持っていく物</button>
+    <button type="button" data-go="訪問先を確かめる">訪問先を確かめる</button>
+  </nav>
+
+  <main>
+    <section data-screen="持っていく物">
+      <div class="meiban">
+        <div class="r1">
+          <span class="kata" id="kata">AY-R40X</span>
+          <span class="hou">明日 9時半・2階の寝室</span>
+        </div>
+        <div class="r2">
+          <span class="tag tsuyo">お掃除機能つき</span>
+          <span class="tag">壁掛け 4.0kW</span>
+          
+        </div>
+      </div>
+
+      <div class="nidai">
+        <div class="midashi">
+          <h2>荷台に積む物</h2>
+          <span class="kazu">積んだ <b id="tsunda">0</b> / <span id="zenbu">0</span></span>
+        </div>
+        <p class="dan">上の棚・道具</p><ul class="tana" id="tana-ue"></ul>
+        <p class="dan">下の棚・養生材</p><ul class="tana" id="tana-shita"></ul>
+      </div>
+
+    </section>
+
+    <section data-screen="訪問先を確かめる" hidden>
+      <div class="narabi">
+        <label class="field"><span class="label">型番</span><input autocomplete="off" class="input" id="u-kata" type="text" value="AY-R40X"></label>
+        <label class="field"><span class="label">置き場所</span><input autocomplete="off" class="input" type="text" value="2階の寝室"></label>
+      </div>
+      <span class="label">届いた写真</span>
+      <div class="shashin">
+        <span>本体の正面</span>
+        <span>型番のシール</span>
+        <span class="mada">室外機<br>まだ</span>
+      </div>
+      <span class="label">まだ聞けていない所</span>
+      <ul class="mikakunin">
+        <li>室外機のまわりに、物が置いてあるか</li>
+        <li>駐車する場所（家の前に停められるか）</li>
+      </ul>
+      <button type="button" class="btn" id="kimeru">この機種で、持っていく物を出す</button>
+      <p class="note" id="kotae" aria-live="polite">型番を入れると、その機種でいつも使う道具と養生材が「持っていく物」に並びます（見本なので、閉じると消えます）。</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var mono = [
+    { tana: 'ue', mei: 'ユニット外し工具', wake: 'お掃除機能つきだけ', tsunda: false, kono: true },
+    { tana: 'ue', mei: '高圧洗浄機', wake: 'いつもの', tsunda: true },
+    { tana: 'shita', mei: '養生シート', wake: '床と壁・大', tsunda: false, kono: true },
+    { tana: 'shita', mei: '洗浄カバー', wake: '壁掛け用', tsunda: true }
+  ];
+  function kaku() {
+    var ue = document.getElementById('tana-ue'), sh = document.getElementById('tana-shita');
+    ue.textContent = ''; sh.textContent = '';
+    var n = 0;
+    mono.forEach(function (m, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hako' + (m.kono ? ' kono' : '');
+      b.setAttribute('aria-pressed', m.tsunda ? 'true' : 'false');
+      b.setAttribute('data-i', String(i));
+      var c = document.createElement('span'); c.className = 'chk';
+      var t = document.createElement('span');
+      var a = document.createElement('span'); a.className = 'mei'; a.textContent = m.mei;
+      var w = document.createElement('span'); w.className = 'wake'; w.textContent = m.wake;
+      t.appendChild(a); t.appendChild(w);
+      b.appendChild(c); b.appendChild(t); li.appendChild(b);
+      (m.tana === 'ue' ? ue : sh).appendChild(li);
+      if (m.tsunda) { n++; }
+    });
+    document.getElementById('tsunda').textContent = String(n);
+    document.getElementById('zenbu').textContent = String(mono.length);
+  }
+  function show(id) {
+    var screens = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < screens.length; i++) { screens[i].hidden = screens[i].getAttribute('data-screen') !== id; }
+    var tabs = document.querySelectorAll('[data-go]');
+    for (var j = 0; j < tabs.length; j++) {
+      if (tabs[j].getAttribute('data-go') === id) { tabs[j].setAttribute('aria-current', 'page'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); show(t.getAttribute('data-go')); return; }
+    var h = e.target.closest('.hako');
+    if (h) { var m = mono[parseInt(h.getAttribute('data-i'), 10)]; m.tsunda = !m.tsunda; kaku(); return; }
+    if (e.target.closest('#kimeru')) {
+      var kata = document.getElementById('u-kata').value.trim();
+      var kotae = document.getElementById('kotae');
+      if (!kata) { kotae.textContent = '型番を入れてください。'; return; }
+      document.getElementById('kata').textContent = kata;
+      kotae.textContent = kata + ' の持っていく物を出しました。「持っていく物」で積んだ物に印を付けられます（見本なので、閉じると消えます）。';
+      show('持っていく物');
+    }
+  });
+  kaku();
+})();
+</script>
+</body>
+</html>

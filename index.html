@@ -4,46 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c4a45">
 <title>今日のアプリ 触れる見本の一覧｜アプリエ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #faf9f5; color: #191713; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; line-height: 1.7; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 22px; margin: 0 0 8px; }
-  p { margin: 0 0 24px; color: #5d594f; font-size: 14px; text-wrap: balance; word-break: auto-phrase; }
-  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(25,23,19,.13); }
-  li a { display: block; position: relative; padding: 12px 28px 12px 0; border-bottom: 1px solid rgba(25,23,19,.13); color: inherit; text-decoration: none; }
-  li a::after { content: "›"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: #8a8478; font-size: 20px; line-height: 1; }
-  .mei { display: block; font-weight: 700; }
-  .side { display: block; color: #5d594f; font-size: 13px; }
-  .hi { margin-left: 12px; white-space: nowrap; }
-  .hp { margin-top: 36px; padding: 20px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(25,23,19,.1) inset; text-align: center; }
-  .hp p { margin: 0 0 12px; }
-  .hp a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto; padding: 8px 16px;
-          border-radius: 10px; background: #2f6b4f; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; }
+  /* 色・字・札はアプリエのホームページ（/aprie/）と同じ値 */
+  :root { --bg:#fbfaf7; --ink:#16202b; --sub:#4a5561; --accent:#0f766e; --accent-ink:#0b5a54; --deep:#0a3b37; --gold:#a8843a; --gold-l:#e0c98a; --line:#dfe4e1;
+    --ease:cubic-bezier(.16,1,.3,1); }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic Medium",sans-serif; font-size:16px; line-height:1.8; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  a:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+
+  /* 看板 */
+  .hero { position:relative; overflow:hidden; color:#fff;
+    background:radial-gradient(circle at 82% 38%,rgba(224,201,138,.26),transparent 46%),linear-gradient(170deg,#11665e,#0c4a45 48%,var(--deep)); }
+  .hero::after { content:""; position:absolute; inset:12px; border:1.5px dashed rgba(255,255,255,.3); border-radius:14px; pointer-events:none; }
+  .hero .wrap { position:relative; min-height:474px; padding-top:36px; padding-bottom:40px; }
+  .tag { display:inline-block; position:relative; margin-left:10px; padding:5px 18px; border-radius:6px; background:#fff; color:var(--accent-ink); font-size:16px; font-weight:900; letter-spacing:.16em; line-height:1.6; }
+  .tag::after { content:""; position:absolute; inset:3px; border:1px dashed rgba(15,118,110,.55); border-radius:4px; }
+  .eyebrow { display:flex; align-items:center; gap:12px; margin:26px 0 0 10px; color:var(--gold-l); font-family:"Cormorant Garamond",serif; font-style:italic; font-size:20px; letter-spacing:.06em; line-height:1.4; }
+  .eyebrow::before { content:""; width:36px; height:1px; background:var(--gold-l); }
+  h1 { margin:8px 0 0 10px; font-size:clamp(34px,10vw,60px); font-weight:900; line-height:1.28; letter-spacing:.02em; }
+  h1 span { display:block; }
+  h1 .kin { color:var(--gold-l); }
+  .lead { width:46%; text-wrap:balance; word-break:auto-phrase; margin:28px 0 0 10px; color:#dcece8; font-size:14px; line-height:1.85; }
+  .hito { position:absolute; right:8px; bottom:0; width:min(47%,190px); height:auto; filter:drop-shadow(0 10px 18px rgba(0,0,0,.28)); }
+
+  /* 見本の並び */
+  .narabi { padding:44px 0 56px; }
+  .label { display:flex; align-items:center; gap:12px; margin:0; color:#8a6a28; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:19px; letter-spacing:.06em; line-height:1.4; }
+  .label::after { content:""; width:52px; height:1px; background:var(--gold); }
+  h2 { margin:4px 0 0; font-size:clamp(20px,6.2vw,24px); word-break:auto-phrase; font-weight:900; line-height:1.45; letter-spacing:.02em; }
+  .chu { margin:8px 0 0; text-wrap:balance; word-break:auto-phrase; color:var(--sub); font-size:13px; }
+  ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; margin:24px 0 0; padding:0; list-style:none; }
+  li a { display:flex; flex-direction:column; height:100%; overflow:hidden; border-radius:16px; background:#fff;
+    box-shadow:0 1px 2px rgba(10,59,55,.08),0 14px 28px -16px rgba(10,59,55,.34); transition:transform .4s var(--ease),box-shadow .4s var(--ease); }
+  .e { position:relative; aspect-ratio:4/5; overflow:hidden; background:linear-gradient(160deg,#dcebe7,#f4ead2); }
+  .e img { width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); }
+  .gyo { position:absolute; left:8px; bottom:8px; max-width:calc(100% - 16px); padding:3px 10px; border-radius:6px; background:rgba(10,59,55,.94); color:#fff; font-size:12px; font-weight:700; line-height:1.5; }
+  .ji { display:flex; flex:1; flex-direction:column; padding:12px 12px 13px; border-top:3px solid var(--gold); }
+  .mei { font-size:clamp(13px,3.6vw,15px); font-weight:900; line-height:1.5; text-wrap:balance; word-break:auto-phrase; }
+  .shita { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:8px; color:var(--sub); font-size:12px; font-variant-numeric:tabular-nums; }
+  .shita b { color:var(--accent); font-size:13px; }
+  li:first-child { grid-column:1/-1; }
+  li:first-child .e { aspect-ratio:4/3; }
+  li:first-child .e img { object-position:50% 45%; }
+  li:first-child .ji { padding:16px 18px 18px; }
+  li:first-child .mei { font-size:21px; }
+  li:first-child .e::after { content:"いちばん新しい見本"; position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:6px; background:#fff; color:var(--accent-ink); font-size:12px; font-weight:900; }
+  /* 最後の1枚だけ余る時は横いっぱいに（すき間を作らん） */
+  @media (max-width:759px) { li:last-child:nth-child(even) { grid-column:1/-1; } li:last-child:nth-child(even) .e { aspect-ratio:4/3; } li:last-child:nth-child(even) .e img { object-position:50% 20%; } }
+  @media (hover:hover) { li a:hover { transform:translateY(-4px); box-shadow:0 1px 2px rgba(10,59,55,.08),0 24px 36px -18px rgba(10,59,55,.46); } li a:hover .e img { transform:scale(1.04); } }
+
+  /* ホームページへ */
+  .machi { height:150px; background:url(kazari/machi.jpg) center bottom/auto 100% no-repeat; mix-blend-mode:multiply;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    -webkit-mask-size:min(100%,915px) 100%; mask-size:min(100%,915px) 100%; -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+  .hp { padding:36px 20px 48px; background:linear-gradient(180deg,#0c4a45,var(--deep)); color:#fff; text-align:center; }
+  .hp p { margin:0 0 20px; font-size:18px; font-weight:700; line-height:1.7; }
+  .hp a { display:flex; align-items:center; justify-content:center; max-width:330px; min-height:56px; margin:0 auto; padding:10px 20px; border-radius:14px; background:#fff; color:var(--accent-ink); font-size:16px; font-weight:900; }
+
+  @media (min-width:760px) {
+    .hero .wrap { min-height:440px; padding:56px 40px 48px; }
+    .lead { width:auto; max-width:26em; margin-top:18px; font-size:16px; }
+    .hito { right:9%; width:270px; }
+    .narabi { padding:72px 0 88px; }
+    .narabi .wrap { padding:0 40px; }
+    h2 { font-size:32px; }
+    ul { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px 20px; margin-top:32px; }
+    li:first-child { grid-column:span 2; grid-row:span 1; }
+    li:first-child .e { flex:1; aspect-ratio:auto; min-height:260px; }
+    li:first-child .e img { position:absolute; inset:0; }
+    li:last-child:nth-child(4n) { grid-column:1/-1; }
+    li:last-child:nth-child(4n) a { flex-direction:row; }
+    li:last-child:nth-child(4n) .e { width:50%; aspect-ratio:16/8; }
+    li:last-child:nth-child(4n) .e img { object-position:50% 18%; }
+    li:last-child:nth-child(4n) .ji { padding:28px 32px; border-top:0; border-left:3px solid var(--gold); }
+    li:last-child:nth-child(4n) .mei { font-size:21px; }
+    .machi { height:240px; background-size:auto 100%; }
+  }
+  @media (min-width:760px) and (max-width:899px) { li:not(:first-child):not(:last-child:nth-child(4n)) .shita { flex-direction:column; align-items:flex-start; } li:first-child .e { min-height:220px; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>今日のアプリ 触れる見本</h1>
-  <p>アプリエ（@aprie_app）の「今日のアプリ」で紹介した道具の見本です。保存・送信の機能は無く、名前や数字は仮のものです。</p>
-  <ul>
-    <li><a href="R-A09/"><span class="mei">会計前の注文まとめ</span><span class="side">カフェ<span class="hi">2026.12.22</span></span></a></li>
-    <li><a href="M53-06/"><span class="mei">機種別の持参道具メモ</span><span class="side">エアコンクリーニング<span class="hi">2026.12.21</span></span></a></li>
-    <li><a href="M10-01/"><span class="mei">焼いた数と残りの記録</span><span class="side">パン店<span class="hi">2026.12.21</span></span></a></li>
-    <li><a href="M36-01/"><span class="mei">点検相談の一覧</span><span class="side">農業用機械販売<span class="hi">2026.12.20</span></span></a></li>
-    <li><a href="M16-06/"><span class="mei">歌の順番メモ</span><span class="side">カラオケ喫茶<span class="hi">2026.12.20</span></span></a></li>
-    <li><a href="R-A20/"><span class="mei">洗い戻しの所在メモ</span><span class="side">クリーニング<span class="hi">2026.12.19</span></span></a></li>
-    <li><a href="M22-04/"><span class="mei">退去後の準備板</span><span class="side">貸家<span class="hi">2026.12.18</span></span></a></li>
-    <li><a href="M11-02/"><span class="mei">樽の回収控え</span><span class="side">酒店<span class="hi">2026.12.18</span></span></a></li>
-    <li><a href="M09-05/"><span class="mei">おうち練習ふり返り帳</span><span class="side">犬訓練所・しつけ<span class="hi">2026.12.17</span></span></a></li>
-    <li><a href="B23-02/"><span class="mei">レッスンの引継ぎ帳</span><span class="side">音楽教室・ピアノ教室<span class="hi">2026.12.17</span></span></a></li>
-    <li><a href="M08-02/"><span class="mei">花束の注文カード</span><span class="side">生花店<span class="hi">2026.12.16</span></span></a></li>
-    <li><a href="B14-02/"><span class="mei">委託の精算ノート</span><span class="side">雑貨店・文具店<span class="hi">2026.12.12</span></span></a></li>
-  </ul>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">アプリエ</span>
+    <p class="eyebrow">Today’s app</p>
+    <h1><span>今日のアプリ</span><span class="kin">触れる見本</span></h1>
+    <p class="lead">インスタで紹介した道具を、そのまま触って試せます。</p>
+    <img class="hito" src="kazari/hito.webp" alt="" width="449" height="640">
+  </div>
+</header>
+<main class="narabi">
+  <div class="wrap">
+    <p class="label">Samples</p>
+    <h2>気になるお店の見本をどうぞ</h2>
+    <p class="chu">保存・送信の機能は無く、名前や数字は仮のものです。</p>
+    <ul>
+      <li><a href="R-A09/"><span class="e"><img src="R-A09/hyoshi.jpg" alt="" width="640" height="800"><span class="gyo">カフェ</span></span><span class="ji"><span class="mei">会計前の注文まとめ</span><span class="shita">2026.12.22<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M53-06/"><span class="e"><img src="M53-06/hyoshi.jpg" alt="" width="640" height="800"><span class="gyo">エアコンクリーニング</span></span><span class="ji"><span class="mei">機種別の持参道具メモ</span><span class="shita">2026.12.21<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M10-01/"><span class="e"><img src="M10-01/hyoshi.jpg" alt="" width="640" height="800"><span class="gyo">パン店</span></span><span class="ji"><span class="mei">焼いた数と残りの記録</span><span class="shita">2026.12.21<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M36-01/"><span class="e"><img src="M36-01/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">農業用機械販売</span></span><span class="ji"><span class="mei">点検相談の一覧</span><span class="shita">2026.12.20<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M16-06/"><span class="e"><img src="M16-06/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">カラオケ喫茶</span></span><span class="ji"><span class="mei">歌の順番メモ</span><span class="shita">2026.12.20<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="R-A20/"><span class="e"><img src="R-A20/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">クリーニング</span></span><span class="ji"><span class="mei">洗い戻しの所在メモ</span><span class="shita">2026.12.19<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M22-04/"><span class="e"><img src="M22-04/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">貸家</span></span><span class="ji"><span class="mei">退去後の準備板</span><span class="shita">2026.12.18<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M11-02/"><span class="e"><img src="M11-02/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">酒店</span></span><span class="ji"><span class="mei">樽の回収控え</span><span class="shita">2026.12.18<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M09-05/"><span class="e"><img src="M09-05/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">犬訓練所・しつけ</span></span><span class="ji"><span class="mei">おうち練習ふり返り帳</span><span class="shita">2026.12.17<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="B23-02/"><span class="e"><img src="B23-02/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">音楽教室・ピアノ教室</span></span><span class="ji"><span class="mei">レッスンの引継ぎ帳</span><span class="shita">2026.12.17<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="M08-02/"><span class="e"><img src="M08-02/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">生花店</span></span><span class="ji"><span class="mei">花束の注文カード</span><span class="shita">2026.12.16<b>触ってみる ›</b></span></span></a></li>
+      <li><a href="B14-02/"><span class="e"><img src="B14-02/hyoshi.jpg" alt="" width="640" height="800" loading="lazy"><span class="gyo">雑貨店・文具店</span></span><span class="ji"><span class="mei">委託の精算ノート</span><span class="shita">2026.12.12<b>触ってみる ›</b></span></span></a></li>
+    </ul>
+  </div>
+</main>
+<footer>
+  <div class="machi" role="presentation"></div>
   <div class="hp">
     <p>これまで作ってきた物は、<br>ホームページで見られます。</p>
     <a href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
   </div>
-</div>
+</footer>
 </body>
 </html>

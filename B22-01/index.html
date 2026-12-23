@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 あすなろ学習室 宿題の理由メモ（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：白木の机・ノートの紙・背の濃紺・はんこの朱・鉛筆の黄（設計書 §5.1） */
+    --bg: #e9d9be;
+    --paper: #fffdf7;
+    --ink: #22304a;
+    --sub: #55607a;
+    --main: #223a63;
+    --on-main: #f6f2e8;
+    --shu: #b93a2b;
+    --kei: #c3d3e6;
+    --gold: #d9a441;
+    --gold-ink: #6e4c12;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #1b2740; color: #f6f2e8;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 主役：机の上に開いたノート */
+  .tsukue { position: relative; padding: 10px 14px 0 12px; }
+  .note { position: relative; margin-left: 0; padding: 8px 14px 0 38px; height: 208px; border-radius: 3px 10px 10px 3px; background: var(--paper);
+    box-shadow: 0 1px 2px rgba(60, 40, 14, .2), 5px 5px 0 -1px #efe8d8, 0 12px 24px rgba(92, 62, 22, .26); overflow: hidden; }
+  .note::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--main); box-shadow: 1px 0 0 rgba(34, 58, 99, .4), 4px 0 8px rgba(34, 48, 74, .14); }
+  .note .senbiki { position: absolute; left: 22px; right: 0; top: 0; width: 480px; height: 226px; }
+  .note h1 { position: relative; font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 28px; letter-spacing: .06em; color: var(--main); }
+  .note .dare { position: relative; display: flex; align-items: baseline; gap: 8px; height: 28px; line-height: 28px; font-size: 14px; }
+  .note .dare b { font-family: var(--serif); font-size: 17px; }
+  .note .dai { position: relative; height: 28px; line-height: 28px; font-size: 14px; color: var(--sub); }
+  .inkan { position: absolute; right: 20px; top: 82px; transform: rotate(-7deg); transform-origin: center; }
+  .inkan svg { display: block; width: 214px; height: 92px; }
+  .inkan .ji { position: absolute; left: 0; right: 0; top: 23px; text-align: center; font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 34px; letter-spacing: .04em; color: var(--shu); }
+  .inkan .hi { position: absolute; left: 0; right: 0; top: 57px; text-align: center; font-size: 12px; line-height: 16px; letter-spacing: .08em; color: var(--shu); }
+  .enkage { opacity: .14; } .waku1 { fill-opacity: .72; stroke-dasharray: 188 2 96 1.6 230 2.4; } .waku2 { stroke-dasharray: 120 1.6 214 2; }
+  .inkan { transition: transform .24s cubic-bezier(.2, .9, .3, 1), opacity .24s; }
+  .inkan.ue { opacity: 0; transform: rotate(-7deg) scale(1.35); transition: none; }
+  .enpitsu { position: absolute; left: 30px; bottom: 5px; width: 56px; height: 40px; }
+
+  /* はんこ立て */
+  .tate { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 14px 0; padding: 0 8px 8px; border-radius: 8px; }
+  .tate::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; border-radius: 8px; background: #b98a52; box-shadow: 0 6px 14px rgba(92, 62, 22, .24); }
+  .han { position: relative; appearance: none; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .han svg { display: block; width: 46px; height: 44px; }
+  .han span { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 36px; border-radius: 4px; background: var(--paper);
+    font-size: 13px; line-height: 1.25; font-weight: 600; text-align: center; box-shadow: 0 2px 5px rgba(60, 36, 8, .28); }
+  .han[aria-pressed="true"] span { background: var(--shu); color: #fffaf2; }
+  .han svg { transform: translateY(-6px); }
+  .han[aria-pressed="true"] svg { transform: none; }
+
+  /* 次に確かめること：貼った付せん */
+  .fusen { position: relative; margin: 12px 14px 0; padding: 9px 12px 10px 14px; background: #fff0b8; border-radius: 2px 2px 14px 2px;
+    box-shadow: 0 1px 2px rgba(80, 56, 10, .2), 0 8px 16px rgba(92, 62, 22, .18); }
+  .fusen .na { font-family: var(--serif); font-weight: 700; font-size: 13px; letter-spacing: .06em; color: var(--gold-ink); }
+  .fusen .naka { display: flex; align-items: center; gap: 10px; }
+  .fusen .bun { flex: 1; word-break: auto-phrase; font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .osu { appearance: none; border: 0; cursor: pointer; min-height: 40px; padding: 0 14px; border-radius: 6px; background: var(--main); color: var(--on-main);
+    font-family: var(--serif); font-weight: 600; font-size: 14px; letter-spacing: .04em; box-shadow: 0 3px 8px rgba(34, 48, 74, .3); }
+
+  /* 2枚目：黒板 */
+  .kokuban { margin: 12px 12px 0; padding: 14px 14px 16px; border: 9px solid #a87842; border-radius: 6px; background: #2b4b45; color: #f7f5ea;
+    box-shadow: 0 2px 6px rgba(20, 34, 30, .5) inset, 0 10px 22px rgba(92, 62, 22, .3); }
+  .kokuban h2 { font-family: var(--serif); font-size: 20px; letter-spacing: .1em; line-height: 1.4; }
+  .kokuban .itsu { font-size: 13px; color: #d5e0d8; }
+  .hito { margin-top: 12px; padding-top: 11px; border-top: 1px dashed rgba(247, 245, 234, .45); }
+  .hito .ue { display: flex; align-items: baseline; gap: 8px; }
+  .hito .ue b { font-family: var(--serif); font-size: 17px; }
+  .hito .riyu { margin-left: auto; font-family: var(--serif); font-weight: 700; font-size: 15px; color: #ffc9b8; }
+  .hito .mi { font-size: 14px; line-height: 1.55; }
+  .taiou { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .taiou button { appearance: none; cursor: pointer; min-height: 36px; padding: 0 10px; border: 1px solid rgba(247, 245, 234, .6); border-radius: 18px; background: transparent; color: #f7f5ea; font-size: 13px; }
+  .taiou button[aria-pressed="true"] { background: #f4d98a; border-color: #f4d98a; color: #24332f; font-weight: 700; }
+  .modoru { margin: 14px 12px 18px; }
+  .modoru .osu { width: 100%; min-height: 46px; }
+  .kotae { margin: 10px 14px 0; font-size: 13px; color: #4d3b1d; }
+  @media (prefers-reduced-motion: reduce) { .inkan { transition: none; } }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="理由を押す">
+    <div class="tsukue">
+      <div class="note">
+        <svg class="senbiki" viewBox="0,0,480,226" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path fill="none" stroke="#c3d3e6" stroke-width="1" d="M0,36 H480 M0,64 H480 M0,92 H480 M0,120 H480 M0,148 H480 M0,176 H480 M0,204 H480"/>
+        </svg>
+        <h1>宿題の理由メモ</h1>
+        <p class="dare"><b>ハルさん</b><span>中2・数学</span></p>
+        <p class="dai">問題集 24ページ</p>
+        <svg class="enpitsu" viewBox="0,0,92,66" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#22304a" class="enkage" d="M10,64 L84,14 L90,22 L18,66 Z"/>
+          <path fill="#e2aa3f" d="M19,45 L76,6 L84,18 L27,57 Z"/>
+          <path fill="#f0c566" d="M19,45 L76,6 L79,10 L22,49 Z"/>
+          <path fill="#c98d28" d="M24,53 L81,14 L84,18 L27,57 Z"/>
+          <path fill="#b9c0c8" d="M71,9.4 L76,6 L84,18 L79,21.4 Z"/>
+          <path fill="#d98274" d="M76,6 C81,2,90,14,84,18 Z"/>
+          <path fill="#f1d9b0" d="M19,45 L27,57 L10,63 Z"/>
+          <path fill="#33405a" d="M13.6,56 L16,60.8 L10,63 Z"/>
+        </svg>
+        <div class="inkan" id="inkan">
+          <svg viewBox="0,0,214,92" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="206" height="84" rx="12" fill="#fffdf7" class="waku1" stroke="#b93a2b" stroke-width="3.4"/>
+            <rect x="10" y="10" width="194" height="72" rx="8" fill="none" stroke="#b93a2b" stroke-width="1.2" class="waku2"/>
+          </svg>
+          <span class="ji" id="inkan-ji">分からなかった</span>
+          <span class="hi">12月23日 数学</span>
+        </div>
+      </div>
+    </div>
+    <div class="tate" id="tate" role="group" aria-label="出せなかった理由を押す">
+      <button type="button" class="han" id="han-0" aria-pressed="false" aria-label="忘れていた"><svg viewBox="0,0,46,44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#8d5a2b" d="M15,10 C15,3,31,3,31,10 C31,16,27,18,27,23 L29,34 H17 L19,23 C19,18,15,16,15,10 Z"/><path fill="#c08a50" d="M18,10 C18,6,23,5,24,6 C21,9,21,14,22,19 L21,33 H19 L21,23 C21,18,18,15,18,10 Z"/><rect x="8" y="33" width="30" height="11" rx="2" fill="#a56c37"/><rect x="8" y="33" width="30" height="3" rx="1.5" fill="#d3a066"/></svg><span>忘れた</span></button>
+      <button type="button" class="han" id="han-1" aria-pressed="true" aria-label="分からなかった"><svg viewBox="0,0,46,44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#8d5a2b" d="M15,10 C15,3,31,3,31,10 C31,16,27,18,27,23 L29,34 H17 L19,23 C19,18,15,16,15,10 Z"/><path fill="#c08a50" d="M18,10 C18,6,23,5,24,6 C21,9,21,14,22,19 L21,33 H19 L21,23 C21,18,18,15,18,10 Z"/><rect x="8" y="33" width="30" height="11" rx="2" fill="#a56c37"/><rect x="8" y="33" width="30" height="3" rx="1.5" fill="#d3a066"/></svg><span>分から<br>ない</span></button>
+      <button type="button" class="han" id="han-2" aria-pressed="false" aria-label="時間がなかった"><svg viewBox="0,0,46,44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#8d5a2b" d="M15,10 C15,3,31,3,31,10 C31,16,27,18,27,23 L29,34 H17 L19,23 C19,18,15,16,15,10 Z"/><path fill="#c08a50" d="M18,10 C18,6,23,5,24,6 C21,9,21,14,22,19 L21,33 H19 L21,23 C21,18,18,15,18,10 Z"/><rect x="8" y="33" width="30" height="11" rx="2" fill="#a56c37"/><rect x="8" y="33" width="30" height="3" rx="1.5" fill="#d3a066"/></svg><span>時間が<br>ない</span></button>
+      <button type="button" class="han" id="han-3" aria-pressed="false" aria-label="家に置いてきた"><svg viewBox="0,0,46,44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#8d5a2b" d="M15,10 C15,3,31,3,31,10 C31,16,27,18,27,23 L29,34 H17 L19,23 C19,18,15,16,15,10 Z"/><path fill="#c08a50" d="M18,10 C18,6,23,5,24,6 C21,9,21,14,22,19 L21,33 H19 L21,23 C21,18,18,15,18,10 Z"/><rect x="8" y="33" width="30" height="11" rx="2" fill="#a56c37"/><rect x="8" y="33" width="30" height="3" rx="1.5" fill="#d3a066"/></svg><span>持って<br>こない</span></button>
+    </div>
+    <div class="fusen">
+      <p class="na">次に確かめること</p>
+      <div class="naka"><p class="bun" id="tsugi"></p><button type="button" class="osu" data-go="次の先生へ">次の先生へ</button></div>
+    </div>
+  </section>
+
+  <section data-screen="次の先生へ" hidden>
+    <div class="kokuban">
+      <h2>次の先生へ</h2>
+      <p class="itsu">12月23日 数学・中2 の分</p>
+      <div id="ichiran"></div>
+    </div>
+    <p class="kotae" id="kotae" aria-live="polite">授業のあと、した対応を押して書き足します。</p>
+    <div class="modoru"><button type="button" class="osu" data-go="理由を押す">理由を押す画面へ戻る</button></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var RIYU = [
+    { inji: '忘れていた', tsugi: '次の授業で、もう一度出す' },
+    { inji: '分からなかった', tsugi: '問3から一緒に解いてみる' },
+    { inji: '時間がなかった', tsugi: '量を減らして、進み方を聞く' },
+    { inji: '家に置いてきた', tsugi: '次に持ってきた時に中を見る' }
+  ];
+  var TAIOU = ['一緒に解いた', 'もう一度出す', '様子を見る'];
+  var hito = [
+    { na: 'ハルさん', r: 1, t: -1 },
+    { na: 'ソラさん', r: 0, t: 1 }
+  ];
+
+  function el(id) { return document.getElementById(id); }
+  function ireru(e, cls, moji) { if (cls) { e.className = cls; } if (moji) { e.textContent = moji; } return e; }
+  function kaku() {
+    var x = RIYU[hito[0].r];
+    el('inkan-ji').textContent = x.inji;
+    el('tsugi').textContent = x.tsugi;
+    RIYU.forEach(function (y, i) { el('han-' + i).setAttribute('aria-pressed', hito[0].r === i ? 'true' : 'false'); });
+    var o = el('ichiran');
+    o.textContent = '';
+    hito.forEach(function (h, i) {
+      var w = ireru(document.createElement('div'), 'hito');
+      var u = ireru(document.createElement('div'), 'ue');
+      u.appendChild(ireru(document.createElement('b'), '', h.na));
+      u.appendChild(ireru(document.createElement('span'), 'riyu', RIYU[h.r].inji));
+      w.appendChild(u);
+      w.appendChild(ireru(document.createElement('p'), 'mi', RIYU[h.r].tsugi));
+      var t = ireru(document.createElement('div'), 'taiou');
+      TAIOU.forEach(function (m, j) {
+        var b = ireru(document.createElement('button'), '', m);
+        b.type = 'button';
+        b.id = 'tai-' + i + '-' + j;
+        b.setAttribute('aria-pressed', h.t === j ? 'true' : 'false');
+        t.appendChild(b);
+      });
+      w.appendChild(t);
+      o.appendChild(w);
+    });
+  }
+  function show(id) {
+    var s = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== id; }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { show(g.getAttribute('data-go')); return; }
+    var h = e.target.closest('.han');
+    if (h) {
+      hito[0].r = +h.id.split('-')[1];
+      hito[0].t = -1;
+      kaku();
+      var k = el('inkan');
+      k.classList.add('ue');
+      void k.offsetWidth;
+      k.classList.remove('ue');
+      return;
+    }
+    var t = e.target.closest('.taiou button');
+    if (t) {
+      var p = t.id.split('-');
+      var d = hito[+p[1]];
+      d.t = d.t === +p[2] ? -1 : +p[2];
+      kaku();
+      el('tai-' + p[1] + '-' + p[2]).focus();
+      el('kotae').textContent = d.t < 0 ? d.na + 'の対応を外しました。' : d.na + '「' + TAIOU[d.t] + '」を書き足しました（見本なので、閉じると消えます）。';
+    }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

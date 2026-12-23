@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 ツムギ革工房 財布の仕様確認票（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：革を切る緑のマット・生成りの紙・焦げ茶・真鍮（設計書 §5.1） */
+    --bg: #f1eadf;
+    --paper: #fcf9f3;
+    --ink: #2b1f18;
+    --sub: #64544a;
+    --main: #4a2e20;
+    --on-main: #f8f0e4;
+    --mat: #38594e;
+    --mat-line: #4b6f62;
+    --gold: #b08d4f;
+    --gold-ink: #6b5020;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+    --kawa: #6b4029; --kawa-fuchi: #4c2b1a; --kawa-hikari: #8a583b;
+    --ito: #e9dcc0;
+    --kanagu: #c9a14a; --kanagu-fuchi: #8d6a22; --kanagu-hikari: #f0d891;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #2b1f18; color: var(--bg);
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 主役：カッティングマットの上の、選んだ色の財布 */
+  .mat { position: relative; background: var(--mat); overflow: hidden; box-shadow: 0 3px 10px rgba(43, 31, 24, .22); }
+  .mat svg { display: block; width: 100%; height: auto; }
+  .mat .moji { position: absolute; left: 16px; right: 16px; top: 8px; display: flex; align-items: baseline; gap: 10px; color: #fbf6ec; }
+  .mat h1 { font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.4; letter-spacing: .08em; }
+  .mat .mei { margin-left: auto; font-size: 12px; white-space: nowrap; }
+
+  /* 選ぶ所：革の端切れ・糸巻き・留め具 */
+  .erabu { padding: 4px 16px 0; }
+  .gyo { display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid rgba(74, 46, 32, .16); }
+  .gyo .na { flex: none; width: 44px; font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--main); }
+  .gyo .ima { flex: none; width: 74px; font-size: 13px; color: var(--sub); }
+  .gyo .narabi { flex: 1; display: flex; justify-content: flex-end; gap: 7px; }
+  .iro { appearance: none; border: 0; padding: 0; cursor: pointer; width: 34px; height: 32px; background: transparent; position: relative; }
+  .iro svg { display: block; width: 34px; height: 32px; filter: drop-shadow(0 1px 2px rgba(43, 31, 24, .3)); }
+  .iro[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -4px; height: 3px; border-radius: 2px; background: var(--gold); }
+  .ji { appearance: none; border: 0; cursor: pointer; min-width: 46px; min-height: 30px; border-radius: 4px; background: var(--paper); color: var(--ink);
+    font-family: var(--serif); font-size: 14px; letter-spacing: .06em; box-shadow: 0 0 0 1px rgba(74, 46, 32, .24) inset; }
+  .ji[aria-pressed="true"] { background: var(--main); color: var(--on-main); box-shadow: 0 0 0 1px var(--gold) inset; }
+
+  /* 下の札：変わった所と、確認票への入口 */
+  .fuda { display: flex; align-items: center; gap: 10px; margin: 8px 16px 0; padding: 6px 6px 6px 14px; border-radius: 6px; background: var(--paper);
+    box-shadow: 0 0 0 1px rgba(176, 141, 79, .55) inset, 0 1px 2px rgba(43, 31, 24, .08), 0 6px 14px rgba(43, 31, 24, .1); }
+  .fuda .naka { flex: 1; font-size: 14px; line-height: 1.4; }
+  .fuda .naka b { display: block; font-family: var(--serif); font-size: 12px; font-weight: 700; color: var(--gold-ink); letter-spacing: .08em; }
+  .osu { appearance: none; border: 0; cursor: pointer; min-height: 40px; padding: 0 16px; border-radius: 5px; background: var(--main); color: var(--on-main);
+    font-family: var(--serif); font-weight: 600; font-size: 14px; letter-spacing: .06em; box-shadow: 0 0 0 1px var(--gold) inset, 0 3px 8px rgba(74, 46, 32, .25); }
+  .osu.usui { background: transparent; color: var(--main); box-shadow: 0 0 0 1px rgba(74, 46, 32, .4) inset; }
+
+  /* 確認票：吊り札の形の紙 */
+  .hyo { position: relative; margin: 14px 16px 0; padding: 26px 16px 14px; border-radius: 22px 22px 8px 8px; background: var(--paper);
+    box-shadow: 0 0 0 1px rgba(74, 46, 32, .12) inset, 0 10px 24px rgba(43, 31, 24, .14); }
+  .hyo::before { content: ""; position: absolute; left: 50%; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 3px var(--gold); }
+  .hyo .atama { display: flex; align-items: baseline; margin-top: 4px; }
+  .hyo h2 { font-family: var(--serif); font-size: 19px; letter-spacing: .12em; color: var(--main); }
+  .hyo .ban { margin-left: auto; font-size: 12px; color: var(--sub); }
+  .hyo .e { margin: 8px 0; border-radius: 6px; background: var(--mat); overflow: hidden; }
+  .hyo .e svg { display: block; width: 100%; height: auto; }
+  .shiyo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin: 0; }
+  .shiyo div { display: flex; padding: 5px 0; border-bottom: 1px solid rgba(74, 46, 32, .16); font-size: 14px; }
+  .shiyo dt { color: var(--sub); }
+  .shiyo dd { margin: 0 0 0 auto; font-family: var(--serif); font-weight: 700; }
+  .dan { margin-top: 12px; font-family: var(--serif); font-weight: 700; font-size: 13px; color: var(--gold-ink); letter-spacing: .1em; }
+  .kiroku { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .kiroku li { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px dashed rgba(74, 46, 32, .24); }
+  .kiroku .t { flex: none; width: 52px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .ashi { display: flex; gap: 10px; margin: 14px 16px 16px; }
+  .ashi .osu { flex: 1; min-height: 44px; padding: 0 8px; }
+  .note { margin: 0 16px 16px; font-size: 13px; color: var(--sub); }
+
+  /* 選んだ色（札の名前で切り替える） */
+  .kawa0 { --kawa: #6b4029; --kawa-fuchi: #4c2b1a; --kawa-hikari: #8a583b; }
+  .kawa1 { --kawa: #b97a43; --kawa-fuchi: #875226; --kawa-hikari: #d89f68; }
+  .kawa2 { --kawa: #74303a; --kawa-fuchi: #4f1c25; --kawa-hikari: #96505a; }
+  .kawa3 { --kawa: #30405f; --kawa-fuchi: #1d2a43; --kawa-hikari: #526489; }
+  .kawa4 { --kawa: #33302e; --kawa-fuchi: #191716; --kawa-hikari: #5a5552; }
+  .ito0 { --ito: #e9dcc0; }
+  .ito1 { --ito: #d09a3e; }
+  .ito2 { --ito: #c4473d; }
+  .ito3 { --ito: #3a2115; }
+  .kana0 { --kanagu: #c9a14a; --kanagu-fuchi: #8d6a22; --kanagu-hikari: #f0d891; }
+  .kana1 { --kanagu: #bfc3c6; --kanagu-fuchi: #7c8287; --kanagu-hikari: #f2f4f5; }
+  .f-kawa { fill: var(--kawa); } .f-fuchi { fill: var(--kawa-fuchi); } .f-ito { fill: var(--ito); }
+  .f-kana { fill: var(--kanagu); } .f-kfuchi { fill: var(--kanagu-fuchi); }
+  .s-hikari { fill: none; stroke: var(--kawa-hikari); stroke-linecap: round; } .s-fuchi { stroke: var(--kawa-fuchi); }
+  .s-ito { fill: none; stroke: var(--ito); stroke-width: 2; stroke-dasharray: 7 4; stroke-linecap: round; }
+  .s-kfuchi { fill: none; stroke: var(--kanagu-fuchi); } .s-khikari { fill: none; stroke: var(--kanagu-hikari); stroke-linecap: round; }
+  .s-mat { fill: none; stroke: var(--mat-line); } .kage { opacity: .4; } .shiwa { opacity: .45; }
+  .saifu { position: relative; }
+  .kokuin { position: absolute; right: 19%; top: 75%; font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1; letter-spacing: .06em;
+    color: var(--kawa-hikari); text-shadow: 0 -1px 0 var(--kawa-fuchi); }
+  .e .kokuin { top: 68%; font-size: 14px; }
+  .hito { display: inline-block; margin-right: 10px; }
+  @media (max-width: 350px) { .gyo .na { width: 40px; } .gyo .ima { width: 60px; } .gyo .narabi { gap: 1px; } }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="仕様を選ぶ">
+    <div class="mat">
+      <div class="saifu kawa0 ito0 kana0" id="saifu-a"><svg viewBox="0,3,360,187" role="img" aria-label="選んだ色の財布の絵" xmlns="http://www.w3.org/2000/svg">
+        <path class="s-mat" d="M20,0 V200 M60,0 V200 M100,0 V200 M140,0 V200 M180,0 V200 M220,0 V200 M260,0 V200 M300,0 V200 M340,0 V200 M0,20 H360 M0,60 H360 M0,100 H360 M0,140 H360 M0,180 H360"/>
+        <rect class="kage" x="47" y="51" width="272" height="138" rx="13" fill="#1f362f"/>
+        <rect class="f-fuchi" x="42" y="44" width="272" height="138" rx="12"/>
+        <rect class="f-kawa" x="44" y="45" width="268" height="133" rx="11"/>
+        <path class="s-ito" d="M52,112 V160 Q52,170,62,170 H294 Q304,170,304,160 V112"/>
+        <path class="kage" d="M44,56 Q44,48,55,48 H301 Q312,48,312,59 V101 Q312,113,300,116 C250,124,222,134,178,134 C134,134,106,124,56,116 Q44,113,44,101 Z" fill="#1c120c"/>
+        <path class="f-fuchi" d="M42,55 Q42,43,54,43 H302 Q314,43,314,55 V97 Q314,109,302,112 C252,120,222,130,178,130 C134,130,104,120,54,112 Q42,109,42,97 Z"/>
+        <path class="f-kawa" d="M44,55 Q44,45,54,45 H302 Q312,45,312,55 V95 Q312,106,301,109 C251,117,222,127,178,127 C134,127,105,117,55,109 Q44,106,44,95 Z"/>
+        <path class="s-hikari" stroke-width="2.4" d="M58,49.5 H298"/>
+        <path class="s-ito" d="M52,60 V94 Q52,100,59,102 C107,110,134,119,178,119 C222,119,249,110,297,102 Q304,100,304,94 V60"/>
+        <path class="s-hikari shiwa" d="M74,66 C90,64,104,69,120,66 M84,84 C98,87,110,82,126,85 M222,68 C240,65,252,70,272,67 M236,88 C250,85,264,90,282,86 M150,60 C164,63,184,58,204,61"/>
+        <circle class="kage" cx="179.5" cy="102" r="13" fill="#1c120c"/>
+        <circle class="f-kfuchi" cx="178" cy="100" r="13"/>
+        <circle class="f-kana" cx="178" cy="99.4" r="11.6"/>
+        <circle class="s-kfuchi" cx="178" cy="99.4" r="7.4"/>
+        <path class="s-khikari" stroke-width="2.6" d="M170,95 C172,90.5,178,89,183,91"/>
+      </svg><span class="kokuin" id="kokuin-a">K.S</span></div>
+      <div class="moji"><h1>財布の仕様確認票</h1><p class="mei">見本用 ツムギ革工房</p></div>
+    </div>
+    <div class="erabu" id="erabu">
+      <div class="gyo"><span class="na">革</span><span class="ima" id="ima-0">焦げ茶</span><div class="narabi" role="group" aria-label="革を選ぶ">
+        <button type="button" class="iro" id="e-0-0" aria-pressed="true" aria-label="革 焦げ茶"><svg class="kawa0" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path class="f-kawa s-fuchi" stroke-width="1.4" d="M5,6 C12,4,24,5,31,4 C32,12,30,24,32,31 C24,32,12,30,4,32 C5,24,3,14,5,6 Z"/><path class="s-hikari" stroke-width="1.4" d="M9,10 H27 M9,27 H27"/></svg></button>
+        <button type="button" class="iro" id="e-0-1" aria-pressed="false" aria-label="革 キャメル"><svg class="kawa1" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path class="f-kawa s-fuchi" stroke-width="1.4" d="M5,6 C12,4,24,5,31,4 C32,12,30,24,32,31 C24,32,12,30,4,32 C5,24,3,14,5,6 Z"/><path class="s-hikari" stroke-width="1.4" d="M9,10 H27 M9,27 H27"/></svg></button>
+        <button type="button" class="iro" id="e-0-2" aria-pressed="false" aria-label="革 ワイン"><svg class="kawa2" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path class="f-kawa s-fuchi" stroke-width="1.4" d="M5,6 C12,4,24,5,31,4 C32,12,30,24,32,31 C24,32,12,30,4,32 C5,24,3,14,5,6 Z"/><path class="s-hikari" stroke-width="1.4" d="M9,10 H27 M9,27 H27"/></svg></button>
+        <button type="button" class="iro" id="e-0-3" aria-pressed="false" aria-label="革 紺"><svg class="kawa3" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path class="f-kawa s-fuchi" stroke-width="1.4" d="M5,6 C12,4,24,5,31,4 C32,12,30,24,32,31 C24,32,12,30,4,32 C5,24,3,14,5,6 Z"/><path class="s-hikari" stroke-width="1.4" d="M9,10 H27 M9,27 H27"/></svg></button>
+        <button type="button" class="iro" id="e-0-4" aria-pressed="false" aria-label="革 黒"><svg class="kawa4" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path class="f-kawa s-fuchi" stroke-width="1.4" d="M5,6 C12,4,24,5,31,4 C32,12,30,24,32,31 C24,32,12,30,4,32 C5,24,3,14,5,6 Z"/><path class="s-hikari" stroke-width="1.4" d="M9,10 H27 M9,27 H27"/></svg></button>
+      </div></div>
+      <div class="gyo"><span class="na">糸</span><span class="ima" id="ima-1">生成り</span><div class="narabi" role="group" aria-label="糸を選ぶ">
+        <button type="button" class="iro" id="e-1-0" aria-pressed="true" aria-label="糸 生成り"><svg class="ito0" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="3" width="20" height="5" rx="2" fill="#a87b4a"/><rect x="8" y="28" width="20" height="5" rx="2" fill="#a87b4a"/><rect class="f-ito" x="10" y="8" width="16" height="20" rx="1.5" stroke="#7a5a36" stroke-width="0.7"/><path class="kage" fill="none" stroke="#2b1f18" stroke-width="0.8" d="M10,12 L26,10.5 M10,16 L26,14.5 M10,20 L26,18.5 M10,24 L26,22.5"/></svg></button>
+        <button type="button" class="iro" id="e-1-1" aria-pressed="false" aria-label="糸 金茶"><svg class="ito1" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="3" width="20" height="5" rx="2" fill="#a87b4a"/><rect x="8" y="28" width="20" height="5" rx="2" fill="#a87b4a"/><rect class="f-ito" x="10" y="8" width="16" height="20" rx="1.5" stroke="#7a5a36" stroke-width="0.7"/><path class="kage" fill="none" stroke="#2b1f18" stroke-width="0.8" d="M10,12 L26,10.5 M10,16 L26,14.5 M10,20 L26,18.5 M10,24 L26,22.5"/></svg></button>
+        <button type="button" class="iro" id="e-1-2" aria-pressed="false" aria-label="糸 赤"><svg class="ito2" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="3" width="20" height="5" rx="2" fill="#a87b4a"/><rect x="8" y="28" width="20" height="5" rx="2" fill="#a87b4a"/><rect class="f-ito" x="10" y="8" width="16" height="20" rx="1.5" stroke="#7a5a36" stroke-width="0.7"/><path class="kage" fill="none" stroke="#2b1f18" stroke-width="0.8" d="M10,12 L26,10.5 M10,16 L26,14.5 M10,20 L26,18.5 M10,24 L26,22.5"/></svg></button>
+        <button type="button" class="iro" id="e-1-3" aria-pressed="false" aria-label="糸 焦げ茶"><svg class="ito3" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="3" width="20" height="5" rx="2" fill="#a87b4a"/><rect x="8" y="28" width="20" height="5" rx="2" fill="#a87b4a"/><rect class="f-ito" x="10" y="8" width="16" height="20" rx="1.5" stroke="#7a5a36" stroke-width="0.7"/><path class="kage" fill="none" stroke="#2b1f18" stroke-width="0.8" d="M10,12 L26,10.5 M10,16 L26,14.5 M10,20 L26,18.5 M10,24 L26,22.5"/></svg></button>
+      </div></div>
+      <div class="gyo"><span class="na">金具</span><span class="ima" id="ima-2">金</span><div class="narabi" role="group" aria-label="金具を選ぶ">
+        <button type="button" class="iro" id="e-2-0" aria-pressed="true" aria-label="金具 金"><svg class="kana0" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle class="f-kfuchi" cx="18" cy="18" r="14"/><circle class="f-kana" cx="18" cy="17.5" r="12.6"/><circle class="s-kfuchi" cx="18" cy="17.5" r="8"/><path class="s-khikari" stroke-width="2.6" d="M9.5,13 C12,8,18,6.5,23,9"/></svg></button>
+        <button type="button" class="iro" id="e-2-1" aria-pressed="false" aria-label="金具 銀"><svg class="kana1" viewBox="0,0,36,36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle class="f-kfuchi" cx="18" cy="18" r="14"/><circle class="f-kana" cx="18" cy="17.5" r="12.6"/><circle class="s-kfuchi" cx="18" cy="17.5" r="8"/><path class="s-khikari" stroke-width="2.6" d="M9.5,13 C12,8,18,6.5,23,9"/></svg></button>
+      </div></div>
+      <div class="gyo"><span class="na">刻印</span><span class="ima" id="ima-3">K.S</span><div class="narabi" role="group" aria-label="刻印を選ぶ">
+        <button type="button" class="ji" id="e-3-0" aria-pressed="true" aria-label="刻印 K.S">K.S</button>
+        <button type="button" class="ji" id="e-3-1" aria-pressed="false" aria-label="刻印 M.T">M.T</button>
+        <button type="button" class="ji" id="e-3-2" aria-pressed="false" aria-label="刻印 なし">なし</button>
+      </div></div>
+    </div>
+    <div class="fuda">
+      <p class="naka"><b id="fuda-dai"></b><span id="fuda-bun"></span></p>
+      <button type="button" class="osu" data-go="確認票">確認票へ</button>
+    </div>
+  </section>
+
+  <section data-screen="確認票" hidden>
+    <div class="hyo">
+      <div class="atama"><h2>確認票</h2><p class="ban">注文 18番・長財布</p></div>
+      <div class="e"><div class="saifu kawa0 ito0 kana0" id="saifu-b"><svg viewBox="0,30,360,166" role="img" aria-label="選んだ色の財布の絵" xmlns="http://www.w3.org/2000/svg">
+        <path class="s-mat" d="M20,0 V200 M60,0 V200 M100,0 V200 M140,0 V200 M180,0 V200 M220,0 V200 M260,0 V200 M300,0 V200 M340,0 V200 M0,20 H360 M0,60 H360 M0,100 H360 M0,140 H360 M0,180 H360"/>
+        <rect class="kage" x="47" y="51" width="272" height="138" rx="13" fill="#1f362f"/>
+        <rect class="f-fuchi" x="42" y="44" width="272" height="138" rx="12"/>
+        <rect class="f-kawa" x="44" y="45" width="268" height="133" rx="11"/>
+        <path class="s-ito" d="M52,112 V160 Q52,170,62,170 H294 Q304,170,304,160 V112"/>
+        <path class="kage" d="M44,56 Q44,48,55,48 H301 Q312,48,312,59 V101 Q312,113,300,116 C250,124,222,134,178,134 C134,134,106,124,56,116 Q44,113,44,101 Z" fill="#1c120c"/>
+        <path class="f-fuchi" d="M42,55 Q42,43,54,43 H302 Q314,43,314,55 V97 Q314,109,302,112 C252,120,222,130,178,130 C134,130,104,120,54,112 Q42,109,42,97 Z"/>
+        <path class="f-kawa" d="M44,55 Q44,45,54,45 H302 Q312,45,312,55 V95 Q312,106,301,109 C251,117,222,127,178,127 C134,127,105,117,55,109 Q44,106,44,95 Z"/>
+        <path class="s-hikari" stroke-width="2.4" d="M58,49.5 H298"/>
+        <path class="s-ito" d="M52,60 V94 Q52,100,59,102 C107,110,134,119,178,119 C222,119,249,110,297,102 Q304,100,304,94 V60"/>
+        <path class="s-hikari shiwa" d="M74,66 C90,64,104,69,120,66 M84,84 C98,87,110,82,126,85 M222,68 C240,65,252,70,272,67 M236,88 C250,85,264,90,282,86 M150,60 C164,63,184,58,204,61"/>
+        <circle class="kage" cx="179.5" cy="102" r="13" fill="#1c120c"/>
+        <circle class="f-kfuchi" cx="178" cy="100" r="13"/>
+        <circle class="f-kana" cx="178" cy="99.4" r="11.6"/>
+        <circle class="s-kfuchi" cx="178" cy="99.4" r="7.4"/>
+        <path class="s-khikari" stroke-width="2.6" d="M170,95 C172,90.5,178,89,183,91"/>
+      </svg><span class="kokuin" id="kokuin-b">K.S</span></div></div>
+      <dl class="shiyo" id="shiyo"></dl>
+      <p class="dan">確認の記録</p>
+      <ul class="kiroku" id="kiroku"></ul>
+    </div>
+    <div class="ashi">
+      <button type="button" class="osu usui" data-go="仕様を選ぶ">選び直す</button>
+      <button type="button" class="osu" id="kakunin">この形で確認</button>
+    </div>
+    <p class="note" id="kotae" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var KOU = [
+    { na: '革', shu: 'kawa', mono: ['焦げ茶', 'キャメル', 'ワイン', '紺', '黒'] },
+    { na: '糸', shu: 'ito', mono: ['生成り', '金茶', '赤', '焦げ茶'] },
+    { na: '金具', shu: 'kana', mono: ['金', '銀'] },
+    { na: '刻印', shu: '', mono: ['K.S', 'M.T', 'なし'] }
+  ];
+  var ima = [0, 0, 0, 0];
+  var kiroku = [{ t: '12/10', e: [0, 0, 1, 0] }, { t: '12/18', e: [0, 0, 0, 0] }];
+
+  function el(id) { return document.getElementById(id); }
+  function ireru(e, cls, moji) { if (cls) { e.className = cls; } if (moji !== undefined) { e.textContent = moji; } return e; }
+  function chigai(mae, ato) {
+    var o = [];
+    KOU.forEach(function (k, i) { if (mae[i] !== ato[i]) { o.push(k.na + ' ' + k.mono[mae[i]] + '→' + k.mono[ato[i]]); } });
+    return o;
+  }
+  function matome(o) { return o.length > 1 ? o[0] + ' ほか' + (o.length - 1) + 'つ' : o[0]; }
+  function saigo() { return kiroku[kiroku.length - 1]; }
+  function kaku() {
+    ['saifu-a', 'saifu-b'].forEach(function (id) {
+      KOU.forEach(function (k, i) {
+        if (!k.shu) { return; }
+        k.mono.forEach(function (m, j) { el(id).classList.toggle(k.shu + j, ima[i] === j); });
+      });
+    });
+    ['kokuin-a', 'kokuin-b'].forEach(function (id) { el(id).textContent = KOU[3].mono[ima[3]] === 'なし' ? '' : KOU[3].mono[ima[3]]; });
+    KOU.forEach(function (k, i) {
+      el('ima-' + i).textContent = k.mono[ima[i]];
+      k.mono.forEach(function (m, j) { el('e-' + i + '-' + j).setAttribute('aria-pressed', ima[i] === j ? 'true' : 'false'); });
+    });
+    var mi = chigai(saigo().e, ima);
+    var mae = chigai(kiroku[kiroku.length - 2].e, saigo().e);
+    el('fuda-dai').textContent = mi.length ? 'まだ確認していない変更' : saigo().t + ' 確認済み';
+    el('fuda-bun').textContent = mi.length ? matome(mi) : '変更 ' + matome(mae);
+    var d = el('shiyo');
+    d.textContent = '';
+    KOU.forEach(function (k, i) {
+      var w = document.createElement('div');
+      w.appendChild(ireru(document.createElement('dt'), '', k.na));
+      w.appendChild(ireru(document.createElement('dd'), '', k.mono[ima[i]]));
+      d.appendChild(w);
+    });
+    var u = el('kiroku');
+    u.textContent = '';
+    kiroku.forEach(function (x, i) {
+      var l = document.createElement('li');
+      l.appendChild(ireru(document.createElement('span'), 't', x.t));
+      var w = document.createElement('div');
+      (i === 0 ? ['最初の形を確認（金具 ' + KOU[2].mono[x.e[2]] + '）'] : ['変更'].concat(chigai(kiroku[i - 1].e, x.e))).forEach(function (m) {
+        w.appendChild(ireru(document.createElement('span'), 'hito', m));
+      });
+      l.appendChild(w);
+      u.appendChild(l);
+    });
+  }
+  function show(id) {
+    var s = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== id; }
+    el('kotae').textContent = chigai(saigo().e, ima).length ? '変更があります。「この形で確認」を押すと、前の形を残したまま記録します。' : '今の形は確認済みです。';
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { show(t.getAttribute('data-go')); return; }
+    var b = e.target.closest('#erabu button');
+    if (b) { var p = b.id.split('-'); ima[+p[1]] = +p[2]; kaku(); return; }
+    if (e.target.closest('#kakunin')) {
+      var c = chigai(saigo().e, ima);
+      if (!c.length) { el('kotae').textContent = '変更はありません。今の形は確認済みです。'; return; }
+      var n = new Date();
+      kiroku.push({ t: (n.getMonth() + 1) + '/' + n.getDate(), e: ima.slice() });
+      kaku();
+      el('kotae').textContent = '変更を記録しました（見本なので、閉じると消えます）。';
+    }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

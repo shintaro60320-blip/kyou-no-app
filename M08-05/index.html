@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 こもれび植木園 苗木の取り置き帳（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：朝の畑の空・若葉・深い森の緑・土の茶・生成りの紙・番号札の山吹（設計書 §5.1） */
+    --bg: #e4e9da;
+    --sora: #e9efe0;
+    --mori: #24402f;
+    --ink: #25301f;
+    --sub: #55604c;
+    --kami: #fffdf6;
+    --gold: #c99a2e;
+    --midori: #3f7a4a;
+    --tsuchi: #8a6a47;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p, dl, dd { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6db0; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #1b2f22; color: #f6f3e6;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+  .ue { padding: 4px 18px 0; text-align: center; background: var(--sora); }
+  .ue h1 { font-family: var(--serif); font-weight: 700; font-size: 23px; line-height: 30px; letter-spacing: .08em; }
+  .ue p { font-size: 12px; line-height: 18px; color: var(--sub); letter-spacing: .06em; }
+
+  /* 主役：畑の一列 */
+  .hatake { position: relative; background: var(--sora); aspect-ratio: 360 / 196; }
+  .hatake > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hikari { fill: #fff3c4; opacity: 0; transition: opacity .3s cubic-bezier(.3, .8, .3, 1); }
+  .hikari.tsuku { opacity: .85; }
+  .ki { position: absolute; top: 14%; height: 84%; width: 18.6%; appearance: none; border: 0; margin: 0; padding: 0; background: transparent; cursor: pointer; }
+  .ki span { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 8px; border-radius: 4px; background: var(--kami); color: var(--ink);
+    font-size: 13px; font-weight: 700; line-height: 21px; white-space: nowrap; border: 1px solid #c9bd9c; box-shadow: 0 1px 3px rgba(40, 50, 30, .35); }
+  .ki.tori span { background: var(--gold); border-color: #a67c1c; color: #2a2108; }
+  .ki[aria-pressed="true"] span { outline: 2px solid var(--mori); outline-offset: 1px; }
+  #ki-0 { left: 2.9%; } #ki-1 { left: 21.8%; } #ki-2 { left: 40.7%; } #ki-3 { left: 59.6%; } #ki-4 { left: 78.5%; }
+
+  /* 下：取り置きの札 */
+  .fuda { position: relative; display: flex; gap: 12px; margin: 0 12px; padding: 8px 12px 8px; background: var(--kami); border-radius: 6px; border-top: 3px solid var(--gold);
+    box-shadow: 0 2px 4px rgba(40, 55, 30, .16), 0 12px 22px rgba(40, 55, 30, .18); }
+  .shashin { flex: none; width: 74px; padding: 3px 3px 0; background: #fff; border: 1px solid #d8cfb6; box-shadow: 0 2px 5px rgba(40, 50, 30, .22); transform: rotate(-2deg); align-self: flex-start; }
+  .shashin svg { display: block; width: 100%; height: auto; background: #dfe9d2; }
+  .shashin .e { display: block; }
+  .shashin .e.kakusu { display: none; }
+  .shashin small { display: block; font-size: 12px; line-height: 18px; text-align: center; color: var(--sub); }
+  .naka { flex: 1; min-width: 0; }
+  .atama { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fuda h2 { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 28px; }
+  .in { padding: 0 10px; border-radius: 5px; background: #e7ecdf; color: var(--sub); font-size: 13px; font-weight: 700; line-height: 24px; white-space: nowrap; }
+  .in.tori { background: var(--gold); color: #2a2108; }
+  .fuda dl { display: grid; grid-template-columns: 3.4em 1fr; margin-top: 3px; font-size: 14px; line-height: 21px; }
+  .fuda dt { color: var(--sub); }
+  .fuda dd { font-weight: 600; }
+  .shita { padding: 10px 12px 0; }
+  .osu { appearance: none; border: 0; cursor: pointer; display: block; width: 100%; min-height: 44px; padding: 0 14px; border-radius: 7px; background: var(--mori); color: #fbf7e8;
+    font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: .04em; box-shadow: 0 1px 0 #4f7a5c inset, 0 4px 9px rgba(30, 50, 30, .32); }
+
+  /* 2枚目：出荷前の照合 */
+  .kaku { padding: 14px 12px 22px; }
+  .junbi { padding: 12px 14px; margin-bottom: 12px; text-align: center; border-radius: 6px; background: var(--kami); border-top: 3px solid var(--gold); box-shadow: 0 2px 4px rgba(40, 55, 30, .16), 0 10px 18px rgba(40, 55, 30, .14); }
+  .junbi b { display: block; font-family: var(--serif); font-size: 21px; line-height: 1.5; }
+  .junbi span { font-size: 13px; color: var(--sub); }
+  .junbi.ok { background: var(--midori); color: #fff; }
+  .junbi.ok span { color: #ecf5ea; }
+  .ookii { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; padding: 12px 14px; border-radius: 6px; background: var(--kami); box-shadow: 0 1px 3px rgba(40, 55, 30, .18), 0 6px 12px rgba(40, 55, 30, .1); }
+  .ookii .shashin { width: 116px; }
+  .ookii b { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+  .ookii p { font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .gyo { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; margin-bottom: 8px; padding: 7px 14px; border-radius: 6px; background: var(--kami); text-align: left; box-shadow: 0 1px 3px rgba(40, 55, 30, .18), 0 6px 12px rgba(40, 55, 30, .1); }
+  .gyo em { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #7f8b76; font-style: normal; font-weight: 700; line-height: 26px; text-align: center; color: transparent; }
+  .gyo[aria-pressed="true"] em { background: var(--midori); border-color: var(--midori); color: #fff; }
+  .gyo b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .gyo small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .kaku .osu { margin-top: 14px; }
+  @media (prefers-reduced-motion: reduce) { .hikari { transition: none; } }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <div class="ue">
+    <h1>苗木の取り置き帳</h1>
+    <p>見本用 こもれび植木園　ハナミズキの列</p>
+  </div>
+
+  <section data-screen="苗木の列">
+    <div class="hatake" role="group" aria-label="苗木をえらぶ">
+      <svg viewBox="0,0,360,196" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <!-- 空と遠くの山、生け垣 -->
+        <circle cx="318" cy="26" r="13" fill="#fbf0c9"/>
+        <path fill="#cfdcc4" d="M0,96 C40,70,80,78,120,88 C170,64,220,70,262,86 C300,72,336,78,360,90 V120 H0 Z"/>
+        <path fill="#9db58f" d="M0,104 C18,96,30,100,44,98 C60,92,78,100,96,97 C118,92,136,100,158,96 C182,92,200,100,224,97 C246,92,268,100,290,96 C312,92,338,100,360,97 V126 H0 Z"/>
+        <!-- 畑の土 -->
+        <path fill="#b79568" d="M0,120 H360 V196 H0 Z"/>
+        <path fill="#a5835a" d="M0,150 C90,144,270,144,360,150 V196 H0 Z"/>
+        <path fill="none" stroke="#927148" stroke-width="1.2" d="M0,132 H360 M0,186 C100,180,260,180,360,186"/>
+        <!-- えらんだ木のうしろの光 -->
+        <ellipse class="hikari" cx="44" cy="86" rx="31" ry="70"/>
+        <ellipse class="hikari" cx="112" cy="86" rx="31" ry="70"/>
+        <ellipse class="hikari" cx="180" cy="86" rx="31" ry="70"/>
+        <ellipse class="hikari" cx="248" cy="86" rx="31" ry="70"/>
+        <ellipse class="hikari" cx="316" cy="86" rx="31" ry="70"/>
+        <!-- 5番：まっすぐ -->
+        <path fill="none" stroke="#6f4f33" stroke-width="4" stroke-linecap="round" d="M44,148 V78"/>
+        <path fill="none" stroke="#6f4f33" stroke-width="2.2" stroke-linecap="round" d="M44,104 L32,90 M44,96 L57,82"/>
+        <path fill="#4f8a55" d="M44,34 C24,36,14,52,20,68 C12,80,24,96,40,92 C48,100,66,96,68,82 C80,70,72,50,60,46 C58,38,52,34,44,34 Z"/>
+        <path fill="#6ba567" d="M40,40 C28,42,22,54,27,64 C36,60,44,52,40,40 Z M56,54 C50,62,50,72,58,78 C66,72,66,60,56,54 Z"/>
+        <path fill="#2e2a26" d="M30,148 H58 L54,170 H34 Z"/><path fill="#46403a" d="M28,145 H60 V150 H28 Z"/>
+        <!-- 6番：まっすぐ・少し高い -->
+        <path fill="none" stroke="#6f4f33" stroke-width="4" stroke-linecap="round" d="M112,148 V70"/>
+        <path fill="none" stroke="#6f4f33" stroke-width="2.2" stroke-linecap="round" d="M112,100 L124,86 M112,90 L101,78"/>
+        <path fill="#4f8a55" d="M112,26 C94,28,84,42,90,58 C80,70,90,88,106,86 C116,94,134,88,136,74 C146,62,140,44,128,40 C126,30,120,26,112,26 Z"/>
+        <path fill="#6ba567" d="M106,32 C96,36,92,48,98,58 C106,52,112,44,106,32 Z M124,50 C118,58,118,68,126,74 C132,66,132,56,124,50 Z"/>
+        <path fill="#2e2a26" d="M98,148 H126 L122,170 H102 Z"/><path fill="#46403a" d="M96,145 H128 V150 H96 Z"/>
+        <!-- 7番：幹が途中で右へ曲がった一本 -->
+        <path fill="none" stroke="#6f4f33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M174,148 V122 L192,104 V76"/>
+        <path fill="none" stroke="#6f4f33" stroke-width="2.2" stroke-linecap="round" d="M192,96 L204,84 M192,88 L181,76"/>
+        <path fill="#4f8a55" d="M192,30 C174,32,164,46,170,62 C162,74,172,90,188,88 C198,96,214,90,216,76 C226,64,220,46,208,42 C206,34,200,30,192,30 Z"/>
+        <path fill="#6ba567" d="M186,36 C176,40,172,52,178,62 C186,56,192,48,186,36 Z M204,54 C198,62,198,72,206,78 C212,70,212,60,204,54 Z"/>
+        <path fill="#2e2a26" d="M160,148 H188 L184,170 H164 Z"/><path fill="#46403a" d="M158,145 H190 V150 H158 Z"/>
+        <path fill="none" stroke="#c99a2e" stroke-width="2.4" stroke-linecap="round" d="M170,128 H179"/>
+        <!-- 8番：まっすぐ -->
+        <path fill="none" stroke="#6f4f33" stroke-width="4" stroke-linecap="round" d="M248,148 V74"/>
+        <path fill="none" stroke="#6f4f33" stroke-width="2.2" stroke-linecap="round" d="M248,102 L236,88 M248,92 L260,80"/>
+        <path fill="#4f8a55" d="M248,30 C230,32,220,46,226,62 C216,74,228,92,244,88 C252,96,270,92,272,78 C284,66,276,48,264,44 C262,34,256,30,248,30 Z"/>
+        <path fill="#6ba567" d="M242,36 C232,40,228,52,234,62 C242,56,248,48,242,36 Z M260,54 C254,62,254,72,262,78 C268,70,268,60,260,54 Z"/>
+        <path fill="#2e2a26" d="M234,148 H262 L258,170 H238 Z"/><path fill="#46403a" d="M232,145 H264 V150 H232 Z"/>
+        <!-- 9番：まっすぐ・小さめ -->
+        <path fill="none" stroke="#6f4f33" stroke-width="4" stroke-linecap="round" d="M316,148 V86"/>
+        <path fill="none" stroke="#6f4f33" stroke-width="2.2" stroke-linecap="round" d="M316,108 L328,96 M316,102 L305,90"/>
+        <path fill="#4f8a55" d="M316,44 C300,46,292,58,297,72 C290,82,300,96,313,94 C322,100,336,96,338,84 C346,74,341,58,330,55 C328,48,322,44,316,44 Z"/>
+        <path fill="#6ba567" d="M311,50 C302,53,299,63,304,72 C311,67,316,60,311,50 Z M327,66 C322,72,322,80,329,85 C334,79,334,71,327,66 Z"/>
+        <path fill="#2e2a26" d="M302,148 H330 L326,170 H306 Z"/><path fill="#46403a" d="M300,145 H332 V150 H300 Z"/>
+      </svg>
+      <button type="button" class="ki" id="ki-0"><span>5番</span></button>
+      <button type="button" class="ki" id="ki-1"><span>6番</span></button>
+      <button type="button" class="ki tori" id="ki-2"><span>7番</span></button>
+      <button type="button" class="ki" id="ki-3"><span>8番</span></button>
+      <button type="button" class="ki" id="ki-4"><span>9番</span></button>
+    </div>
+    <div class="fuda" aria-live="polite">
+      <div class="shashin">
+        <span class="e" id="e-massugu"><svg viewBox="0,0,68,74" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#b79568" d="M0,58 H68 V74 H0 Z"/>
+          <path fill="none" stroke="#6f4f33" stroke-width="3.4" stroke-linecap="round" d="M34,60 V30"/>
+          <path fill="#4f8a55" d="M34,6 C22,7,16,16,20,26 C15,33,22,43,32,41 C38,46,49,42,50,34 C56,27,52,16,45,14 C44,9,39,6,34,6 Z"/>
+          <path fill="#2e2a26" d="M26,58 H42 L40,70 H28 Z"/>
+        </svg></span>
+        <span class="e" id="e-magari"><svg viewBox="0,0,68,74" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#b79568" d="M0,58 H68 V74 H0 Z"/>
+          <path fill="none" stroke="#6f4f33" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M28,60 V46 L40,35 V26"/>
+          <path fill="#4f8a55" d="M40,4 C28,5,22,14,26,24 C21,31,28,41,38,39 C44,44,55,40,56,32 C62,25,58,14,51,12 C50,7,45,4,40,4 Z"/>
+          <path fill="#2e2a26" d="M20,58 H36 L34,70 H22 Z"/>
+        </svg></span>
+        <small>選んだ日</small>
+      </div>
+      <div class="naka">
+        <div class="atama"><h2 id="na"></h2><span class="in" id="in"></span></div>
+        <dl><dt>高さ</dt><dd id="takasa"></dd><dt>形</dt><dd id="katachi"></dd><dt>お客様</dt><dd id="saki"></dd></dl>
+      </div>
+    </div>
+    <div class="shita"><button type="button" class="osu" data-go="出荷前の照合">出荷前の照合へ</button></div>
+  </section>
+
+  <section data-screen="出荷前の照合" hidden>
+    <div class="kaku">
+      <div class="junbi" id="junbi" aria-live="polite"><b id="junbi-na"></b><span id="junbi-ato"></span></div>
+      <div class="ookii">
+        <div class="shashin">
+          <svg viewBox="0,0,68,74" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#b79568" d="M0,58 H68 V74 H0 Z"/>
+            <path fill="none" stroke="#6f4f33" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M28,60 V46 L40,35 V26"/>
+            <path fill="#4f8a55" d="M40,4 C28,5,22,14,26,24 C21,31,28,41,38,39 C44,44,55,40,56,32 C62,25,58,14,51,12 C50,7,45,4,40,4 Z"/>
+            <path fill="#2e2a26" d="M24,58 H40 L38,70 H26 Z"/>
+          </svg>
+          <small>選んだ日</small>
+        </div>
+        <div><b>7番　ハナミズキ</b><p>見本 太郎 様のお取り置き<br>出荷は 5月12日</p></div>
+      </div>
+      <div>
+        <button type="button" class="gyo" id="gyo-0"><em>✓</em><span><b>番号札が 7番</b><small>鉢に付いた札の番号を見る</small></span></button>
+        <button type="button" class="gyo" id="gyo-1"><em>✓</em><span><b>幹の曲がりが写真と同じ</b><small>現物と写真を並べて見比べる</small></span></button>
+        <button type="button" class="gyo" id="gyo-2"><em>✓</em><span><b>高さが 1.5m くらい</b><small>となりの木と取り違えていない</small></span></button>
+      </div>
+      <button type="button" class="osu" data-go="苗木の列">苗木の列へ戻る</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var KI = [
+    { na: '5番', tori: false, takasa: '1.4m', katachi: '幹はまっすぐ', saki: 'まだありません', magari: false },
+    { na: '6番', tori: false, takasa: '1.6m', katachi: '幹はまっすぐ・背が高い', saki: 'まだありません', magari: false },
+    { na: '7番', tori: true, takasa: '1.5m', katachi: '幹が途中で右へ曲がる', saki: '見本 太郎 様', magari: true },
+    { na: '8番', tori: false, takasa: '1.5m', katachi: '幹はまっすぐ', saki: 'まだありません', magari: false },
+    { na: '9番', tori: false, takasa: '1.3m', katachi: '幹はまっすぐ・小ぶり', saki: 'まだありません', magari: false }
+  ];
+  var MITA = [true, false, false];
+  var ERABI = 2;
+  function el(id) { return document.getElementById(id); }
+  var HIKARI = document.querySelectorAll('.hikari');
+  function kaku() {
+    var k = KI[ERABI];
+    KI.forEach(function (x, i) {
+      HIKARI[i].classList.toggle('tsuku', i === ERABI);
+      el('ki-' + i).setAttribute('aria-pressed', i === ERABI ? 'true' : 'false');
+    });
+    el('na').textContent = k.na;
+    el('in').textContent = k.tori ? 'お取り置き' : '販売中';
+    el('in').className = k.tori ? 'in tori' : 'in';
+    el('takasa').textContent = k.takasa;
+    el('katachi').textContent = k.katachi;
+    el('saki').textContent = k.saki;
+    el('e-magari').classList.toggle('kakusu', !k.magari);
+    el('e-massugu').classList.toggle('kakusu', k.magari);
+  }
+  function ichiran() {
+    var nokori = 0;
+    MITA.forEach(function (m, i) {
+      el('gyo-' + i).setAttribute('aria-pressed', m ? 'true' : 'false');
+      if (!m) { nokori += 1; }
+    });
+    el('junbi').className = nokori ? 'junbi' : 'junbi ok';
+    el('junbi-na').textContent = nokori ? 'あと ' + nokori + 'つ' : 'この一本で出荷できます';
+    el('junbi-ato').textContent = nokori ? '現物を見て、確かめた行を押してください' : '写真と番号札がそろいました';
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var s = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var k = e.target.closest('.ki');
+    if (k) { ERABI = +k.id.split('-')[1]; kaku(); return; }
+    var r = e.target.closest('.gyo');
+    if (r) {
+      var n = +r.id.split('-')[1];
+      MITA[n] = !MITA[n];
+      ichiran();
+    }
+  });
+  kaku();
+  ichiran();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

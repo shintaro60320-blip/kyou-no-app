@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 ひだまり写真館 家族写真の組合せ表（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：暗室の墨色・フィルムのべた焼き・印画紙の生成り・七五三の朱（設計書 §5.1） */
+    --bg: #171514;
+    --sumi: #211e1c;
+    --film: #0f0e0d;
+    --kami: #f7f1e3;
+    --ink: #262220;
+    --sub: #c9bfae;
+    --sub-ink: #5d544a;
+    --shu: #b5323a;
+    --gold: #d9b56a;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--kami); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #7fb2e6; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #000; color: #f3ecdd;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：屋号と題を中央に、金の細い罫 */
+  .ue { padding: 7px 14px 6px; text-align: center; background: var(--sumi); border-bottom: 1px solid var(--gold); }
+  .ue small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .3em; color: var(--gold); }
+  .ue h1 { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 30px; letter-spacing: .12em; }
+
+  /* お客様と、残りの数 */
+  .nokori { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px 6px; }
+  .nokori p { font-size: 13px; line-height: 19px; color: var(--sub); }
+  .nokori p b { display: block; font-family: var(--serif); font-size: 17px; line-height: 23px; font-weight: 700; color: var(--kami); }
+  .kazu { flex: none; padding: 2px 14px 3px; border-radius: 4px; background: var(--shu); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 30px; letter-spacing: .06em;
+    box-shadow: 0 1px 0 #d8656b inset, 0 4px 10px rgba(0, 0, 0, .5); white-space: nowrap; }
+  .kazu.ok { background: var(--gold); color: #2a2110; box-shadow: 0 1px 0 #f0d9a4 inset, 0 4px 10px rgba(0, 0, 0, .5); }
+
+  /* 主役：フィルムのべた焼き */
+  .beta { position: relative; margin: 0 8px; padding: 15px 7px; background: var(--film); border-radius: 3px; box-shadow: 0 2px 4px rgba(0, 0, 0, .6), 0 12px 24px rgba(0, 0, 0, .5); }
+  .ana { position: absolute; left: 0; right: 0; height: 11px; }
+  .ana.ue-ana { top: 2px; }
+  .ana.shita-ana { bottom: 2px; }
+  .ana svg { display: block; width: 100%; height: 100%; }
+  .koma { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 6px; }
+  .mai { position: relative; appearance: none; cursor: pointer; margin: 0; padding: 3px 3px 1px; border: 0; border-radius: 2px; background: var(--kami); color: var(--ink); text-align: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+  .mai svg { display: block; width: 100%; height: auto; }
+  .mai b { display: block; font-size: 13px; line-height: 20px; font-weight: 700; white-space: nowrap; }
+  .mai em { position: absolute; right: 5px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: var(--shu); color: #fff; font-style: normal; font-family: var(--serif); font-size: 13px; font-weight: 700; line-height: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+  .mai[aria-pressed="false"] { background: transparent; color: var(--kami); box-shadow: none; outline: 2px dashed var(--gold); outline-offset: -2px; }
+  .mai[aria-pressed="false"] svg { opacity: .3; }
+  .mai[aria-pressed="false"] em { background: transparent; color: var(--gold); box-shadow: none; width: auto; padding: 0 5px; border-radius: 3px; border: 1px solid var(--gold); font-size: 12px; line-height: 18px; height: auto; }
+  .beta.shibori .mai[aria-pressed="true"] { display: none; }
+
+  /* 下：まだ撮っていない組み合わせ */
+  .shita { padding: 9px 12px 14px; }
+  .shita p { font-size: 13px; line-height: 19px; color: var(--sub); }
+  .shita p b { font-family: var(--serif); font-size: 16px; color: var(--kami); }
+  .futatsu { display: flex; gap: 8px; margin-top: 7px; }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 44px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--gold); background: transparent; color: var(--kami);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+  .osu[aria-pressed="true"] { background: var(--gold); color: #2a2110; }
+  .osu.koi { background: var(--kami); border-color: var(--kami); color: var(--ink); box-shadow: 0 4px 10px rgba(0, 0, 0, .45); }
+
+  /* 2枚目：希望の受付 */
+  .kaku { padding: 12px 12px 22px; }
+  .matome { margin-bottom: 12px; padding: 10px 14px; text-align: center; border-radius: 4px; background: var(--sumi); border-top: 2px solid var(--gold); }
+  .matome b { display: block; font-family: var(--serif); font-size: 20px; line-height: 1.5; }
+  .matome span { font-size: 13px; color: var(--sub); }
+  .gyo { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin-bottom: 7px; padding: 6px 14px; border-radius: 4px; background: var(--kami); color: var(--ink); text-align: left;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .5), 0 6px 12px rgba(0, 0, 0, .3); }
+  .gyo em { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #8a7f72; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; color: transparent; }
+  .gyo[aria-pressed="true"] em { background: var(--shu); border-color: var(--shu); color: #fff; }
+  .gyo b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .gyo small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub-ink); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="撮影の確認">
+    <div class="ue"><small>HIDAMARI PHOTO</small><h1>家族写真の組合せ表</h1></div>
+
+    <div class="nokori" aria-live="polite">
+      <p>七五三の撮影<b>見本 さくら 様</b></p>
+      <span class="kazu" id="kazu"></span>
+    </div>
+
+    <div class="beta" id="beta">
+      <div class="ana ue-ana"><svg viewBox="0,0,360,11" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#3a3632" d="M8,2 H18 V9 H8 Z M28,2 H38 V9 H28 Z M48,2 H58 V9 H48 Z M68,2 H78 V9 H68 Z M88,2 H98 V9 H88 Z M108,2 H118 V9 H108 Z M128,2 H138 V9 H128 Z M148,2 H158 V9 H148 Z M168,2 H178 V9 H168 Z M188,2 H198 V9 H188 Z M208,2 H218 V9 H208 Z M228,2 H238 V9 H228 Z M248,2 H258 V9 H248 Z M268,2 H278 V9 H268 Z M288,2 H298 V9 H288 Z M308,2 H318 V9 H308 Z M328,2 H338 V9 H328 Z M348,2 H358 V9 H348 Z"/></svg></div>
+      <div class="koma" role="group" aria-label="撮りたい組み合わせ。撮ったら押して印を付ける">
+        <button type="button" class="mai" id="mai-0">
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#8a8f96" d="M6,64 V34 Q14,25,22,34 V64 Z"/><circle cx="14" cy="20" r="6" fill="#e9c9a8"/><path fill="#d9d9d6" d="M8,20 A6,6,0,0,1,20,20 Z"/>
+            <path fill="#33475b" d="M24,64 V32 Q32,23,40,32 V64 Z"/><circle cx="32" cy="18" r="6" fill="#e9c9a8"/><path fill="#2b2622" d="M26,18 A6,6,0,0,1,38,18 Z"/>
+            <path fill="#2f3f5c" d="M56,64 V34 Q64,25,72,34 V64 Z"/><circle cx="64" cy="20" r="6" fill="#e9c9a8"/><path fill="#2b2622" d="M58,22 V19 A6,6,0,0,1,70,19 V22 Z"/>
+            <path fill="#b5323a" d="M42,64 V46 Q48,39,54,46 V64 Z"/><circle cx="48" cy="35" r="5" fill="#e9c9a8"/><path fill="#2b2622" d="M43,35 A5,5,0,0,1,53,35 Z"/><path fill="#e3b22f" d="M42,51 H54 V54 H42 Z"/>
+            <path fill="#3f5d4a" d="M76,64 V44 Q82,37,88,44 V64 Z"/><circle cx="82" cy="33" r="5" fill="#e9c9a8"/><path fill="#2b2622" d="M77,33 A5,5,0,0,1,87,33 Z"/>
+          </svg><b>家族全員</b><em></em></button>
+        <button type="button" class="mai" id="mai-1">
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#b5323a" d="M39,64 V40 Q48,30,57,40 V64 Z"/><circle cx="48" cy="25" r="7" fill="#e9c9a8"/><path fill="#2b2622" d="M41,25 A7,7,0,0,1,55,25 Z"/><path fill="#e3b22f" d="M39,47 H57 V51 H39 Z"/>
+          </svg><b>お子さま一人</b><em></em></button>
+        <button type="button" class="mai" id="mai-2">
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#b5323a" d="M27,64 V42 Q35,33,43,42 V64 Z"/><circle cx="35" cy="28" r="6" fill="#e9c9a8"/><path fill="#2b2622" d="M29,28 A6,6,0,0,1,41,28 Z"/><path fill="#e3b22f" d="M27,48 H43 V52 H27 Z"/>
+            <path fill="#3f5d4a" d="M53,64 V38 Q61,29,69,38 V64 Z"/><circle cx="61" cy="24" r="6" fill="#e9c9a8"/><path fill="#2b2622" d="M55,24 A6,6,0,0,1,67,24 Z"/>
+          </svg><b>きょうだい</b><em></em></button>
+        <button type="button" class="mai" id="mai-3">
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#33475b" d="M20,64 V32 Q29,22,38,32 V64 Z"/><circle cx="29" cy="17" r="6.5" fill="#e9c9a8"/><path fill="#2b2622" d="M22.5,17 A6.5,6.5,0,0,1,35.5,17 Z"/>
+            <path fill="#2f3f5c" d="M58,64 V34 Q67,24,76,34 V64 Z"/><circle cx="67" cy="19" r="6.5" fill="#e9c9a8"/><path fill="#2b2622" d="M60.5,22 V18 A6.5,6.5,0,0,1,73.5,18 V22 Z"/>
+            <path fill="#b5323a" d="M41,64 V46 Q48,38,55,46 V64 Z"/><circle cx="48" cy="34" r="5.5" fill="#e9c9a8"/><path fill="#2b2622" d="M42.5,34 A5.5,5.5,0,0,1,53.5,34 Z"/><path fill="#e3b22f" d="M41,51 H55 V54 H41 Z"/>
+          </svg><b>ご両親と</b><em></em></button>
+        <button type="button" class="mai" id="mai-4">
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#2f3f5c" d="M30,64 V34 Q39,24,48,34 V64 Z"/><circle cx="39" cy="19" r="6.5" fill="#e9c9a8"/><path fill="#2b2622" d="M32.5,22 V18 A6.5,6.5,0,0,1,45.5,18 V22 Z"/>
+            <path fill="#b5323a" d="M51,64 V46 Q58,38,65,46 V64 Z"/><circle cx="58" cy="34" r="5.5" fill="#e9c9a8"/><path fill="#2b2622" d="M52.5,34 A5.5,5.5,0,0,1,63.5,34 Z"/><path fill="#e3b22f" d="M51,51 H65 V54 H51 Z"/>
+          </svg><b>母と二人</b><em></em></button>
+        <button type="button" class="mai" id="mai-5">
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#8a8f96" d="M28,64 V34 Q37,24,46,34 V64 Z"/><circle cx="37" cy="19" r="6.5" fill="#e9c9a8"/><path fill="#d9d9d6" d="M30.5,19 A6.5,6.5,0,0,1,43.5,19 Z"/>
+            <path fill="none" stroke="#7a5638" stroke-width="2" stroke-linecap="round" d="M26,40 V62"/>
+            <path fill="#b5323a" d="M50,64 V46 Q57,38,64,46 V64 Z"/><circle cx="57" cy="34" r="5.5" fill="#e9c9a8"/><path fill="#2b2622" d="M51.5,34 A5.5,5.5,0,0,1,62.5,34 Z"/><path fill="#e3b22f" d="M50,51 H64 V54 H50 Z"/>
+          </svg><b>祖父と二人</b><em></em></button>
+        <button type="button" class="mai" id="mai-6" hidden>
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#33475b" d="M30,64 V32 Q39,22,48,32 V64 Z"/><circle cx="39" cy="17" r="6.5" fill="#e9c9a8"/><path fill="#2b2622" d="M32.5,17 A6.5,6.5,0,0,1,45.5,17 Z"/>
+            <path fill="#b5323a" d="M51,64 V46 Q58,38,65,46 V64 Z"/><circle cx="58" cy="34" r="5.5" fill="#e9c9a8"/><path fill="#2b2622" d="M52.5,34 A5.5,5.5,0,0,1,63.5,34 Z"/><path fill="#e3b22f" d="M51,51 H65 V54 H51 Z"/>
+          </svg><b>父と二人</b><em></em></button>
+        <button type="button" class="mai" id="mai-7" hidden>
+          <svg viewBox="0,0,96,64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e9e0cd" d="M0,0 H96 V64 H0 Z"/><path fill="#d8cbb0" d="M0,54 H96 V64 H0 Z"/>
+            <path fill="#8a8f96" d="M14,64 V34 Q23,24,32,34 V64 Z"/><circle cx="23" cy="19" r="6.5" fill="#e9c9a8"/><path fill="#d9d9d6" d="M16.5,19 A6.5,6.5,0,0,1,29.5,19 Z"/>
+            <path fill="#33475b" d="M36,64 V32 Q45,22,54,32 V64 Z"/><circle cx="45" cy="17" r="6.5" fill="#e9c9a8"/><path fill="#2b2622" d="M38.5,17 A6.5,6.5,0,0,1,51.5,17 Z"/>
+            <path fill="#2f3f5c" d="M60,64 V34 Q69,24,78,34 V64 Z"/><circle cx="69" cy="19" r="6.5" fill="#e9c9a8"/><path fill="#2b2622" d="M62.5,22 V18 A6.5,6.5,0,0,1,75.5,18 V22 Z"/>
+          </svg><b>祖父とご両親</b><em></em></button>
+      </div>
+      <div class="ana shita-ana"><svg viewBox="0,0,360,11" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#3a3632" d="M8,2 H18 V9 H8 Z M28,2 H38 V9 H28 Z M48,2 H58 V9 H48 Z M68,2 H78 V9 H68 Z M88,2 H98 V9 H88 Z M108,2 H118 V9 H108 Z M128,2 H138 V9 H128 Z M148,2 H158 V9 H148 Z M168,2 H178 V9 H168 Z M188,2 H198 V9 H188 Z M208,2 H218 V9 H208 Z M228,2 H238 V9 H228 Z M248,2 H258 V9 H248 Z M268,2 H278 V9 H268 Z M288,2 H298 V9 H288 Z M308,2 H318 V9 H308 Z M328,2 H338 V9 H328 Z M348,2 H358 V9 H348 Z"/></svg></div>
+    </div>
+
+    <div class="shita">
+      <p aria-live="polite">まだ撮っていない：<b id="mada"></b></p>
+      <div class="futatsu">
+        <button type="button" class="osu" id="shibori" aria-pressed="false">残りだけ見る</button>
+        <button type="button" class="osu koi" data-go="希望の受付">希望の受付へ</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="希望の受付" hidden>
+    <div class="ue"><small>HIDAMARI PHOTO</small><h1>希望の受付</h1></div>
+    <div class="kaku">
+      <div class="matome" aria-live="polite"><b id="kibou-kazu"></b><span>撮りたい組み合わせを、先にえらんでいただきます</span></div>
+      <div>
+        <button type="button" class="gyo" id="gyo-0"><em>✓</em><span><b>家族全員</b><small>ご家族みなさんで</small></span></button>
+        <button type="button" class="gyo" id="gyo-1"><em>✓</em><span><b>お子さま一人</b><small>着物の全身と、お顔のアップ</small></span></button>
+        <button type="button" class="gyo" id="gyo-2"><em>✓</em><span><b>きょうだい</b><small>お兄ちゃんと並んで</small></span></button>
+        <button type="button" class="gyo" id="gyo-3"><em>✓</em><span><b>ご両親と</b><small>お子さまを真ん中に</small></span></button>
+        <button type="button" class="gyo" id="gyo-4"><em>✓</em><span><b>母と二人</b><small>手をつないで</small></span></button>
+        <button type="button" class="gyo" id="gyo-5"><em>✓</em><span><b>祖父と二人</b><small>遠くから来てくださるので、ぜひ</small></span></button>
+        <button type="button" class="gyo" id="gyo-6"><em>✓</em><span><b>父と二人</b><small>ご希望があれば</small></span></button>
+        <button type="button" class="gyo" id="gyo-7"><em>✓</em><span><b>祖父とご両親</b><small>ご希望があれば</small></span></button>
+      </div>
+      <div class="futatsu">
+        <button type="button" class="osu koi" data-go="撮影の確認">撮影の確認へ戻る</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var NA = ['家族全員', 'お子さま一人', 'きょうだい', 'ご両親と', '母と二人', '祖父と二人', '父と二人', '祖父とご両親'];
+  var KIBOU = [true, true, true, true, true, true, false, false];
+  var TOTTA = [true, true, true, true, true, false, false, false];
+  var SHIBORI = false;
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var nokori = [];
+    var kibou = 0;
+    NA.forEach(function (na, i) {
+      var m = el('mai-' + i);
+      m.hidden = !KIBOU[i];
+      m.setAttribute('aria-pressed', TOTTA[i] ? 'true' : 'false');
+      m.querySelector('em').textContent = TOTTA[i] ? '済' : 'まだ';
+      el('gyo-' + i).setAttribute('aria-pressed', KIBOU[i] ? 'true' : 'false');
+      if (KIBOU[i]) { kibou += 1; if (!TOTTA[i]) { nokori.push(na); } }
+    });
+    el('kazu').className = nokori.length ? 'kazu' : 'kazu ok';
+    el('kazu').textContent = nokori.length ? '残り ' + nokori.length + '組' : '全部 撮りました';
+    el('mada').textContent = nokori.length ? nokori.join('・') : 'ありません';
+    el('kibou-kazu').textContent = 'ご希望 ' + kibou + '組';
+    el('beta').className = SHIBORI ? 'beta shibori' : 'beta';
+    el('shibori').setAttribute('aria-pressed', SHIBORI ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var s = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var m = e.target.closest('.mai');
+    if (m) { var n = +m.id.split('-')[1]; TOTTA[n] = !TOTTA[n]; kaku(); return; }
+    var r = e.target.closest('.gyo');
+    if (r) { var k = +r.id.split('-')[1]; KIBOU[k] = !KIBOU[k]; if (!KIBOU[k]) { TOTTA[k] = false; } kaku(); return; }
+    if (e.target.closest('#shibori')) { SHIBORI = !SHIBORI; kaku(); }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

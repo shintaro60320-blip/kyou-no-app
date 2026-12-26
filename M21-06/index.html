@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 こかげ家具店 通り道の確認票（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：胡桃の濃い木・白木・図面の方眼紙・青鉛筆・巻き尺の黄（設計書 §5.1） */
+    --bg: #ece3d3;
+    --kurumi: #33241b;
+    --ink: #2b211a;
+    --sub: #5f5246;
+    --kami: #fffaf0;
+    --hougan: #f4ecdb;
+    --ao: #2f5673;
+    --gold: #e3b22f;
+    --gold-ink: #5a4200;
+    --aka: #9a3b2c;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p, dl, dd { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6db0; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #1f1611; color: #f8f1e2;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：胡桃の木の帯に、屋号と題を左寄せ */
+  .ue { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 5px 14px 6px; background: var(--kurumi); color: #f8f1e2; border-bottom: 3px solid var(--gold); }
+  .ue small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .22em; color: #e9c877; }
+  .ue h1 { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: .08em; }
+  .kiri { appearance: none; cursor: pointer; flex: none; min-height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid #e9c877; background: transparent; color: #f8f1e2; font-size: 13px; font-weight: 600; }
+
+  /* 主役1：家具の図面（方眼紙に青鉛筆） */
+  .zumen { position: relative; aspect-ratio: 360 / 90; background: var(--hougan); border-bottom: 1px solid #d9ccb2; }
+  .zumen > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .zumen span { position: absolute; padding: 0 5px; background: var(--hougan); color: var(--ao); font-size: 13px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+  .zumen .haba-ji { left: 22%; top: 5%; }
+  .zumen .taka-ji { left: 21%; top: 61%; }
+  .zumen .na { right: 2%; top: 5%; width: 30%; padding: 0; background: transparent; color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 22px; white-space: normal; }
+  .zumen .saki { right: 2%; bottom: 4%; width: 30%; padding: 0; background: transparent; color: var(--sub); font-size: 12px; font-weight: 400; line-height: 17px; white-space: normal; }
+
+  /* 主役2：通り道に巻き尺を当てる */
+  .michi { position: relative; padding: 6px 10px 0; }
+  .michi p { font-size: 13px; line-height: 18px; color: var(--sub); letter-spacing: .04em; }
+  .narabi { position: relative; display: flex; gap: 6px; margin-top: 5px; padding-bottom: 20px; }
+  .maki { position: absolute; left: -10px; right: -10px; bottom: 4px; height: 14px; background: var(--gold); box-shadow: 0 1px 0 #f5d776 inset, 0 2px 4px rgba(60, 40, 10, .28); }
+  .maki svg { display: block; width: 100%; height: 100%; }
+  .ba { position: relative; flex: 1; min-width: 0; appearance: none; cursor: pointer; margin: 0; padding: 3px 3px 2px; border: 1px solid #d6c9ae; border-radius: 4px; background: #fff;
+    box-shadow: 0 1px 2px rgba(60, 40, 20, .2), 0 6px 10px rgba(60, 40, 20, .12); text-align: center; }
+  .ba svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+  .ba b { display: block; font-size: 12px; line-height: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .ba span { position: absolute; left: 50%; bottom: -19px; transform: translateX(-50%); z-index: 1; padding: 0 6px; border-radius: 3px; background: var(--kami); border: 1px solid #b89a3a;
+    font-size: 12px; font-weight: 700; line-height: 16px; color: var(--gold-ink); white-space: nowrap; }
+  .ba[aria-pressed="true"] { border-color: var(--aka); box-shadow: 0 0 0 2px var(--aka), 0 6px 12px rgba(60, 40, 20, .22); }
+  .ba[aria-pressed="true"] span { background: var(--aka); border-color: var(--aka); color: #fff; }
+
+  /* えらんだ場所の札 */
+  .fuda { margin: 7px 10px 0; padding: 5px 12px 6px; background: var(--kami); border-radius: 6px; border-left: 5px solid var(--aka);
+    box-shadow: 0 2px 4px rgba(60, 40, 20, .16), 0 10px 20px rgba(60, 40, 20, .16); }
+  .atama { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .fuda h2 { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 26px; }
+  .in { padding: 0 10px; border-radius: 4px; background: var(--gold); color: #2a1f00; font-size: 14px; font-weight: 700; line-height: 24px; white-space: nowrap; }
+  .fuda dl { display: grid; grid-template-columns: 4.4em 1fr; margin-top: 1px; font-size: 14px; line-height: 20px; }
+  .fuda dt { color: var(--sub); }
+  .fuda dd { font-weight: 600; }
+
+  /* 配送の担当が決める */
+  .kime { padding: 6px 10px 0; }
+  .kime p { font-size: 13px; line-height: 18px; color: var(--sub); }
+  .futatsu { display: flex; gap: 8px; margin-top: 4px; }
+  .erabu { flex: 1; appearance: none; cursor: pointer; min-height: 44px; padding: 0 8px; border-radius: 7px; border: 2px solid var(--kurumi); background: var(--kami); color: var(--kurumi);
+    font-family: var(--serif); font-weight: 700; font-size: 16px; letter-spacing: .04em; box-shadow: 0 2px 5px rgba(50, 30, 15, .2); }
+  .erabu[aria-pressed="true"] { background: var(--kurumi); color: #f8f1e2; box-shadow: 0 1px 0 #6a5142 inset, 0 4px 9px rgba(50, 30, 15, .34); }
+
+  /* 2枚目：通り道の受付 */
+  .kaku { padding: 14px 12px 22px; }
+  .junbi { padding: 12px 14px; margin-bottom: 12px; text-align: center; border-radius: 6px; background: var(--kami); border-top: 3px solid var(--gold); box-shadow: 0 2px 4px rgba(60, 40, 20, .16), 0 10px 18px rgba(60, 40, 20, .14); }
+  .junbi b { display: block; font-family: var(--serif); font-size: 21px; line-height: 1.5; }
+  .junbi span { font-size: 13px; color: var(--sub); }
+  .junbi.ok { background: var(--ao); color: #fff; }
+  .junbi.ok span { color: #e8f0f6; }
+  .gyo { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; margin-bottom: 8px; padding: 7px 14px; border-radius: 6px; background: var(--kami); text-align: left; box-shadow: 0 1px 3px rgba(60, 40, 20, .18), 0 6px 12px rgba(60, 40, 20, .1); }
+  .gyo em { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #8a7b6a; font-style: normal; font-weight: 700; line-height: 26px; text-align: center; color: transparent; }
+  .gyo[aria-pressed="true"] em { background: var(--ao); border-color: var(--ao); color: #fff; }
+  .gyo b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .gyo small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub); }
+  .osu { appearance: none; border: 0; cursor: pointer; display: block; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 14px; border-radius: 7px; background: var(--kurumi); color: #f8f1e2;
+    font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: .04em; box-shadow: 0 1px 0 #6a5142 inset, 0 4px 9px rgba(50, 30, 15, .32); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="配送の確認">
+    <div class="ue">
+      <div><small>KOKAGE FURNITURE</small><h1>通り道の確認票</h1></div>
+      <button type="button" class="kiri" data-go="通り道の受付">受付を見る</button>
+    </div>
+
+    <div class="zumen">
+      <svg viewBox="0,0,360,90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path fill="none" stroke="#e3d7bd" stroke-width="1" d="M0,0 V90 M12,0 V90 M24,0 V90 M36,0 V90 M48,0 V90 M60,0 V90 M72,0 V90 M84,0 V90 M96,0 V90 M108,0 V90 M120,0 V90 M132,0 V90 M144,0 V90 M156,0 V90 M168,0 V90 M180,0 V90 M192,0 V90 M204,0 V90 M216,0 V90 M228,0 V90 M240,0 V90 M252,0 V90 M264,0 V90 M276,0 V90 M288,0 V90 M300,0 V90 M312,0 V90 M324,0 V90 M336,0 V90 M348,0 V90 M360,0 V90 M0,6 H360 M0,18 H360 M0,30 H360 M0,42 H360 M0,54 H360 M0,66 H360 M0,78 H360"/>
+        <!-- 食卓を横から見た図 -->
+        <path fill="#e8cfa2" stroke="#2f5673" stroke-width="1.6" stroke-linejoin="round" d="M18,32 H214 V42 H18 Z"/>
+        <path fill="#dcbf8c" stroke="#2f5673" stroke-width="1.6" stroke-linejoin="round" d="M28,42 H40 L37,80 H30 Z M192,42 H204 L202,80 H195 Z"/>
+        <path fill="none" stroke="#2f5673" stroke-width="1.2" d="M40,50 H192"/>
+        <path fill="none" stroke="#8a7b6a" stroke-width="1.4" d="M8,80 H226"/>
+        <!-- 寸法線 -->
+        <path fill="none" stroke="#2f5673" stroke-width="1.1" d="M18,28 V8 M214,28 V8 M18,14 H214 M18,14 L25,11 M18,14 L25,17 M214,14 L207,11 M214,14 L207,17"/>
+        <path fill="none" stroke="#2f5673" stroke-width="1.1" d="M220,32 H236 M220,80 H236 M230,32 V80 M230,32 L227,39 M230,32 L233,39 M230,80 L227,73 M230,80 L233,73"/>
+      </svg>
+      <span class="haba-ji">幅 180cm</span>
+      <span class="taka-ji">高さ 72cm</span>
+      <span class="na">白木の食卓<br>6人掛け</span>
+      <span class="saki">見本 花子 様<br>2階のお部屋へ</span>
+    </div>
+
+    <div class="michi">
+      <p>通り道（お客様から届いた写真と幅）</p>
+      <div class="narabi" role="group" aria-label="通り道の場所をえらぶ">
+        <div class="maki"><svg viewBox="0,0,360,14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="#3a2c10" stroke-width="1" d="M8,0 V5 M16,0 V5 M24,0 V5 M32,0 V5 M40,0 V9 M48,0 V5 M56,0 V5 M64,0 V5 M72,0 V5 M80,0 V9 M88,0 V5 M96,0 V5 M104,0 V5 M112,0 V5 M120,0 V9 M128,0 V5 M136,0 V5 M144,0 V5 M152,0 V5 M160,0 V9 M168,0 V5 M176,0 V5 M184,0 V5 M192,0 V5 M200,0 V9 M208,0 V5 M216,0 V5 M224,0 V5 M232,0 V5 M240,0 V9 M248,0 V5 M256,0 V5 M264,0 V5 M272,0 V5 M280,0 V9 M288,0 V5 M296,0 V5 M304,0 V5 M312,0 V5 M320,0 V9 M328,0 V5 M336,0 V5 M344,0 V5 M352,0 V5"/></svg></div>
+        <button type="button" class="ba" id="ba-0">
+          <svg viewBox="0,3,72,43" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#f1e9da" d="M0,0 H72 V50 H0 Z"/><path fill="#c9bfae" d="M0,42 H72 V50 H0 Z"/>
+            <path fill="#7a5638" d="M24,8 H48 V42 H24 Z"/><path fill="#8f6947" d="M27,11 H45 V24 H27 Z M27,27 H45 V39 H27 Z"/>
+            <circle cx="44" cy="26" r="1.6" fill="#e3b22f"/>
+            <path fill="#5f7a5a" d="M56,30 C52,24,62,22,60,30 C66,26,66,36,60,36 H56 Z"/><path fill="#8a6a47" d="M54,36 H63 L62,42 H55 Z"/>
+          </svg><b>玄関</b><span>82cm</span></button>
+        <button type="button" class="ba" id="ba-1">
+          <svg viewBox="0,3,72,43" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#f1e9da" d="M0,0 H72 V50 H0 Z"/>
+            <path fill="#e2d6c0" d="M0,0 L24,10 V34 L0,50 Z M72,0 L48,10 V34 L72,50 Z"/>
+            <path fill="#d3b98c" d="M0,50 L24,34 H48 L72,50 Z"/>
+            <path fill="#fbf6ea" d="M24,10 H48 V34 H24 Z"/><path fill="#b7c9d6" d="M31,15 H41 V27 H31 Z"/>
+            <path fill="none" stroke="#b79e72" stroke-width="1" d="M12,42 L30,34 M60,42 L42,34 M36,50 V34"/>
+          </svg><b>廊下</b><span>85cm</span></button>
+        <button type="button" class="ba" id="ba-2">
+          <svg viewBox="0,3,72,43" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#f1e9da" d="M0,0 H72 V50 H0 Z"/>
+            <path fill="#e2d6c0" d="M40,0 H72 V50 H40 Z"/>
+            <path fill="#d3b98c" d="M4,50 V44 H16 V38 H28 V32 H40 V26 H72 V50 Z"/>
+            <path fill="#c4a775" d="M40,26 H72 V30 H40 Z M40,26 V20 H52 V14 H64 V8 H72 V26 Z"/>
+            <path fill="none" stroke="#a88a58" stroke-width="1" d="M4,44 H16 M16,38 H28 M28,32 H40 M52,20 V14 M64,14 V8"/>
+            <path fill="none" stroke="#7a5638" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4,30 L38,13 L46,13 L70,1"/>
+          </svg><b>階段の角</b><span>78cm</span></button>
+        <button type="button" class="ba" id="ba-3">
+          <svg viewBox="0,3,72,43" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#f1e9da" d="M0,0 H72 V50 H0 Z"/><path fill="#d3b98c" d="M0,42 H72 V50 H0 Z"/>
+            <path fill="#8f6947" d="M18,6 H54 V42 H18 Z"/><path fill="#fdf8e8" d="M21,9 H51 V42 H21 Z"/>
+            <path fill="#e9dcc0" d="M21,9 H34 V42 H21 Z"/><path fill="none" stroke="#b79e72" stroke-width="1" d="M27.5,9 V42 M21,20 H34 M21,31 H34"/>
+            <path fill="#e8cfa2" d="M38,30 H50 V33 H38 Z"/><path fill="#c4a775" d="M40,33 H42 V42 H40 Z M46,33 H48 V42 H46 Z"/>
+          </svg><b>お部屋</b><span>80cm</span></button>
+      </div>
+    </div>
+
+    <div class="fuda" aria-live="polite">
+      <div class="atama"><h2 id="na"></h2><span class="in" id="haba"></span></div>
+      <dl><dt>写真</dt><dd id="mai"></dd><dt>お客様メモ</dt><dd id="memo"></dd></dl>
+    </div>
+
+    <div class="kime">
+      <p id="kime-ji"></p>
+      <div class="futatsu">
+        <button type="button" class="erabu" id="er-0">下見をする</button>
+        <button type="button" class="erabu" id="er-1">このまま運ぶ</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="通り道の受付" hidden>
+    <div class="ue">
+      <div><small>KOKAGE FURNITURE</small><h1>通り道の受付</h1></div>
+    </div>
+    <div class="kaku">
+      <div class="junbi" id="junbi" aria-live="polite"><b id="junbi-na"></b><span id="junbi-ato"></span></div>
+      <div>
+        <button type="button" class="gyo" id="gyo-0"><em>✓</em><span><b>玄関　幅 82cm</b><small>写真 2枚・ドアは外開きです</small></span></button>
+        <button type="button" class="gyo" id="gyo-1"><em>✓</em><span><b>廊下　幅 85cm</b><small>写真 1枚・途中に棚はありません</small></span></button>
+        <button type="button" class="gyo" id="gyo-2"><em>✓</em><span><b>階段の曲がり角　幅 78cm</b><small>写真 3枚・手すりが内側に出ています</small></span></button>
+        <button type="button" class="gyo" id="gyo-3"><em>✓</em><span><b>お部屋の入口　幅 80cm</b><small>写真 1枚・引き戸で、外せます</small></span></button>
+      </div>
+      <button type="button" class="osu" data-go="配送の確認">配送の確認へ戻る</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var BA = [
+    { na: '玄関', haba: '幅 82cm', mai: '2枚 届いています', memo: 'ドアは外開きです' },
+    { na: '廊下', haba: '幅 85cm', mai: '1枚 届いています', memo: '途中に棚はありません' },
+    { na: '階段の曲がり角', haba: '幅 78cm', mai: '3枚 届いています', memo: '手すりが内側に出ています' },
+    { na: 'お部屋の入口', haba: '幅 80cm', mai: '1枚 届いています', memo: '引き戸で、外せます' }
+  ];
+  var MITA = [true, true, false, false];
+  var ERABI = 2;
+  var KIME = -1;
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var b = BA[ERABI];
+    BA.forEach(function (x, i) { el('ba-' + i).setAttribute('aria-pressed', i === ERABI ? 'true' : 'false'); });
+    el('na').textContent = b.na;
+    el('haba').textContent = b.haba;
+    el('mai').textContent = b.mai;
+    el('memo').textContent = b.memo;
+  }
+  function kime() {
+    el('er-0').setAttribute('aria-pressed', KIME === 0 ? 'true' : 'false');
+    el('er-1').setAttribute('aria-pressed', KIME === 1 ? 'true' : 'false');
+    el('kime-ji').textContent = KIME === 0 ? '配送の担当が決めました：下見をしてから運びます' : KIME === 1 ? '配送の担当が決めました：このまま運びます' : '写真と幅を見て、配送の担当が決めます';
+  }
+  function ichiran() {
+    var nokori = 0;
+    MITA.forEach(function (m, i) {
+      el('gyo-' + i).setAttribute('aria-pressed', m ? 'true' : 'false');
+      if (!m) { nokori += 1; }
+    });
+    el('junbi').className = nokori ? 'junbi' : 'junbi ok';
+    el('junbi-na').textContent = nokori ? 'まだ見ていない場所 ' + nokori + 'か所' : '4か所とも目を通しました';
+    el('junbi-ato').textContent = nokori ? '写真と幅を見た行を押してください' : '下見をするかは、配送の確認で決めます';
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var s = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var k = e.target.closest('.ba');
+    if (k) { ERABI = +k.id.split('-')[1]; kaku(); return; }
+    var c = e.target.closest('.erabu');
+    if (c) { var n = +c.id.split('-')[1]; KIME = KIME === n ? -1 : n; kime(); return; }
+    var r = e.target.closest('.gyo');
+    if (r) { var m = +r.id.split('-')[1]; MITA[m] = !MITA[m]; ichiran(); }
+  });
+  kaku();
+  kime();
+  ichiran();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

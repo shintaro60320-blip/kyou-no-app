@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 こもれび保育園 お知らせの届いた確認表（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：夕暮れの町・灯りのともる窓・生成りの紙・木の実の茶（設計書 §5.1） */
+    --bg: #f4ecdd;
+    --kami: #fffaf0;
+    --ink: #33291f;
+    --sub-ink: #6a5c4d;
+    --yoru: #2c3550;
+    --yoru2: #46507a;
+    --oka: #5d7a5a;
+    --gold: #c9973a;
+    --akari: #f6cf62;
+    --shu: #b4532f;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #2a2118; color: #f6efe2;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：園の名前と題 */
+  .ue { padding: 4px 14px 4px; text-align: center; }
+  .ue small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .28em; color: var(--shu); }
+  .ue h1 { font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 30px; letter-spacing: .08em; }
+  .ue h1::after { content: ""; display: block; width: 56px; height: 2px; margin: 3px auto 0; background: var(--gold); }
+
+  /* お知らせの札と、残りの数 */
+  .fuda { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 12px 6px; padding: 5px 12px; border-radius: 6px; background: var(--kami);
+    border-left: 4px solid var(--gold); box-shadow: 0 1px 2px rgba(74, 52, 24, .18), 0 6px 14px rgba(74, 52, 24, .12); }
+  .fuda p { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .fuda p b { display: block; font-family: var(--serif); font-size: 16px; line-height: 23px; color: var(--ink); }
+  .kazu { flex: none; padding: 3px 12px 4px; border-radius: 999px; background: var(--shu); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 26px; white-space: nowrap;
+    box-shadow: 0 1px 0 #d58763 inset, 0 3px 8px rgba(120, 50, 20, .35); }
+  .kazu.ok { background: var(--oka); box-shadow: 0 1px 0 #8fae8b inset, 0 3px 8px rgba(40, 70, 40, .3); }
+
+  /* 主役：夕暮れの町。届いたおうちは窓に灯りがともる */
+  .machi { position: relative; margin: 0 10px; padding: 17px 8px 5px; border-radius: 10px; overflow: hidden;
+    background: var(--yoru);
+    box-shadow: 0 2px 4px rgba(30, 30, 60, .3), 0 12px 24px rgba(30, 30, 60, .22); }
+  .sora { position: absolute; left: 0; right: 0; top: 0; }
+  .sora svg { display: block; width: 100%; height: auto; }
+  .ie-narabi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px 4px; }
+  .ie { position: relative; appearance: none; cursor: pointer; margin: 0; padding: 0 0 2px; line-height: 1; border: 0; background: transparent; color: #fff; text-align: center; }
+  .ie svg { display: block; width: 100%; height: auto; }
+  .ie .mado { fill: var(--akari); }
+  .ie .kabe { fill: #fbf3e2; }
+  .ie b { display: block; font-size: 13px; line-height: 18px; font-weight: 700; white-space: nowrap; }
+  .ie em { display: inline-block; padding: 0 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); font-style: normal; font-size: 12px; line-height: 17px; color: #fff3cf; }
+  .ie.denwa em { background: var(--gold); color: #2a2110; }
+  .ie[aria-pressed="false"] .mado { fill: #1d2338; }
+  .ie[aria-pressed="false"] .kabe { fill: #8b90a6; }
+  .ie[aria-pressed="false"] em { background: var(--shu); color: #fff; font-weight: 700; }
+  .machi.shibori .ie[aria-pressed="true"] { display: none; }
+
+  /* 下：まだ届いていないご家庭と電話の担当 */
+  .shita { padding: 5px 12px 4px; }
+  .shita p { font-size: 13px; line-height: 20px; color: var(--sub-ink); }
+  .shita p b { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+  .futatsu { display: flex; gap: 8px; margin-top: 5px; }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 44px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--gold); background: transparent; color: var(--ink);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+  .osu[aria-pressed="true"] { background: var(--gold); color: #2a2110; }
+  .osu.koi { background: var(--yoru); border-color: var(--yoru); color: #fff; box-shadow: 0 4px 10px rgba(30, 30, 60, .3); }
+
+  /* 2枚目：お知らせと対象のご家庭 */
+  .kaku { padding: 6px 12px 22px; }
+  .tegami { margin-bottom: 12px; padding: 12px 14px; border-radius: 6px; background: var(--kami); border-top: 3px solid var(--gold);
+    box-shadow: 0 1px 2px rgba(74, 52, 24, .18), 0 6px 14px rgba(74, 52, 24, .12); }
+  .tegami small { display: block; font-size: 12px; color: var(--sub-ink); }
+  .tegami b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+  .tegami span { display: block; margin-top: 4px; font-size: 13px; color: var(--sub-ink); }
+  .gyo { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-bottom: 7px; padding: 6px 14px; border-radius: 6px; background: var(--kami); color: var(--ink); text-align: left;
+    box-shadow: 0 1px 2px rgba(74, 52, 24, .18), 0 5px 12px rgba(74, 52, 24, .1); }
+  .gyo em { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #9a8b78; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; color: transparent; }
+  .gyo[aria-pressed="true"] em { background: var(--oka); border-color: var(--oka); color: #fff; }
+  .gyo b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .gyo small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub-ink); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="未確認の電話">
+    <div class="ue"><small>KOMOREBI HOIKUEN</small><h1>お知らせの届いた確認表</h1></div>
+
+    <div class="fuda" aria-live="polite">
+      <p>16:40 に全家庭へ<b>明日は、お弁当の日</b></p>
+      <span class="kazu" id="kazu"></span>
+    </div>
+
+    <div class="machi" id="machi">
+      <div class="sora"><svg viewBox="0,0,360,30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="318" cy="14" r="8" fill="#f6e3a1"/><circle cx="322" cy="11" r="7" fill="#323b5a"/>
+        <circle cx="40" cy="10" r="1.5" fill="#f6e3a1"/><circle cx="96" cy="19" r="1.2" fill="#f6e3a1"/><circle cx="150" cy="8" r="1.5" fill="#f6e3a1"/><circle cx="214" cy="17" r="1.2" fill="#f6e3a1"/><circle cx="262" cy="7" r="1.4" fill="#f6e3a1"/>
+      </svg></div>
+      <div class="ie-narabi" role="group" aria-label="ご家庭の一覧。電話がつながったら押して灯りをともす">
+        <button type="button" class="ie" id="ie-0"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#b4532f" d="M6,22 L32,4 L58,22 Z"/><path class="kabe" d="M12,22 H52 V44 H12 Z"/><path class="mado" d="M18,27 H30 V37 H18 Z"/><path fill="#7a5638" d="M37,29 H46 V44 H37 Z"/></svg><b>あおい</b><em></em></button>
+        <button type="button" class="ie" id="ie-1"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#5d7a5a" d="M6,22 L32,6 L58,22 Z"/><path class="kabe" d="M12,22 H52 V44 H12 Z"/><path class="mado" d="M34,27 H46 V37 H34 Z"/><path fill="#7a5638" d="M18,29 H27 V44 H18 Z"/></svg><b>そうた</b><em></em></button>
+        <button type="button" class="ie" id="ie-2"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#c9973a" d="M4,22 L32,2 L60,22 Z"/><path class="kabe" d="M10,22 H54 V44 H10 Z"/><path class="mado" d="M16,27 H27 V37 H16 Z"/><path class="mado" d="M37,27 H48 V37 H37 Z"/></svg><b>ゆい</b><em></em></button>
+        <button type="button" class="ie" id="ie-3"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#b4532f" d="M8,22 L32,6 L56,22 Z"/><path class="kabe" d="M14,22 H50 V44 H14 Z"/><path class="mado" d="M20,27 H31 V37 H20 Z"/><path fill="#7a5638" d="M37,29 H45 V44 H37 Z"/></svg><b>りく</b><em></em></button>
+        <button type="button" class="ie" id="ie-4"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#5d7a5a" d="M6,22 L32,4 L58,22 Z"/><path class="kabe" d="M12,22 H52 V44 H12 Z"/><path class="mado" d="M18,27 H30 V37 H18 Z"/><path fill="#7a5638" d="M37,29 H46 V44 H37 Z"/></svg><b>はると</b><em></em></button>
+        <button type="button" class="ie" id="ie-5"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#c9973a" d="M6,22 L32,6 L58,22 Z"/><path class="kabe" d="M12,22 H52 V44 H12 Z"/><path class="mado" d="M34,27 H46 V37 H34 Z"/><path fill="#7a5638" d="M18,29 H27 V44 H18 Z"/></svg><b>めい</b><em></em></button>
+        <button type="button" class="ie" id="ie-6"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#b4532f" d="M4,22 L32,2 L60,22 Z"/><path class="kabe" d="M10,22 H54 V44 H10 Z"/><path class="mado" d="M16,27 H27 V37 H16 Z"/><path class="mado" d="M37,27 H48 V37 H37 Z"/></svg><b>こはる</b><em></em></button>
+        <button type="button" class="ie" id="ie-7"><svg viewBox="0,0,64,46" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#5d7a5a" d="M8,22 L32,6 L56,22 Z"/><path class="kabe" d="M14,22 H50 V44 H14 Z"/><path class="mado" d="M20,27 H31 V37 H20 Z"/><path fill="#7a5638" d="M37,29 H45 V44 H37 Z"/></svg><b>みなと</b><em></em></button>
+      </div>
+    </div>
+
+    <div class="shita">
+      <p aria-live="polite">まだ届いていない：<b id="mada"></b></p>
+      <div class="futatsu">
+        <button type="button" class="osu" id="shibori" aria-pressed="false">残りだけ見る</button>
+        <button type="button" class="osu koi" data-go="お知らせと対象のご家庭">お知らせを見る</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="お知らせと対象のご家庭" hidden>
+    <div class="ue"><small>KOMOREBI HOIKUEN</small><h1>お知らせと対象のご家庭</h1></div>
+    <div class="kaku">
+      <div class="tegami"><small>きょう 16:40 に送ったお知らせ</small><b>給食室の機械が止まりました。明日は、お弁当をお願いします。</b><span aria-live="polite" id="taisho-kazu"></span></div>
+      <div>
+        <button type="button" class="gyo" id="gyo-0"><em>✓</em><span><b>ひまわり組</b><small>4人のご家庭・電話の担当は担任</small></span></button>
+        <button type="button" class="gyo" id="gyo-1"><em>✓</em><span><b>たんぽぽ組</b><small>4人のご家庭・電話の担当は主任</small></span></button>
+      </div>
+      <div class="futatsu">
+        <button type="button" class="osu koi" data-go="未確認の電話">確認表へ戻る</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var NA = ['あおい', 'そうた', 'ゆい', 'りく', 'はると', 'めい', 'こはる', 'みなと'];
+  var KUMI = [0, 0, 0, 0, 1, 1, 1, 1];
+  var TANTO = ['担任', '主任'];
+  /* 0＝まだ届いていない 1＝アプリで見た 2＝電話で届いた */
+  var JOTAI = [1, 1, 2, 1, 0, 1, 1, 1];
+  var TAISHO = [true, true];
+  var SHIBORI = false;
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var nokori = [];
+    var kazu = 0;
+    NA.forEach(function (na, i) {
+      var m = el('ie-' + i);
+      m.hidden = !TAISHO[KUMI[i]];
+      m.className = JOTAI[i] === 2 ? 'ie denwa' : 'ie';
+      m.setAttribute('aria-pressed', JOTAI[i] === 0 ? 'false' : 'true');
+      m.querySelector('em').textContent = JOTAI[i] === 0 ? 'まだ' : (JOTAI[i] === 2 ? '電話 済' : '見た');
+      if (TAISHO[KUMI[i]]) { kazu += 1; if (JOTAI[i] === 0) { nokori.push(na + '（電話は' + TANTO[KUMI[i]] + '）'); } }
+    });
+    el('kazu').className = nokori.length ? 'kazu' : 'kazu ok';
+    el('kazu').textContent = nokori.length ? '残り ' + nokori.length + '家庭' : '全家庭に届いた';
+    el('mada').textContent = nokori.length ? nokori.join('・') : 'ありません';
+    el('taisho-kazu').textContent = '対象 ' + kazu + '家庭';
+    el('gyo-0').setAttribute('aria-pressed', TAISHO[0] ? 'true' : 'false');
+    el('gyo-1').setAttribute('aria-pressed', TAISHO[1] ? 'true' : 'false');
+    el('machi').className = SHIBORI ? 'machi shibori' : 'machi';
+    el('shibori').setAttribute('aria-pressed', SHIBORI ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var s = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var m = e.target.closest('.ie');
+    if (m) { var n = +m.id.split('-')[1]; if (JOTAI[n] === 0) { JOTAI[n] = 2; } else if (JOTAI[n] === 2) { JOTAI[n] = 0; } kaku(); return; }
+    var r = e.target.closest('.gyo');
+    if (r) { var k = +r.id.split('-')[1]; TAISHO[k] = !TAISHO[k]; kaku(); return; }
+    if (e.target.closest('#shibori')) { SHIBORI = !SHIBORI; kaku(); }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

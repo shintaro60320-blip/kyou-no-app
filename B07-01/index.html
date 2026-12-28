@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 居酒屋ともしび 宴会変更の差分メモ（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：墨色の木の板・藍ののれん・朱の判子・生成りの伝票（設計書 §5.1） */
+    --bg: #efe6d6;
+    --kami: #fffaf0;
+    --ink: #2a211b;
+    --sub-ink: #6b5b4c;
+    --sumi: #231d1a;
+    --ai: #24344d;
+    --gold: #b98a3c;
+    --akari: #f3c85c;
+    --shu: #a8442a;
+    --matsu: #4f6b4e;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #2a2118; color: #f6efe2;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：のれんと提灯 */
+  .noren { position: relative; margin: 0; padding: 0 0 4px; background: var(--ai); color: #f6efe2; text-align: center;
+    box-shadow: 0 6px 14px rgba(20, 24, 40, .28); }
+  .noren svg { display: block; width: 100%; height: auto; }
+  .noren small { display: block; margin-top: 0; font-size: 12px; line-height: 14px; letter-spacing: .3em; color: var(--akari); }
+  .noren h1 { font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 28px; letter-spacing: .1em; }
+
+  /* 宴会の札 */
+  .fuda { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 12px 5px; padding: 4px 12px; border-radius: 6px; background: var(--kami);
+    border-left: 4px solid var(--gold); box-shadow: 0 1px 2px rgba(60, 40, 20, .18), 0 6px 14px rgba(60, 40, 20, .12); }
+  .fuda p { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .fuda p b { display: block; font-family: var(--serif); font-size: 17px; line-height: 25px; color: var(--ink); }
+  .kazu { flex: none; padding: 3px 12px 4px; border-radius: 999px; background: var(--shu); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 15px; line-height: 24px; white-space: nowrap;
+    box-shadow: 0 1px 0 #cf7a5e inset, 0 3px 8px rgba(110, 40, 20, .35); }
+  .kazu.ok { background: var(--matsu); box-shadow: 0 1px 0 #86a584 inset, 0 3px 8px rgba(40, 70, 40, .3); }
+
+  /* 主役：木の板に並ぶ伝票。変わった所だけ朱で浮く */
+  .ita { position: relative; margin: 0 10px; padding: 7px 8px 7px; border-radius: 10px; background: var(--sumi);
+    box-shadow: 0 2px 4px rgba(20, 14, 10, .35), 0 12px 24px rgba(20, 14, 10, .25); }
+  .denpyo { position: relative; display: flex; align-items: center; gap: 10px; min-height: 36px; margin-bottom: 5px; padding: 3px 12px 3px 14px; border-radius: 4px; background: #d9cfbd; color: #5a4d40; }
+  .denpyo:last-child { margin-bottom: 0; }
+  .denpyo .ten { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #8d8172; box-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+  .denpyo b { display: block; font-family: var(--serif); font-size: 17px; line-height: 25px; }
+  .denpyo small { display: none; font-size: 12px; line-height: 17px; }
+  .denpyo.kawari { background: var(--kami); color: var(--ink); border-left: 5px solid var(--shu);
+    box-shadow: 0 0 0 1px rgba(243, 200, 92, .55), 0 6px 14px rgba(0, 0, 0, .35); }
+  .denpyo.kawari .ten { background: var(--shu); }
+  .denpyo.kawari b { font-size: 21px; line-height: 29px; letter-spacing: .02em; }
+  .denpyo.kawari { min-height: 56px; }
+  .denpyo.kawari small { display: block; color: var(--sub-ink); }
+  .ita.shibori .denpyo:not(.kawari) { display: none; }
+  .han { position: absolute; right: 10px; top: 50%; width: 50px; height: 50px; margin-top: -25px; border-radius: 50%; border: 3px solid var(--shu); color: var(--shu);
+    font-family: var(--serif); font-weight: 700; font-size: 14px; line-height: 16px; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); background: rgba(255, 250, 240, .9); }
+
+  /* 下：確認のボタン */
+  .shita { padding: 0 12px 2px; }
+  .shita p { font-size: 13px; line-height: 20px; color: var(--sub-ink); }
+  .shita p b { font-family: var(--serif); font-size: 15px; color: var(--ink); }
+  .oo { appearance: none; cursor: pointer; display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 0 12px; border-radius: 6px; border: 0; background: var(--shu); color: #fff;
+    font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: .08em; box-shadow: 0 1px 0 #cf7a5e inset, 0 6px 14px rgba(110, 40, 20, .35); }
+  .oo[aria-pressed="true"] { background: var(--matsu); box-shadow: 0 1px 0 #86a584 inset, 0 6px 14px rgba(40, 70, 40, .3); }
+  .futatsu { display: flex; gap: 8px; margin-top: 6px; }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 44px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--gold); background: transparent; color: var(--ink);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+  .osu[aria-pressed="true"] { background: var(--gold); color: #2a2110; }
+  .osu.koi { background: var(--ai); border-color: var(--ai); color: #fff; box-shadow: 0 4px 10px rgba(20, 24, 40, .3); }
+
+  /* 2枚目：変更の受付 */
+  .kaku { padding: 14px 12px 22px; }
+  .tegami { margin-bottom: 12px; padding: 12px 14px; border-radius: 6px; background: var(--kami); border-top: 3px solid var(--gold);
+    box-shadow: 0 1px 2px rgba(60, 40, 20, .18), 0 6px 14px rgba(60, 40, 20, .12); }
+  .tegami small { display: block; font-size: 12px; color: var(--sub-ink); }
+  .tegami b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+  .tegami span { display: block; margin-top: 4px; font-size: 13px; color: var(--sub-ink); }
+  .gyo { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-bottom: 7px; padding: 6px 14px; border-radius: 6px; background: var(--kami); color: var(--ink); text-align: left;
+    box-shadow: 0 1px 2px rgba(60, 40, 20, .18), 0 5px 12px rgba(60, 40, 20, .1); }
+  .gyo em { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #9a8b78; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; color: transparent; }
+  .gyo[aria-pressed="true"] em { background: var(--shu); border-color: var(--shu); color: #fff; }
+  .gyo b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .gyo small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub-ink); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="厨房の確認">
+    <div class="noren">
+      <svg viewBox="-60,0,480,54" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-60,0 H420 V6 H-60 Z" fill="#231d1a"/>
+        <path d="M-60,10 H420" stroke="#b98a3c" stroke-width="1.5" fill="none"/>
+        <path d="M58,10 V16 M180,10 V16 M302,10 V16" stroke="#b98a3c" stroke-width="1.5" fill="none"/>
+        <path d="M44,16 H72 V20 H44 Z M166,16 H194 V20 H166 Z M288,16 H316 V20 H288 Z" fill="#231d1a"/>
+        <ellipse cx="58" cy="35" rx="17" ry="15" fill="#c8552f"/><ellipse cx="180" cy="35" rx="17" ry="15" fill="#f3c85c"/><ellipse cx="302" cy="35" rx="17" ry="15" fill="#c8552f"/>
+        <path d="M43,30 H73 M42,35 H74 M43,40 H73 M165,30 H195 M164,35 H196 M165,40 H195 M287,30 H317 M286,35 H318 M287,40 H317" stroke="#8a3a22" stroke-width="1" fill="none"/>
+        <path d="M47,49 H69 V52 H47 Z M169,49 H191 V52 H169 Z M291,49 H313 V52 H291 Z" fill="#231d1a"/>
+      </svg>
+      <small>IZAKAYA TOMOSHIBI</small>
+      <h1>宴会変更の差分メモ</h1>
+    </div>
+
+    <div class="fuda" aria-live="polite">
+      <p>あす 座敷「松」<b>古希のお祝い 鈴木様</b></p>
+      <span class="kazu" id="kazu">厨房 確認待ち</span>
+    </div>
+
+    <div class="ita" id="ita">
+      <div class="denpyo kawari" id="d-jikoku"><em class="ten"></em><span><b id="t-jikoku">開始 18:00 → 17:00</b><small id="s-jikoku">前日 15:10 に電話・受けた人 ホール 田中</small></span><span class="han" id="han-jikoku" hidden>厨房<br>確認</span></div>
+      <div class="denpyo" id="d-ninzu"><em class="ten"></em><span><b id="t-ninzu">人数 6名（変わらず）</b><small id="s-ninzu">変わっていません</small></span><span class="han" id="han-ninzu" hidden>厨房<br>確認</span></div>
+      <div class="denpyo" id="d-course"><em class="ten"></em><span><b>鯛の姿焼きのコース（変わらず）</b><small>変わっていません</small></span></div>
+    </div>
+
+    <div class="shita">
+      <button type="button" class="oo" id="kakunin" aria-pressed="false">厨房が確認済みにする</button>
+      <div class="futatsu">
+        <button type="button" class="osu" id="shibori" aria-pressed="false">変更だけ見る</button>
+        <button type="button" class="osu koi" data-go="変更の受付">変更を受ける</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="変更の受付" hidden>
+    <div class="noren">
+      <svg viewBox="0,0,360,14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 H360 V6 H0 Z" fill="#231d1a"/>
+        <path d="M0,10 H360" stroke="#b98a3c" stroke-width="1.5" fill="none"/>
+      </svg>
+      <small>IZAKAYA TOMOSHIBI</small>
+      <h1>変更の受付</h1>
+    </div>
+    <div class="kaku">
+      <div class="tegami"><small>あす 座敷「松」・もとの予約</small><b>古希のお祝い 鈴木様　18:00 開始・6名</b><span aria-live="polite" id="uketa-kazu"></span></div>
+      <div>
+        <button type="button" class="gyo" id="gyo-0"><em>✓</em><span><b>開始を 17:00 に早める</b><small>受けた人：ホール 田中（前日 15:10）</small></span></button>
+        <button type="button" class="gyo" id="gyo-1"><em>✓</em><span><b>人数を 7名 に増やす</b><small>受けた人：ホール 佐藤（当日 11:30）</small></span></button>
+      </div>
+      <div class="futatsu">
+        <button type="button" class="osu koi" data-go="厨房の確認">厨房の画面へ戻る</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 受けた変更：0＝開始時刻 1＝人数 */
+  var UKETA = [true, false];
+  var ZUMI = false;
+  var SHIBORI = false;
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var kawatta = [];
+    el('d-jikoku').className = UKETA[0] ? 'denpyo kawari' : 'denpyo';
+    el('t-jikoku').textContent = UKETA[0] ? '開始 18:00 → 17:00' : '開始 18:00';
+    el('s-jikoku').textContent = UKETA[0] ? '前日 15:10 に電話・受けた人 ホール 田中' : '変わっていません';
+    el('d-ninzu').className = UKETA[1] ? 'denpyo kawari' : 'denpyo';
+    el('t-ninzu').textContent = UKETA[1] ? '人数 6名 → 7名' : '人数 6名（変わらず）';
+    el('s-ninzu').textContent = UKETA[1] ? '当日 11:30 に電話・受けた人 ホール 佐藤' : '変わっていません';
+    if (UKETA[0]) { kawatta.push('開始時刻'); }
+    if (UKETA[1]) { kawatta.push('人数'); }
+    var aru = kawatta.length > 0;
+    el('han-jikoku').hidden = !(ZUMI && UKETA[0]);
+    el('han-ninzu').hidden = !(ZUMI && UKETA[1]);
+    el('kazu').className = (aru && !ZUMI) ? 'kazu' : 'kazu ok';
+    el('kazu').textContent = !aru ? '変更なし' : (ZUMI ? '厨房 確認済み' : '厨房 確認待ち');
+    el('kakunin').setAttribute('aria-pressed', ZUMI ? 'true' : 'false');
+    el('kakunin').textContent = ZUMI ? '確認済み（押すと取り消し）' : '厨房が確認済みにする';
+    el('kakunin').hidden = !aru;
+    el('uketa-kazu').textContent = '受けた変更 ' + kawatta.length + '件';
+    el('gyo-0').setAttribute('aria-pressed', UKETA[0] ? 'true' : 'false');
+    el('gyo-1').setAttribute('aria-pressed', UKETA[1] ? 'true' : 'false');
+    el('ita').className = SHIBORI ? 'ita shibori' : 'ita';
+    el('shibori').setAttribute('aria-pressed', SHIBORI ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var s = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var r = e.target.closest('.gyo');
+    if (r) { var k = +r.id.split('-')[1]; UKETA[k] = !UKETA[k]; ZUMI = false; kaku(); return; }
+    if (e.target.closest('#kakunin')) { ZUMI = !ZUMI; kaku(); return; }
+    if (e.target.closest('#shibori')) { SHIBORI = !SHIBORI; kaku(); }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

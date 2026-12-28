@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 工具の店かなえ 呼び名で探す品番辞書（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：鉄色の有孔ボード・安全色の黄・父の帳面の生成り・のこぎりの柄の青（設計書 §5.1） */
+    --bg: #e9e4d8;
+    --kami: #fbf6e9;
+    --ink: #1f2a30;
+    --sub-ink: #535c62;
+    --tetsu: #2c383f;
+    --gold: #e2b23a;
+    --gold-ink: #6e5210;
+    --ao: #235a94;
+    --aka: #a8442a;
+    --kei: #c9d6e2;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #1d2428; color: #f4efe2;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：工具の掛かった有孔ボード */
+  .board { position: relative; padding: 0 0 5px; background: var(--tetsu); color: #f4efe2; text-align: center;
+    box-shadow: 0 6px 14px rgba(20, 28, 34, .3); border-bottom: 4px solid var(--gold); }
+  .board svg { display: block; width: 100%; height: auto; }
+  .board small { display: block; font-size: 12px; line-height: 14px; letter-spacing: .3em; color: var(--gold); }
+  .board h1 { font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 28px; letter-spacing: .08em; }
+
+  /* 呼び名のつまみ（帳面の見出し紙） */
+  .tsumami { display: flex; gap: 6px; margin: 5px 12px 0; padding-left: 10px; }
+  .tsu { appearance: none; cursor: pointer; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px 8px 0 0; background: #d5cdb9; color: var(--sub-ink);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; box-shadow: 0 -1px 2px rgba(40, 34, 20, .12); }
+  .tsu[aria-pressed="true"] { background: var(--kami); color: var(--ink); box-shadow: 0 -2px 4px rgba(40, 34, 20, .16); }
+
+  /* 主役：父の帳面の1ページ */
+  .chomen { position: relative; margin: 0 10px; padding: 6px 12px 6px 26px; border-radius: 4px 10px 10px 4px; background: var(--kami);
+    background-image: none; border-left: 10px solid #6b4a32;
+    box-shadow: 0 2px 4px rgba(40, 30, 16, .22), 0 12px 24px rgba(40, 30, 16, .16); }
+  .chomen::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: #d9a59a; }
+  .gyo1 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid var(--kei); }
+  .gyo1 b { font-family: var(--serif); font-size: 22px; line-height: 28px; letter-spacing: .02em; }
+  .gyo1 span { flex: none; font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .e { display: block; width: 100%; height: auto; margin: 2px 0 0; }
+  .gyo2 { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding-top: 3px; border-top: 1px solid var(--kei); }
+  .gyo2 p { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .gyo2 p b { display: block; font-family: var(--serif); font-size: 20px; line-height: 28px; color: var(--ink); }
+  .ban { flex: none; font-size: 13px; line-height: 28px; color: var(--sub-ink); }
+  .han { position: absolute; right: 0; top: -30px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--aka); color: var(--aka); background: rgba(251, 246, 233, .9);
+    font-family: var(--serif); font-weight: 700; font-size: 14px; line-height: 16px; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-10deg); }
+  .nashi { padding: 26px 0; text-align: center; font-family: var(--serif); font-size: 17px; color: var(--sub-ink); }
+
+  /* 下：ボタン */
+  .shita { padding: 7px 12px 4px; }
+  .oo { appearance: none; cursor: pointer; display: block; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 6px; border: 0; background: var(--ao); color: #fff;
+    font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: .06em; box-shadow: 0 1px 0 #6f9bd0 inset, 0 6px 14px rgba(20, 50, 90, .32); }
+  .oo[aria-pressed="true"] { background: var(--aka); box-shadow: 0 1px 0 #cf7a5e inset, 0 6px 14px rgba(110, 40, 20, .3); }
+  .futatsu { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 44px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--gold-ink); background: transparent; color: var(--ink);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+  .osu.koi { background: var(--tetsu); border-color: var(--tetsu); color: #fff; box-shadow: 0 4px 10px rgba(20, 28, 34, .3); }
+  .kazu { flex: 1; font-size: 13px; line-height: 20px; color: var(--sub-ink); text-align: center; }
+
+  /* 2枚目：呼び名の登録 */
+  .kaku { padding: 14px 12px 22px; }
+  .setsu { margin-bottom: 12px; padding: 10px 14px; border-radius: 6px; background: var(--kami); border-top: 3px solid var(--gold);
+    box-shadow: 0 1px 2px rgba(40, 30, 16, .18), 0 6px 14px rgba(40, 30, 16, .12); font-size: 14px; color: var(--sub-ink); }
+  .setsu b { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); }
+  .row { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-bottom: 7px; padding: 6px 14px; border-radius: 6px; background: var(--kami); color: var(--ink); text-align: left;
+    box-shadow: 0 1px 2px rgba(40, 30, 16, .18), 0 5px 12px rgba(40, 30, 16, .1); }
+  .row em { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #8a8f93; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; color: transparent; }
+  .row[aria-pressed="true"] em { background: var(--ao); border-color: var(--ao); color: #fff; }
+  .row b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .row small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub-ink); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="呼び名で探す">
+    <div class="board">
+      <svg viewBox="0,4,360,35" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#1d2428">
+          <circle cx="20" cy="8" r="2"/><circle cx="60" cy="8" r="2"/><circle cx="100" cy="8" r="2"/><circle cx="140" cy="8" r="2"/><circle cx="180" cy="8" r="2"/><circle cx="220" cy="8" r="2"/><circle cx="260" cy="8" r="2"/><circle cx="300" cy="8" r="2"/><circle cx="340" cy="8" r="2"/>
+          <circle cx="40" cy="30" r="2"/><circle cx="120" cy="30" r="2"/><circle cx="200" cy="30" r="2"/><circle cx="280" cy="30" r="2"/>
+        </g>
+        <!-- かなづち -->
+        <path d="M52,12 H76 V20 H68 V17 H52 Z" fill="#aeb7bd"/><path d="M61,20 H65 V38 H61 Z" fill="#b98a55"/>
+        <!-- スパナ -->
+        <path d="M150,12 a7,7 0 1,0 8,8 l-4,-1 l-3,-3 z" fill="#aeb7bd"/><path d="M152,19 l12,16 l4,-3 l-12,-16 z" fill="#aeb7bd"/>
+        <!-- ドライバー -->
+        <path d="M238,10 H246 V22 H238 Z" fill="#e2b23a"/><path d="M241,22 H243 V37 H241 Z" fill="#aeb7bd"/>
+        <!-- 定規 -->
+        <path d="M296,12 H326 V19 H296 Z" fill="#e2b23a"/><path d="M301,12 V16 M306,12 V15 M311,12 V16 M316,12 V15 M321,12 V16" stroke="#6e5210" stroke-width="1" fill="none"/>
+      </svg>
+      <small>KANAE TOOLS</small>
+      <h1>呼び名で探す品番辞書</h1>
+    </div>
+
+    <div class="tsumami" id="tsumami" role="group" aria-label="呼び名を選ぶ"></div>
+
+    <div class="chomen" aria-live="polite">
+      <div id="aru">
+        <div class="gyo1"><b id="yobina">呼び名 青いの</b><span id="dare">森田建築の親方</span></div>
+        <div class="e-wrap" id="e-0">
+        <svg class="e" viewBox="0,3,300,85" role="img" aria-label="青い柄の替え刃式のこぎりと、長さ265ミリの替え刃の絵" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="84" rx="128" ry="5" fill="#d8ceb8"/>
+          <path d="M60,6 V10 M60,8 H256 M256,6 V10" stroke="#6e5210" stroke-width="1" fill="none"/>
+          <path d="M60,14 H256 L268,21 L256,28 L252,33 L248,28 L244,33 L240,28 L236,33 L232,28 L228,33 L224,28 L220,33 L216,28 L212,33 L208,28 L204,33 L200,28 L196,33 L192,28 L188,33 L184,28 L180,33 L176,28 L172,33 L168,28 L164,33 L160,28 L156,33 L152,28 L148,33 L144,28 L140,33 L136,28 L132,33 L128,28 L124,33 L120,28 L116,33 L112,28 L108,33 L104,28 L100,33 L96,28 L92,33 L88,28 L84,33 L80,28 L76,33 L72,28 L68,33 L64,28 L60,33 L56,28 Z" fill="#c9d0d5" stroke="#7d868c" stroke-width="1"/>
+          <path d="M66,18 H252" stroke="#eef2f4" stroke-width="2" fill="none"/>
+          <circle cx="70" cy="24" r="3" fill="#fbf6e9" stroke="#7d868c" stroke-width="1"/>
+          <circle cx="82" cy="24" r="2" fill="#fbf6e9" stroke="#7d868c" stroke-width="1"/>
+          <path d="M96,58 H270 L282,64 L270,70 H96 Z" fill="#dfe4e7" stroke="#7d868c" stroke-width="1"/>
+          <path d="M96,72 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4" stroke="#7d868c" stroke-width="1" fill="none"/>
+          <path d="M14,54 Q10,64 14,76 H92 Q100,76 100,68 V62 Q100,54 92,54 Z" fill="#235a94"/>
+          <path d="M22,60 H84 M22,65 H84 M22,70 H84" stroke="#5c86b4" stroke-width="2" fill="none"/>
+          <circle cx="92" cy="65" r="4" fill="#e2b23a"/>
+        </svg></div>
+        <div class="e-wrap" id="e-1" hidden>
+        <svg class="e" viewBox="0,3,300,85" role="img" aria-label="青い柄の替え刃式のこぎりと、長さ210ミリの替え刃の絵" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="84" rx="128" ry="5" fill="#d8ceb8"/>
+          <path d="M60,6 V10 M60,8 H216 M216,6 V10" stroke="#6e5210" stroke-width="1" fill="none"/>
+          <path d="M60,14 H216 L228,21 L216,28 L212,33 L208,28 L204,33 L200,28 L196,33 L192,28 L188,33 L184,28 L180,33 L176,28 L172,33 L168,28 L164,33 L160,28 L156,33 L152,28 L148,33 L144,28 L140,33 L136,28 L132,33 L128,28 L124,33 L120,28 L116,33 L112,28 L108,33 L104,28 L100,33 L96,28 L92,33 L88,28 L84,33 L80,28 L76,33 L72,28 L68,33 L64,28 L60,33 L56,28 Z" fill="#c9d0d5" stroke="#7d868c" stroke-width="1"/>
+          <path d="M66,18 H212" stroke="#eef2f4" stroke-width="2" fill="none"/>
+          <circle cx="70" cy="24" r="3" fill="#fbf6e9" stroke="#7d868c" stroke-width="1"/>
+          <circle cx="82" cy="24" r="2" fill="#fbf6e9" stroke="#7d868c" stroke-width="1"/>
+          <path d="M96,58 H270 L282,64 L270,70 H96 Z" fill="#dfe4e7" stroke="#7d868c" stroke-width="1"/>
+          <path d="M96,72 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4" stroke="#7d868c" stroke-width="1" fill="none"/>
+          <path d="M14,54 Q10,64 14,76 H92 Q100,76 100,68 V62 Q100,54 92,54 Z" fill="#235a94"/>
+          <path d="M22,60 H84 M22,65 H84 M22,70 H84" stroke="#5c86b4" stroke-width="2" fill="none"/>
+          <circle cx="92" cy="65" r="4" fill="#e2b23a"/>
+        </svg></div>
+        <div class="e-wrap" id="e-2" hidden>
+        <svg class="e" viewBox="0,3,300,85" role="img" aria-label="赤い柄の替え刃式のこぎりと、長さ300ミリの替え刃の絵" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="84" rx="128" ry="5" fill="#d8ceb8"/>
+          <path d="M60,6 V10 M60,8 H282 M282,6 V10" stroke="#6e5210" stroke-width="1" fill="none"/>
+          <path d="M60,14 H282 L294,21 L282,28 L278,33 L274,28 L270,33 L266,28 L262,33 L258,28 L254,33 L250,28 L246,33 L242,28 L238,33 L234,28 L230,33 L226,28 L222,33 L218,28 L214,33 L210,28 L206,33 L202,28 L198,33 L194,28 L190,33 L186,28 L182,33 L178,28 L174,33 L170,28 L166,33 L162,28 L158,33 L154,28 L150,33 L146,28 L142,33 L138,28 L134,33 L130,28 L126,33 L122,28 L118,33 L114,28 L110,33 L106,28 L102,33 L98,28 L94,33 L90,28 L86,33 L82,28 L78,33 L74,28 L70,33 L66,28 L62,33 L58,28 Z" fill="#c9d0d5" stroke="#7d868c" stroke-width="1"/>
+          <path d="M66,18 H278" stroke="#eef2f4" stroke-width="2" fill="none"/>
+          <circle cx="70" cy="24" r="3" fill="#fbf6e9" stroke="#7d868c" stroke-width="1"/>
+          <circle cx="82" cy="24" r="2" fill="#fbf6e9" stroke="#7d868c" stroke-width="1"/>
+          <path d="M96,58 H270 L282,64 L270,70 H96 Z" fill="#dfe4e7" stroke="#7d868c" stroke-width="1"/>
+          <path d="M96,72 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4 l6,-4 l6,4" stroke="#7d868c" stroke-width="1" fill="none"/>
+          <path d="M14,54 Q10,64 14,76 H92 Q100,76 100,68 V62 Q100,54 92,54 Z" fill="#a8442a"/>
+          <path d="M22,60 H84 M22,65 H84 M22,70 H84" stroke="#c57a66" stroke-width="2" fill="none"/>
+          <circle cx="92" cy="65" r="4" fill="#e2b23a"/>
+        </svg></div>
+        <div class="gyo2">
+          <p><span id="setsumei">青い柄の替え刃式のこぎり用・10枚入り</span><b id="hinmei">替え刃 265mm</b></p>
+          <span class="ban" id="hinban">品番 KB265</span>
+          <span class="han" id="han" hidden>写真<br>確認</span>
+        </div>
+      </div>
+      <p class="nashi" id="nashi" hidden>登録した呼び名がありません</p>
+    </div>
+
+    <div class="shita">
+      <button type="button" class="oo" id="kakunin" aria-pressed="false">写真と寸法を確認した</button>
+      <div class="futatsu">
+        <p class="kazu" id="kazu"></p>
+        <button type="button" class="osu koi" data-go="呼び名の登録">呼び名を足す</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen="呼び名の登録" hidden>
+    <div class="board">
+      <svg viewBox="0,0,360,14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#1d2428"><circle cx="20" cy="8" r="2"/><circle cx="100" cy="8" r="2"/><circle cx="180" cy="8" r="2"/><circle cx="260" cy="8" r="2"/><circle cx="340" cy="8" r="2"/></g>
+      </svg>
+      <small>KANAE TOOLS</small>
+      <h1>呼び名の登録</h1>
+    </div>
+    <div class="kaku">
+      <div class="setsu"><b>先代の帳面から写した呼び名</b><span aria-live="polite" id="toroku-kazu"></span></div>
+      <div>
+        <button type="button" class="row" id="row-0"><em>✓</em><span><b>青いの ＝ 替え刃 265mm</b><small>森田建築の親方・先代の帳面より</small></span></button>
+        <button type="button" class="row" id="row-1"><em>✓</em><span><b>短いの ＝ 替え刃 210mm</b><small>森田建築の親方・先代の帳面より</small></span></button>
+        <button type="button" class="row" id="row-2"><em>✓</em><span><b>赤いの ＝ 替え刃 300mm 荒目</b><small>山本工務店・聞いた人 店主</small></span></button>
+      </div>
+      <div class="futatsu">
+        <button type="button" class="osu koi" data-go="呼び名で探す">探す画面へ戻る</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 呼び名の帳面（仮の値）：nagasa は絵の刃の長さ */
+  var HON = [
+    { na: '青いの', dare: '森田建築の親方', hin: '替え刃 265mm', ban: '品番 KB265', setsu: '青い柄の替え刃式のこぎり用・10枚入り' },
+    { na: '短いの', dare: '森田建築の親方', hin: '替え刃 210mm', ban: '品番 KB210', setsu: '細かい仕上げ用・10枚入り' },
+    { na: '赤いの', dare: '山本工務店', hin: '替え刃 300mm 荒目', ban: '品番 KA300', setsu: '赤い柄の荒切り用・5枚入り' }
+  ];
+  var TOROKU = [true, true, false];
+  var ERABI = 0;
+  var ZUMI = false;
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var aru = [];
+    for (var i = 0; i < HON.length; i++) { if (TOROKU[i]) { aru.push(i); } }
+    if (aru.indexOf(ERABI) < 0) { ERABI = aru.length ? aru[0] : -1; ZUMI = false; }
+    var t = el('tsumami');
+    t.textContent = '';
+    for (var j = 0; j < aru.length; j++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tsu'; b.setAttribute('data-k', aru[j]);
+      b.setAttribute('aria-pressed', aru[j] === ERABI ? 'true' : 'false');
+      b.textContent = HON[aru[j]].na;
+      t.appendChild(b);
+    }
+    el('aru').hidden = ERABI < 0;
+    el('nashi').hidden = ERABI >= 0;
+    el('kakunin').hidden = ERABI < 0;
+    if (ERABI >= 0) {
+      var h = HON[ERABI];
+      el('yobina').textContent = '呼び名 ' + h.na;
+      el('dare').textContent = h.dare;
+      el('hinmei').textContent = h.hin;
+      el('hinban').textContent = h.ban;
+      el('setsumei').textContent = h.setsu;
+      for (var m = 0; m < HON.length; m++) { el('e-' + m).hidden = m !== ERABI; }
+      el('han').hidden = !ZUMI;
+      el('kakunin').setAttribute('aria-pressed', ZUMI ? 'true' : 'false');
+      el('kakunin').textContent = ZUMI ? '確認済み（押すと取り消し）' : '写真と寸法を確認した';
+    }
+    el('kazu').textContent = '帳面の呼び名 ' + aru.length + '件';
+    el('toroku-kazu').textContent = '登録している呼び名 ' + aru.length + '件';
+    for (var k = 0; k < HON.length; k++) { el('row-' + k).setAttribute('aria-pressed', TOROKU[k] ? 'true' : 'false'); }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var s = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < s.length; i++) { s[i].hidden = s[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var c = e.target.closest('.tsu');
+    if (c) { ERABI = +c.getAttribute('data-k'); ZUMI = false; kaku(); return; }
+    var r = e.target.closest('.row');
+    if (r) { var n = +r.id.split('-')[1]; TOROKU[n] = !TOROKU[n]; kaku(); return; }
+    if (e.target.closest('#kakunin')) { ZUMI = !ZUMI; kaku(); }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 ことぶき湯 忘れ物の保管場所帳（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：湯上がりのタイルの白・湯の水色・のれんの藍・番台の檜・アヒルの黄（設計書 §5.1） */
+    --bg: #eef5f5;
+    --tile: #ffffff;
+    --yu: #cfe6e8;
+    --ink: #1c2b33;
+    --sub-ink: #4a5962;
+    --ai: #1f3a5f;
+    --hinoki: #ecd6ac;
+    --hinoki-koi: #b98e52;
+    --gold: #f2c230;
+    --gold-ink: #6b4e12;
+    --shu: #b23a2a;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #16283f; color: #f3f7f8;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：浴室の壁の絵と、白いタイルの名札 */
+  .kabe { position: relative; background: var(--tile); box-shadow: 0 6px 14px rgba(31, 58, 95, .16); }
+  .penki { display: block; width: 100%; height: auto; }
+  .fuda { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 14px 5px; border-top: 3px solid var(--ai); }
+  .fuda h1 { font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 30px; letter-spacing: .06em; }
+  .fuda small { flex: none; font-size: 12px; line-height: 14px; letter-spacing: .24em; color: var(--gold-ink); }
+
+  /* 見つけた場所ののれん */
+  .noren { display: flex; gap: 5px; margin: 6px 12px 0; }
+  .nr { flex: 1; appearance: none; cursor: pointer; min-height: 44px; padding: 0 2px 6px; border: 0; background: #d7e3e6; color: var(--sub-ink);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; border-radius: 3px 3px 10px 10px; box-shadow: 0 2px 4px rgba(31, 58, 95, .14); }
+  .nr[aria-pressed="true"] { background: var(--ai); color: #ffffff; box-shadow: 0 2px 3px rgba(31, 58, 95, .3), 0 8px 14px rgba(31, 58, 95, .22); }
+
+  /* 主役：番号のついた保管箱の棚 */
+  .tana { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 5px 10px 0; padding: 5px; border-radius: 10px; background: var(--hinoki-koi);
+    box-shadow: 0 2px 4px rgba(80, 56, 20, .25), 0 12px 22px rgba(80, 56, 20, .18); }
+  .hako { position: relative; appearance: none; cursor: pointer; height: 45px; padding: 0; border: 2px solid #a37a40; border-radius: 6px; background: var(--hinoki);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(80, 56, 20, .22) inset; }
+  .hako b { position: absolute; left: 5px; top: 2px; font-family: var(--serif); font-size: 15px; line-height: 18px; color: var(--gold-ink); }
+  .hako .ko { display: block; width: 36px; height: 36px; }
+  .hako small { font-size: 12px; color: var(--gold-ink); }
+  .hako em { position: absolute; right: 4px; bottom: 3px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--shu); color: var(--shu); background: #fff7ea;
+    font-style: normal; font-family: var(--serif); font-weight: 700; font-size: 12px; line-height: 16px; text-align: center; }
+  .hako.usui { opacity: .38; }
+  .hako[aria-pressed="true"] { border-color: var(--gold); background: #fff6d8; box-shadow: 0 0 0 3px var(--gold), 0 6px 14px rgba(120, 90, 10, .4); }
+
+  /* 選んだ箱の木札 */
+  .kifuda { position: relative; display: flex; align-items: center; gap: 10px; margin: 7px 10px 0; padding: 5px 12px 5px 10px; min-height: 68px; border-radius: 8px; background: var(--tile);
+    border-left: 8px solid var(--ai); box-shadow: 0 1px 3px rgba(31, 58, 95, .18), 0 10px 20px rgba(31, 58, 95, .14); }
+  .oo-e { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--yu); display: flex; align-items: center; justify-content: center; }
+  .oo-e .dai { display: block; width: 48px; height: 48px; }
+  .kifuda p { font-size: 13px; line-height: 19px; color: var(--sub-ink); }
+  .kifuda p span { display: block; margin-top: 2px; }
+  .kifuda p b { display: block; font-family: var(--serif); font-size: 22px; line-height: 30px; color: var(--ink); }
+  .kifuda p strong { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 4px; background: var(--gold); color: #3a2a05; font-family: var(--serif); font-size: 15px; line-height: 22px; }
+  .han { position: absolute; right: 8px; top: 8px; width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--shu); color: var(--shu); background: rgba(255, 247, 234, .92);
+    font-family: var(--serif); font-weight: 700; font-size: 14px; line-height: 16px; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-10deg); }
+  .kara-fuda { flex: 1; text-align: center; font-family: var(--serif); font-size: 17px; color: var(--sub-ink); }
+
+  /* 下：ボタン */
+  .shita { display: flex; align-items: center; gap: 8px; padding: 4px 10px 2px; }
+  .kazu { flex: none; width: 78px; font-size: 13px; line-height: 18px; color: var(--sub-ink); text-align: center; }
+  .kazu b { display: block; font-family: var(--serif); font-size: 18px; line-height: 22px; color: var(--ink); }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 46px; padding: 0 6px; border-radius: 23px; border: 1px solid var(--ai); background: transparent; color: var(--ai);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+  .osu.koi { flex: 1.5; border-color: var(--shu); background: var(--shu); color: #ffffff; box-shadow: 0 1px 0 #d67a68 inset, 0 6px 14px rgba(120, 40, 26, .3); }
+
+  /* 2枚目：見つけた物を登録 */
+  .kaku { padding: 14px 12px 22px; }
+  .setsu { margin-bottom: 12px; padding: 10px 14px; border-radius: 8px; background: var(--tile); border-top: 3px solid var(--gold);
+    box-shadow: 0 1px 2px rgba(31, 58, 95, .16), 0 6px 14px rgba(31, 58, 95, .1); font-size: 14px; color: var(--sub-ink); }
+  .setsu b { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); }
+  .row { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-bottom: 8px; padding: 6px 14px; border-radius: 8px; background: var(--tile); color: var(--ink); text-align: left;
+    box-shadow: 0 1px 2px rgba(31, 58, 95, .16), 0 5px 12px rgba(31, 58, 95, .1); }
+  .row em { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #8a979e; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; color: transparent; }
+  .row[aria-pressed="true"] em { background: var(--ai); border-color: var(--ai); color: #ffffff; }
+  .row b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .row small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub-ink); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="忘れ物を探す">
+    <div class="kabe">
+      <svg class="penki" viewBox="0,0,360,60" role="img" aria-label="銭湯の壁の富士山の絵" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 H360 V60 H0 Z" fill="#cfe6f0"/><circle cx="300" cy="17" r="9" fill="#e8792b"/><ellipse cx="62" cy="15" rx="22" ry="5" fill="#ffffff"/><ellipse cx="80" cy="20" rx="16" ry="4" fill="#ffffff"/><ellipse cx="262" cy="29" rx="20" ry="4" fill="#ffffff"/><path d="M84,60 L158,13 Q170,6 182,13 L256,60 Z" fill="#5d86b8"/><path d="M158,13 Q170,6 182,13 L193,20 L184,18 L177,25 L170,18 L163,25 L156,19 L147,20 Z" fill="#ffffff"/><path d="M110,60 L150,34 L168,48 L190,36 L232,60 Z" fill="#4a73a6"/><path d="M0,60 V46 Q40,38 84,48 Q130,56 180,50 Q240,44 300,50 Q336,53 360,47 V60 Z" fill="#7fb7c4"/><path d="M20,53 q6,-4 12,0 q6,4 12,0 M150,56 q6,-4 12,0 q6,4 12,0 M280,55 q6,-4 12,0 q6,4 12,0" stroke="#ffffff" stroke-width="1.5" fill="none"/><path d="M27,48 V26" stroke="#6b4e12" stroke-width="3" fill="none"/><ellipse cx="27" cy="24" rx="15" ry="5" fill="#2f6b4f"/><ellipse cx="22" cy="31" rx="12" ry="4" fill="#2f6b4f"/><ellipse cx="33" cy="17" rx="10" ry="4" fill="#3b7d5d"/><path d="M335,49 V30" stroke="#6b4e12" stroke-width="3" fill="none"/><ellipse cx="335" cy="29" rx="13" ry="5" fill="#2f6b4f"/><ellipse cx="340" cy="36" rx="10" ry="4" fill="#3b7d5d"/><path d="M40,0 V60 M80,0 V60 M120,0 V60 M160,0 V60 M200,0 V60 M240,0 V60 M280,0 V60 M320,0 V60 M0,20 H360 M0,40 H360" stroke="#e4f1f6" stroke-width="1" fill="none"/></svg>
+      <div class="fuda"><h1>忘れ物の保管場所帳</h1><small>KOTOBUKI-YU</small></div>
+    </div>
+
+    <div class="noren" role="group" aria-label="見つけた場所でしぼる">
+      <button type="button" class="nr" id="nr-0" aria-pressed="true">ぜんぶ</button>
+      <button type="button" class="nr" id="nr-1" aria-pressed="false">脱衣所</button>
+      <button type="button" class="nr" id="nr-2" aria-pressed="false">浴室</button>
+      <button type="button" class="nr" id="nr-3" aria-pressed="false">番台</button>
+    </div>
+
+    <div class="tana" role="group" aria-label="保管箱の棚">
+        <button type="button" class="hako" id="hako-1" aria-pressed="false"><b>1</b><span class="naka" id="naka-1"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7,13 H33 V29 H7 Z" fill="#ffffff" stroke="#8fa5ae" stroke-width="1.5"/><path d="M7,18 H33 M7,24 H33" stroke="#7fb7c4" stroke-width="2" fill="none"/><path d="M7,29 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3" stroke="#8fa5ae" stroke-width="1" fill="none"/></svg></span><small id="kara-1">空き</small><em id="zumi-1" hidden>済</em></button>
+        <button type="button" class="hako" id="hako-2" aria-pressed="false"><b>2</b><span class="naka" id="naka-2"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5,22 A15,15 0 0,1 35,22 Q30,18 25,22 Q20,18 15,22 Q10,18 5,22 Z" fill="#1f3a5f"/><path d="M20,7 V9 M20,22 V32 Q20,36 16,35" stroke="#6b4e12" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><small id="kara-2">空き</small><em id="zumi-2" hidden>済</em></button>
+        <button type="button" class="hako" id="hako-3" aria-pressed="false"><b>3</b><span class="naka" id="naka-3"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><ellipse cx="19" cy="27" rx="13" ry="9" fill="#f2c230"/><circle cx="27" cy="15" r="7" fill="#f2c230"/><path d="M33,13 L39,16 L33,18 Z" fill="#e8792b"/><circle cx="29" cy="13" r="1.3" fill="#1c2b33"/><path d="M10,26 Q17,20 24,26 Q17,31 10,26 Z" fill="#e0a916"/></svg></span><small id="kara-3">空き</small><em id="zumi-3" hidden>済</em></button>
+        <button type="button" class="hako" id="hako-4" aria-pressed="false"><b>4</b><span class="naka" id="naka-4"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,26 A12,12 0 0,1 32,26 Z" fill="#d9534a"/><path d="M4,26 H36 Q36,31 30,30 H10 Q4,31 4,26 Z" fill="#b23a2a"/><circle cx="20" cy="13" r="2" fill="#b23a2a"/></svg></span><small id="kara-4">空き</small><em id="zumi-4" hidden>済</em></button>
+        <button type="button" class="hako" id="hako-5" aria-pressed="false"><b>5</b><span class="naka" id="naka-5"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,20 H32 L29,34 H11 Z" fill="#d9b278" stroke="#8a6a3a" stroke-width="1.5"/><path d="M13,20 V11 H17 V20 Z" fill="#7fb7c4"/><path d="M14,11 V8 H16 V11 Z" fill="#1f3a5f"/><path d="M21,20 V13 H26 V20 Z" fill="#f4d9d0"/><path d="M11,25 H29 M12,30 H28" stroke="#8a6a3a" stroke-width="1" fill="none"/></svg></span><small id="kara-5">空き</small><em id="zumi-5" hidden>済</em></button>
+        <button type="button" class="hako" id="hako-6" aria-pressed="false"><b>6</b><span class="naka" id="naka-6"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="22" r="7" fill="#eef6f8" stroke="#1c2b33" stroke-width="2"/><circle cx="28" cy="22" r="7" fill="#eef6f8" stroke="#1c2b33" stroke-width="2"/><path d="M19,21 Q20,19 21,21 M5,20 L2,16 M35,20 L38,16" stroke="#1c2b33" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><small id="kara-6">空き</small><em id="zumi-6" hidden>済</em></button>
+    </div>
+
+    <div class="kifuda" aria-live="polite">
+      <div id="aru-e">
+        <span class="oo-e" id="e-1" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="白いタオルの絵" xmlns="http://www.w3.org/2000/svg"><path d="M7,13 H33 V29 H7 Z" fill="#ffffff" stroke="#8fa5ae" stroke-width="1.5"/><path d="M7,18 H33 M7,24 H33" stroke="#7fb7c4" stroke-width="2" fill="none"/><path d="M7,29 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3 l2,3 l2,-3" stroke="#8fa5ae" stroke-width="1" fill="none"/></svg></span>
+        <span class="oo-e" id="e-2" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="折りたたみ傘の絵" xmlns="http://www.w3.org/2000/svg"><path d="M5,22 A15,15 0 0,1 35,22 Q30,18 25,22 Q20,18 15,22 Q10,18 5,22 Z" fill="#1f3a5f"/><path d="M20,7 V9 M20,22 V32 Q20,36 16,35" stroke="#6b4e12" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <span class="oo-e" id="e-3" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="黄色いアヒルの絵" xmlns="http://www.w3.org/2000/svg"><ellipse cx="19" cy="27" rx="13" ry="9" fill="#f2c230"/><circle cx="27" cy="15" r="7" fill="#f2c230"/><path d="M33,13 L39,16 L33,18 Z" fill="#e8792b"/><circle cx="29" cy="13" r="1.3" fill="#1c2b33"/><path d="M10,26 Q17,20 24,26 Q17,31 10,26 Z" fill="#e0a916"/></svg></span>
+        <span class="oo-e" id="e-4" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="子どもの帽子の絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,26 A12,12 0 0,1 32,26 Z" fill="#d9534a"/><path d="M4,26 H36 Q36,31 30,30 H10 Q4,31 4,26 Z" fill="#b23a2a"/><circle cx="20" cy="13" r="2" fill="#b23a2a"/></svg></span>
+        <span class="oo-e" id="e-5" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="入浴セットのかごの絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,20 H32 L29,34 H11 Z" fill="#d9b278" stroke="#8a6a3a" stroke-width="1.5"/><path d="M13,20 V11 H17 V20 Z" fill="#7fb7c4"/><path d="M14,11 V8 H16 V11 Z" fill="#1f3a5f"/><path d="M21,20 V13 H26 V20 Z" fill="#f4d9d0"/><path d="M11,25 H29 M12,30 H28" stroke="#8a6a3a" stroke-width="1" fill="none"/></svg></span>
+        <span class="oo-e" id="e-6" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="めがねの絵" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="22" r="7" fill="#eef6f8" stroke="#1c2b33" stroke-width="2"/><circle cx="28" cy="22" r="7" fill="#eef6f8" stroke="#1c2b33" stroke-width="2"/><path d="M19,21 Q20,19 21,21 M5,20 L2,16 M35,20 L38,16" stroke="#1c2b33" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+      </div>
+      <p id="aru-ji"><b id="d-na">黄色いアヒル</b><strong id="d-hako">保管箱 3番</strong><span id="d-memo">おととい・浴室 おけの棚</span></p>
+      <span class="han" id="han" hidden>返却<br>済み</span>
+      <p class="kara-fuda" id="kara-fuda" hidden>この箱は空いています</p>
+    </div>
+
+    <div class="shita">
+      <p class="kazu">保管中<b id="kazu"></b></p>
+      <button type="button" class="osu koi" id="kaesu">お返し済みにする</button>
+      <button type="button" class="osu" data-go="見つけた物を登録">物を足す</button>
+    </div>
+  </section>
+
+  <section data-screen="見つけた物を登録" hidden>
+    <div class="kabe">
+      <div class="fuda"><h1>見つけた物を登録</h1><small>KOTOBUKI-YU</small></div>
+    </div>
+    <div class="kaku">
+      <div class="setsu"><b>きょう見つけた物を、空いた箱へ</b><span aria-live="polite" id="toroku-kazu"></span></div>
+      <div>
+        <button type="button" class="row" id="row-4" aria-pressed="false"><em>✓</em><span><b>子どもの帽子 → 箱4番</b><small>きょう・脱衣所 ロッカーの上</small></span></button>
+        <button type="button" class="row" id="row-6" aria-pressed="false"><em>✓</em><span><b>めがね → 箱6番</b><small>きょう・番台 長椅子の上</small></span></button>
+      </div>
+      <div class="shita">
+        <button type="button" class="osu koi" data-go="忘れ物を探す">棚の画面へ戻る</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 保管箱の中身（仮の値） */
+  var MONO = [
+    { ban: 1, na: '白いタオル', basho: '脱衣所', doko: 'かごの中', itsu: 'きのう', aru: true, zumi: false },
+    { ban: 2, na: '折りたたみ傘', basho: '番台', doko: '下駄箱の前', itsu: '3日前', aru: true, zumi: false },
+    { ban: 3, na: '黄色いアヒル', basho: '浴室', doko: 'おけの棚', itsu: 'おととい', aru: true, zumi: false },
+    { ban: 4, na: '子どもの帽子', basho: '脱衣所', doko: 'ロッカーの上', itsu: 'きょう', aru: false, zumi: false },
+    { ban: 5, na: '入浴セットのかご', basho: '浴室', doko: '洗い場の台', itsu: 'きのう', aru: true, zumi: false },
+    { ban: 6, na: 'めがね', basho: '番台', doko: '長椅子の上', itsu: 'きょう', aru: false, zumi: false }
+  ];
+  var BASHO = ['ぜんぶ', '脱衣所', '浴室', '番台'];
+  var SHIBORI = 0;
+  var ERABI = 3;
+  function el(id) { return document.getElementById(id); }
+  function mono(ban) { return MONO[ban - 1]; }
+  function kaku() {
+    var kazu = 0;
+    for (var i = 0; i < MONO.length; i++) {
+      var m = MONO[i];
+      var h = el('hako-' + m.ban);
+      if (m.aru && !m.zumi) { kazu++; }
+      el('naka-' + m.ban).hidden = !m.aru;
+      el('kara-' + m.ban).hidden = m.aru;
+      el('zumi-' + m.ban).hidden = !(m.aru && m.zumi);
+      h.setAttribute('aria-pressed', m.ban === ERABI ? 'true' : 'false');
+      h.setAttribute('aria-label', '保管箱 ' + m.ban + '番 ' + (m.aru ? m.na + (m.zumi ? ' 返却済み' : '') : '空き'));
+      var au = SHIBORI === 0 || (m.aru && m.basho === BASHO[SHIBORI]);
+      h.className = au ? 'hako' : 'hako usui';
+    }
+    for (var n = 0; n < BASHO.length; n++) { el('nr-' + n).setAttribute('aria-pressed', n === SHIBORI ? 'true' : 'false'); }
+    var s = mono(ERABI);
+    el('aru-e').hidden = !s.aru;
+    el('aru-ji').hidden = !s.aru;
+    el('kara-fuda').hidden = s.aru;
+    el('kaesu').hidden = !s.aru;
+    for (var k = 0; k < MONO.length; k++) { el('e-' + MONO[k].ban).hidden = MONO[k].ban !== ERABI; }
+    if (s.aru) {
+      el('d-na').textContent = s.na;
+      el('d-hako').textContent = '保管箱 ' + s.ban + '番';
+      el('d-memo').textContent = s.itsu + '・' + s.basho + ' ' + s.doko;
+      el('han').hidden = !s.zumi;
+      el('kaesu').textContent = s.zumi ? '返却を取り消す' : 'お返し済みにする';
+    } else {
+      el('han').hidden = true;
+    }
+    el('kazu').textContent = kazu + '件';
+    el('toroku-kazu').textContent = 'いま保管している物 ' + kazu + '件';
+    var r = document.querySelectorAll('.row');
+    for (var j = 0; j < r.length; j++) { r[j].setAttribute('aria-pressed', mono(+r[j].id.split('-')[1]).aru ? 'true' : 'false'); }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var sc = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < sc.length; i++) { sc[i].hidden = sc[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var nr = e.target.closest('.nr');
+    if (nr) { SHIBORI = +nr.id.split('-')[1]; kaku(); return; }
+    var h = e.target.closest('.hako');
+    if (h) { ERABI = +h.id.split('-')[1]; kaku(); return; }
+    var r = e.target.closest('.row');
+    if (r) { var m = mono(+r.id.split('-')[1]); m.aru = !m.aru; m.zumi = false; kaku(); return; }
+    if (e.target.closest('#kaesu')) { var s = mono(ERABI); s.zumi = !s.zumi; kaku(); }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

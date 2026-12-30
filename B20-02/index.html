@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 みなみ自動車 部品の返品期限帳（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：鉄紺の計器盤・生成りの荷札・安全色の橙・真ちゅうの金（設計書 §5.1） */
+    --bg: #eef0f1;
+    --men: #ffffff;
+    --ink: #1c2731;
+    --sub-ink: #4f5d69;
+    --kon: #1c2731;
+    --kon-usu: #2a3947;
+    --daidai: #b8480f;
+    --daidai-akari: #f6b073;
+    --midori: #2c6a4f;
+    --ki: #8a5a00;
+    --fuda: #f1e3c4;
+    --fuda-fuchi: #cdb588;
+    --gold: #b08d57;
+    --gold-ink: #6a4f22;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #0f161d; color: #eef0f1;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：車の計器盤。いちばん近い期限を針で指す */
+  .ban { display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; background: var(--kon); color: #ffffff;
+    border-bottom: 3px solid var(--gold); box-shadow: 0 8px 18px rgba(20, 30, 40, .28); }
+  .keiki-waku { flex: none; position: relative; width: 158px; }
+  .keiki { display: block; width: 158px; height: auto; }
+  .me { position: absolute; width: 20px; margin-left: -10px; font-size: 12px; line-height: 12px; text-align: center; color: #eef0f1; }
+  .me0 { left: 46px; top: 62px; } .me7 { left: 56px; top: 49px; } .me14 { left: 79px; top: 38px; } .me30 { left: 113px; top: 62px; }
+  .hari { position: absolute; left: 28px; top: 80px; width: 51px; height: 4px; border-radius: 2px; background: var(--daidai-akari); transform-origin: 100% 50%; transform: rotate(180deg); }
+  .hari::after { content: ""; position: absolute; right: -8px; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: #eef0f1; border: 2px solid var(--gold); }
+  .keiki-waku[aria-label="期限まで0日"] .hari { transform: rotate(0deg); }
+  .keiki-waku[aria-label="期限まで1日"] .hari { transform: rotate(6deg); }
+  .keiki-waku[aria-label="期限まで2日"] .hari { transform: rotate(12deg); }
+  .keiki-waku[aria-label="期限まで3日"] .hari { transform: rotate(18deg); }
+  .keiki-waku[aria-label="期限まで4日"] .hari { transform: rotate(24deg); }
+  .keiki-waku[aria-label="期限まで5日"] .hari { transform: rotate(30deg); }
+  .keiki-waku[aria-label="期限まで6日"] .hari { transform: rotate(36deg); }
+  .keiki-waku[aria-label="期限まで7日"] .hari { transform: rotate(42deg); }
+  .keiki-waku[aria-label="期限まで8日"] .hari { transform: rotate(48deg); }
+  .keiki-waku[aria-label="期限まで9日"] .hari { transform: rotate(54deg); }
+  .keiki-waku[aria-label="期限まで10日"] .hari { transform: rotate(60deg); }
+  .keiki-waku[aria-label="期限まで11日"] .hari { transform: rotate(66deg); }
+  .keiki-waku[aria-label="期限まで12日"] .hari { transform: rotate(72deg); }
+  .keiki-waku[aria-label="期限まで13日"] .hari { transform: rotate(78deg); }
+  .keiki-waku[aria-label="期限まで14日"] .hari { transform: rotate(84deg); }
+  .keiki-waku[aria-label="期限まで15日"] .hari { transform: rotate(90deg); }
+  .keiki-waku[aria-label="期限まで16日"] .hari { transform: rotate(96deg); }
+  .keiki-waku[aria-label="期限まで17日"] .hari { transform: rotate(102deg); }
+  .keiki-waku[aria-label="期限まで18日"] .hari { transform: rotate(108deg); }
+  .keiki-waku[aria-label="期限まで19日"] .hari { transform: rotate(114deg); }
+  .keiki-waku[aria-label="期限まで20日"] .hari { transform: rotate(120deg); }
+  .keiki-waku[aria-label="期限まで21日"] .hari { transform: rotate(126deg); }
+  .keiki-waku[aria-label="期限まで22日"] .hari { transform: rotate(132deg); }
+  .keiki-waku[aria-label="期限まで23日"] .hari { transform: rotate(138deg); }
+  .keiki-waku[aria-label="期限まで24日"] .hari { transform: rotate(144deg); }
+  .keiki-waku[aria-label="期限まで25日"] .hari { transform: rotate(150deg); }
+  .keiki-waku[aria-label="期限まで26日"] .hari { transform: rotate(156deg); }
+  .keiki-waku[aria-label="期限まで27日"] .hari { transform: rotate(162deg); }
+  .keiki-waku[aria-label="期限まで28日"] .hari { transform: rotate(168deg); }
+  .keiki-waku[aria-label="期限まで29日"] .hari { transform: rotate(174deg); }
+  .keiki-waku[aria-label="期限まで30日"] .hari { transform: rotate(180deg); }
+  .ban-migi { flex: 1; min-width: 0; }
+  .ban-migi small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .22em; color: #d8c39b; }
+  .ban-migi h1 { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 26px; letter-spacing: .03em; }
+  .chikai { margin-top: 5px; padding: 4px 8px 5px; border-radius: 8px; background: var(--kon-usu); border-left: 4px solid var(--daidai-akari); }
+  .chikai span { display: block; font-size: 12px; line-height: 16px; color: #cfd8df; }
+  .chikai b { display: block; font-family: var(--serif); font-size: 15px; line-height: 20px; }
+  .chikai strong { display: block; font-family: var(--serif); font-size: 25px; line-height: 30px; color: var(--daidai-akari); }
+
+  /* 主役：部品の箱に結ぶ荷札を、期限の近い順に */
+  .midashi { display: flex; align-items: baseline; justify-content: space-between; margin: 7px 14px 3px; }
+  .midashi h2 { font-family: var(--serif); font-size: 15px; line-height: 22px; }
+  .midashi span { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .nifuda { position: relative; display: flex; align-items: center; gap: 8px; min-height: 50px; margin: 0 12px 6px 20px; padding: 3px 7px 3px 28px;
+    background: var(--fuda); border: 1px solid var(--fuda-fuchi); border-radius: 4px 10px 10px 4px;
+    box-shadow: 0 1px 2px rgba(60, 45, 20, .18), 0 6px 12px rgba(60, 45, 20, .12); }
+  .nifuda::before { content: ""; position: absolute; left: 9px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+  .nifuda::after { content: ""; position: absolute; left: -12px; top: 50%; width: 22px; height: 2px; margin-top: -1px; background: #8c7650; }
+  .nifuda .na { flex: 1; min-width: 0; }
+  .nifuda .na b { display: block; font-family: var(--serif); font-size: 16px; line-height: 22px; white-space: nowrap; }
+  .nifuda .na small { display: block; font-size: 12px; line-height: 16px; color: var(--sub-ink); white-space: nowrap; }
+  .ato { flex: none; min-width: 58px; padding: 1px 5px; border-radius: 6px; font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 24px; text-align: center; color: #ffffff; background: var(--midori); }
+  .ato.aka { background: var(--daidai); }
+  .ato.ki { background: var(--ki); }
+  .sumi { flex: none; appearance: none; cursor: pointer; min-width: 62px; min-height: 44px; padding: 0 4px; border-radius: 8px; border: 1px solid var(--kon); background: var(--men); color: var(--kon);
+    font-weight: 700; font-size: 13px; line-height: 16px; }
+
+  /* 下：ボタン */
+  .shita { display: flex; align-items: center; gap: 10px; padding: 2px 12px 4px; }
+  .kazu { flex: none; width: 84px; font-size: 12px; line-height: 17px; color: var(--sub-ink); text-align: center; }
+  .kazu b { display: block; font-family: var(--serif); font-size: 19px; line-height: 23px; color: var(--ink); }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 46px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--daidai); background: var(--daidai); color: #ffffff;
+    font-family: var(--serif); font-weight: 700; font-size: 16px; letter-spacing: .04em; box-shadow: 0 1px 0 #d98250 inset, 0 6px 14px rgba(140, 60, 15, .3); }
+  .osu.usui { background: var(--men); color: var(--kon); border-color: var(--kon); box-shadow: none; }
+  .osu:disabled { border-color: #b9c0c6; background: #dfe3e6; color: var(--sub-ink); box-shadow: none; cursor: default; }
+
+  /* 2枚目：部品を入れる */
+  .ue2 { padding: 10px 14px 9px; background: var(--kon); color: #ffffff; border-bottom: 3px solid var(--gold); box-shadow: 0 8px 18px rgba(20, 30, 40, .28); }
+  .ue2 small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .22em; color: #d8c39b; }
+  .ue2 h1 { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 28px; }
+  .kaku { padding: 12px 12px 22px; }
+  .waku { margin-bottom: 10px; padding: 9px 12px 11px; border-radius: 10px; background: var(--men);
+    box-shadow: 0 1px 2px rgba(20, 30, 40, .14), 0 6px 14px rgba(20, 30, 40, .08); }
+  .waku h2 { font-family: var(--serif); font-size: 16px; line-height: 24px; margin-bottom: 6px; }
+  .erabu { display: flex; flex-wrap: wrap; gap: 8px; }
+  .er { appearance: none; cursor: pointer; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #aeb7be; background: var(--men); color: var(--ink); font-size: 14px; }
+  .er[aria-pressed="true"] { border-color: var(--kon); background: var(--kon); color: #ffffff; font-weight: 700; }
+  .hi { display: flex; align-items: center; gap: 12px; }
+  .hi b { flex: 1; font-family: var(--serif); font-size: 22px; line-height: 30px; text-align: center; }
+  .pm { flex: none; appearance: none; cursor: pointer; width: 46px; height: 46px; border-radius: 8px; border: 1px solid var(--kon); background: var(--men); color: var(--kon); font-size: 20px; font-weight: 700; line-height: 1; }
+  .chui { font-size: 13px; line-height: 20px; color: var(--sub-ink); margin: 0 2px 8px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="返せる部品">
+    <div class="ban">
+      <div class="keiki-waku" id="keiki" role="img" aria-label="期限まで3日"><svg class="keiki" viewBox="0,0,200,122" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10,112 A90,90,0,0,1,190,112 Z" fill="#131b23" stroke="#b08d57" stroke-width="2"/>
+        <path d="M22,104 A78,78,0,0,1,42.04,51.81" fill="none" stroke="#d9601f" stroke-width="12"/>
+        <path d="M42.04,51.81 A78,78,0,0,1,91.85,26.43" fill="none" stroke="#d9a02b" stroke-width="12"/>
+        <path d="M91.85,26.43 A78,78,0,0,1,178,104" fill="none" stroke="#4f9a78" stroke-width="12"/>
+        <path d="M36,104 H44 M51.6,61.5 L57.5,66.8 M93.3,40.3 L94.1,48.3 M156,104 H164 M132,48.6 L128,55.5 M155.4,72 L148.5,76" stroke="#eef0f1" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg><span class="me me7">7</span><span class="me me14">14</span><span class="me me30">30</span><span class="hari"></span></div>
+      <div class="ban-migi">
+        <small>MINAMI MOTORS</small>
+        <h1>部品の返品期限帳</h1>
+        <div class="chikai" aria-live="polite">
+          <span>いちばん近い期限</span>
+          <b id="c-na">ブレーキパッド</b>
+          <strong id="c-ato">あと3日</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="midashi"><h2>返せる部品（期限の近い順）</h2><span>棚の荷札</span></div>
+    <div id="narabi">
+      <div class="nifuda" id="f-0"><span class="na"><b id="f-na-0"></b><small id="f-sub-0"></small></span><span class="ato" id="f-ato-0"></span><button type="button" class="sumi" id="f-sumi-0">返送済み</button></div>
+      <div class="nifuda" id="f-1"><span class="na"><b id="f-na-1"></b><small id="f-sub-1"></small></span><span class="ato" id="f-ato-1"></span><button type="button" class="sumi" id="f-sumi-1">返送済み</button></div>
+      <div class="nifuda" id="f-2"><span class="na"><b id="f-na-2"></b><small id="f-sub-2"></small></span><span class="ato" id="f-ato-2"></span><button type="button" class="sumi" id="f-sumi-2">返送済み</button></div>
+      <div class="nifuda" id="f-3"><span class="na"><b id="f-na-3"></b><small id="f-sub-3"></small></span><span class="ato" id="f-ato-3"></span><button type="button" class="sumi" id="f-sumi-3">返送済み</button></div>
+    </div>
+    <p class="chui" id="kara" hidden style="margin: 14px 16px;">返す部品は、いま棚にありません。</p>
+
+    <div class="shita">
+      <p class="kazu">棚に残る<b id="kazu"></b></p>
+      <button type="button" class="osu" id="ireru" data-go="部品を入れる">部品を入れる</button>
+    </div>
+  </section>
+
+  <section data-screen="部品を入れる" hidden>
+    <div class="ue2"><small>MINAMI MOTORS</small><h1>部品を入れる</h1></div>
+    <div class="kaku">
+      <p class="chui">使わなくなった部品を棚に置く時に、仕入れ先に聞いた期限を入れます。</p>
+      <div class="waku">
+        <h2>部品</h2>
+        <div class="erabu" role="group" aria-label="部品を選ぶ">
+          <button type="button" class="er bu" id="bu-0" aria-pressed="true">エアフィルター</button>
+          <button type="button" class="er bu" id="bu-1" aria-pressed="false">スパークプラグ</button>
+          <button type="button" class="er bu" id="bu-2" aria-pressed="false">ドアミラー</button>
+        </div>
+      </div>
+      <div class="waku">
+        <h2>返せる期限</h2>
+        <div class="hi"><button type="button" class="pm" id="hiku" aria-label="期限を1日早める">−</button><b id="hi-ato" aria-live="polite"></b><button type="button" class="pm" id="tasu" aria-label="期限を1日延ばす">＋</button></div>
+      </div>
+      <div class="waku">
+        <h2>聞いた返品の条件</h2>
+        <div class="erabu" role="group" aria-label="返品の条件を選ぶ">
+          <button type="button" class="er jo" id="jo-0" aria-pressed="true">未開封なら返せる</button>
+          <button type="button" class="er jo" id="jo-1" aria-pressed="false">箱つきなら返せる</button>
+        </div>
+      </div>
+      <div class="shita" style="padding: 4px 0 0;">
+        <button type="button" class="osu usui" data-go="返せる部品">もどる</button>
+        <button type="button" class="osu" id="oku">帳面に入れる</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 棚にある、使わなくなった部品（仮の値）。ato＝返せる期限までの日数 */
+  var BUHIN = [
+    { na: 'ワイパーブレード', ban: 'A-1058', jo: '箱つきなら返せる', ato: 16 },
+    { na: 'ブレーキパッド', ban: 'A-1042', jo: '未開封なら返せる', ato: 3 },
+    { na: 'オイルフィルター', ban: 'A-1051', jo: '未開封なら返せる', ato: 9 }
+  ];
+  var KOUHO = ['エアフィルター', 'スパークプラグ', 'ドアミラー'];
+  var JOKEN = ['未開封なら返せる', '箱つきなら返せる'];
+  var MAX = 4;
+  var E_BU = 0;
+  var E_JO = 0;
+  var E_ATO = 14;
+  var TSUGI = 1063;
+  function el(id) { return document.getElementById(id); }
+  function narabu() { return BUHIN.slice().sort(function (a, b) { return a.ato - b.ato; }); }
+  function iro(ato) { return ato <= 7 ? 'ato aka' : (ato <= 14 ? 'ato ki' : 'ato'); }
+  function kaku() {
+    var n = narabu();
+    for (var i = 0; i < MAX; i++) {
+      var b = n[i];
+      el('f-' + i).hidden = !b;
+      if (b) {
+        el('f-na-' + i).textContent = b.na;
+        el('f-sub-' + i).textContent = b.ban + '・' + b.jo.replace('返せる', '可');
+        el('f-ato-' + i).textContent = 'あと' + b.ato + '日';
+        el('f-ato-' + i).className = iro(b.ato);
+        el('f-sumi-' + i).setAttribute('aria-label', b.na + 'を返送済みにする');
+      }
+    }
+    el('kara').hidden = n.length > 0;
+    el('kazu').textContent = n.length + '件';
+    var saki = n[0];
+    el('c-na').textContent = saki ? saki.na : '返す部品なし';
+    el('c-ato').textContent = saki ? 'あと' + saki.ato + '日' : '—';
+    el('keiki').setAttribute('aria-label', '期限まで' + (saki ? Math.min(saki.ato, 30) : 30) + '日');
+    el('ireru').disabled = n.length >= MAX;
+    el('ireru').textContent = n.length >= MAX ? '棚がいっぱいです' : '部品を入れる';
+    for (var k = 0; k < KOUHO.length; k++) { el('bu-' + k).setAttribute('aria-pressed', k === E_BU ? 'true' : 'false'); }
+    for (var j = 0; j < JOKEN.length; j++) { el('jo-' + j).setAttribute('aria-pressed', j === E_JO ? 'true' : 'false'); }
+    el('hi-ato').textContent = 'あと' + E_ATO + '日';
+  }
+  function utsuru(na) {
+    var sc = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < sc.length; i++) { sc[i].hidden = sc[i].getAttribute('data-screen') !== na; }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { if (!g.disabled) { utsuru(g.getAttribute('data-go')); } return; }
+    var s = e.target.closest('.sumi');
+    if (s) {
+      var mono = narabu()[+s.id.split('-')[2]];
+      if (mono) { BUHIN.splice(BUHIN.indexOf(mono), 1); }
+      kaku();
+      return;
+    }
+    var bu = e.target.closest('.bu');
+    if (bu) { E_BU = +bu.id.split('-')[1]; kaku(); return; }
+    var jo = e.target.closest('.jo');
+    if (jo) { E_JO = +jo.id.split('-')[1]; kaku(); return; }
+    if (e.target.closest('#hiku')) { if (E_ATO > 1) { E_ATO--; } kaku(); return; }
+    if (e.target.closest('#tasu')) { if (E_ATO < 30) { E_ATO++; } kaku(); return; }
+    if (e.target.closest('#oku')) {
+      if (BUHIN.length < MAX) {
+        BUHIN.push({ na: KOUHO[E_BU], ban: 'A-' + TSUGI, jo: JOKEN[E_JO], ato: E_ATO });
+        TSUGI += 4;
+      }
+      kaku();
+      utsuru('返せる部品');
+    }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

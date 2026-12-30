@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 アトリエ澪 パーツ残数のデザイン帳（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：生成りの紙・くすみ薔薇・グレージュ・真ちゅうの金（設計書 §5.1） */
+    --bg: #f8f2ef;
+    --men: #ffffff;
+    --ink: #3a2b2f;
+    --sub-ink: #6b5a5e;
+    --bara: #9c4a5a;
+    --usu-bara: #f3e1e2;
+    --midori: #2f5d4a;
+    --gold: #b08d57;
+    --gold-ink: #6f5326;
+    --aka: #8a3b2e;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #3a2b2f; color: #f8f2ef;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：ネイルの机の絵と、金の細線の名札 */
+  .ue { background: var(--men); box-shadow: 0 6px 14px rgba(90, 50, 55, .14); }
+  .tsukue { display: block; width: 100%; height: auto; }
+  .fuda { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 14px 5px; border-top: 2px solid var(--gold); }
+  .fuda h1 { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 30px; letter-spacing: .04em; }
+  .fuda small { flex: none; font-size: 12px; line-height: 14px; letter-spacing: .2em; color: var(--gold-ink); }
+
+  /* 切り替え：細い下線の2つ */
+  .kiri { display: flex; gap: 18px; margin: 4px 16px 0; border-bottom: 1px solid #dccbc6; }
+  .kr { appearance: none; cursor: pointer; min-height: 40px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--sub-ink);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; }
+  .kr[aria-pressed="true"] { color: var(--bara); border-bottom-color: var(--bara); }
+
+  /* 主役：見本チップの台 */
+  .dai-za { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 12px 0; }
+  .chip { position: relative; appearance: none; cursor: pointer; padding: 5px 2px 4px; border: 1px solid #e3d3ce; border-radius: 12px; background: var(--men);
+    display: flex; flex-direction: column; align-items: center; box-shadow: 0 1px 2px rgba(90, 50, 55, .12), 0 6px 12px rgba(90, 50, 55, .08); }
+  .chip .ko { display: block; width: 44px; height: 44px; }
+  .chip b { font-family: var(--serif); font-size: 12px; line-height: 18px; color: var(--ink); }
+  .chip em { position: absolute; right: 5px; top: 5px; padding: 0 5px; border-radius: 4px; background: #fbeae4; color: var(--aka); font-style: normal; font-weight: 700; font-size: 12px; line-height: 18px; }
+  .chip.usui .ko, .chip.usui b { opacity: .45; }
+  .chip[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 8px 16px rgba(110, 83, 38, .28); }
+
+  /* 選んだデザインの札 */
+  .fuda-oo { display: flex; align-items: center; gap: 12px; margin: 9px 12px 0; padding: 8px 12px; border-radius: 14px; background: var(--men);
+    border-left: 6px solid var(--bara); box-shadow: 0 1px 3px rgba(90, 50, 55, .16), 0 10px 20px rgba(90, 50, 55, .12); }
+  .oo-e { flex: none; width: 66px; height: 82px; border-radius: 33px; background: var(--usu-bara); display: flex; align-items: center; justify-content: center; }
+  .oo-e .dai { display: block; width: 62px; height: 62px; }
+  .naka { flex: 1; min-width: 0; }
+  .naka b { display: block; font-family: var(--serif); font-size: 21px; line-height: 28px; }
+  .han { display: inline-block; margin: 1px 0 3px; padding: 0 9px; border-radius: 11px; background: var(--midori); color: #ffffff; font-size: 13px; font-weight: 700; line-height: 22px; }
+  .han.tarinai { background: #fbeae4; color: var(--aka); }
+  .naka ul { list-style: none; margin: 0; padding: 0; }
+  .naka li { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; line-height: 20px; color: var(--sub-ink); border-top: 1px dotted #dccbc6; }
+  .naka li span:last-child { flex: none; color: var(--ink); }
+  .naka li.aka span:last-child { color: var(--aka); font-weight: 700; }
+
+  /* 下：ボタン */
+  .shita { display: flex; align-items: center; gap: 8px; padding: 9px 12px 4px; }
+  .kazu { flex: none; width: 74px; font-size: 12px; line-height: 17px; color: var(--sub-ink); text-align: center; }
+  .kazu b { display: block; font-family: var(--serif); font-size: 18px; line-height: 22px; color: var(--ink); }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 46px; padding: 0 6px; border-radius: 23px; border: 1px solid var(--bara); background: transparent; color: var(--bara);
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: .03em; }
+  .osu.koi { flex: 1.5; background: var(--bara); color: #ffffff; box-shadow: 0 1px 0 #c98793 inset, 0 6px 14px rgba(120, 50, 65, .3); }
+  .osu:disabled { border-color: #c9bab6; background: #e9dfdc; color: var(--sub-ink); box-shadow: none; cursor: default; }
+
+  /* 2枚目：パーツの残り */
+  .kaku { padding: 12px 12px 22px; }
+  .setsu { margin-bottom: 10px; padding: 9px 14px; border-radius: 10px; background: var(--men); border-top: 2px solid var(--gold);
+    box-shadow: 0 1px 2px rgba(90, 50, 55, .14), 0 6px 14px rgba(90, 50, 55, .08); font-size: 14px; color: var(--sub-ink); }
+  .setsu b { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); }
+  .row { display: flex; align-items: center; gap: 8px; min-height: 58px; margin-bottom: 8px; padding: 5px 10px 5px 14px; border-radius: 10px; background: var(--men);
+    box-shadow: 0 1px 2px rgba(90, 50, 55, .14), 0 5px 12px rgba(90, 50, 55, .08); }
+  .row span { flex: 1; }
+  .row b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+  .row small { display: block; font-size: 13px; line-height: 1.5; color: var(--sub-ink); }
+  .row small strong { font-size: 16px; color: var(--ink); }
+  .pm { flex: none; appearance: none; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--bara); background: var(--men); color: var(--bara); font-size: 20px; font-weight: 700; line-height: 1; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="いま作れるデザイン">
+    <div class="ue">
+      <svg class="tsukue" viewBox="0,0,360,64" role="img" aria-label="ネイルのびんと筆と見本チップの絵" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 H360 V64 H0 Z" fill="#ecdcd6"/><path d="M0,54 H360 V64 H0 Z" fill="#d9c2b9"/><ellipse cx="52" cy="55" rx="40" ry="3" fill="#cbb0a6"/><path d="M22,30 Q22,26 26,26 H36 Q40,26 40,30 V50 Q40,54 36,54 H26 Q22,54 22,50 Z" fill="#c98793"/><path d="M27,10 H35 V26 H27 Z" fill="#3a2b2f"/><path d="M25,31 V48" stroke="#e7bcc3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M46,34 Q46,30 50,30 H58 Q62,30 62,34 V50 Q62,54 58,54 H50 Q46,54 46,50 Z" fill="#f4ede8"/><path d="M50,16 H58 V30 H50 Z" fill="#3a2b2f"/><path d="M49,35 V48" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M68,32 Q68,28 72,28 H80 Q84,28 84,32 V50 Q84,54 80,54 H72 Q68,54 68,50 Z" fill="#c9a45c"/><path d="M72,13 H80 V28 H72 Z" fill="#3a2b2f"/><path d="M71,33 V48" stroke="#e6cf9d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M104,52 L150,24" stroke="#8a6a55" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M150,24 L158,19" stroke="#b08d57" stroke-width="3.6" fill="none"/><path d="M158,19 L168,12 L163,22 Z" fill="#3a2b2f"/><ellipse cx="196" cy="50" rx="18" ry="5" fill="#f8f2ee" stroke="#c9b3ad" stroke-width="1"/><circle cx="188" cy="48" r="2.4" fill="#ffffff" stroke="#c9b3ad" stroke-width=".7"/><circle cx="195" cy="50" r="2.4" fill="#ffffff" stroke="#c9b3ad" stroke-width=".7"/><circle cx="202" cy="48" r="2.4" fill="#ffffff" stroke="#c9b3ad" stroke-width=".7"/><circle cx="197" cy="46" r="1.6" fill="#c9a45c"/><path d="M236,54 V34 Q236,22 246,22 Q256,22 256,34 V54 Z" fill="#e9e2f1" stroke="#b79a93" stroke-width="1"/><circle cx="246" cy="35" r="2.4" fill="#bfe3df"/><path d="M260,46 V26 Q260,14 270,14 Q280,14 280,26 V46 Z" fill="#f2e4da" stroke="#b79a93" stroke-width="1"/><circle cx="270" cy="27" r="2.4" fill="#c9a45c"/><path d="M284,41 V21 Q284,9 294,9 Q304,9 304,21 V41 Z" fill="#f3d6d4" stroke="#b79a93" stroke-width="1"/><circle cx="294" cy="22" r="2.4" fill="#ffffff"/><path d="M308,46 V26 Q308,14 318,14 Q328,14 328,26 V46 Z" fill="#dde6ee" stroke="#b79a93" stroke-width="1"/><circle cx="318" cy="27" r="2.4" fill="#ffffff"/><path d="M332,54 V34 Q332,22 342,22 Q352,22 352,34 V54 Z" fill="#c98793" stroke="#b79a93" stroke-width="1"/></svg>
+      <div class="fuda"><h1>パーツ残数のデザイン帳</h1><small>ATELIER MIO</small></div>
+    </div>
+
+    <div class="kiri" role="group" aria-label="並べるデザインを切り替える">
+      <button type="button" class="kr" id="kr-0" aria-pressed="true">いま作れるデザイン</button>
+      <button type="button" class="kr" id="kr-1" aria-pressed="false">ぜんぶ見る</button>
+    </div>
+
+    <div class="dai-za" role="group" aria-label="デザインの見本チップ">
+      <button type="button" class="chip" id="chip-1" aria-pressed="false"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#f3d6d4"/><circle cx="20" cy="12" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="25" cy="16" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="23" cy="22" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="17" cy="22" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="15" cy="16" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="17" r="2.4" fill="#c9a45c"/><circle cx="14" cy="30" r="1.1" fill="#c9a45c"/><circle cx="26" cy="31" r="1.1" fill="#c9a45c"/><circle cx="20" cy="33" r="1.1" fill="#c9a45c"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg><b>パールの小花</b><em id="fusoku-1" hidden>不足</em></button>
+      <button type="button" class="chip" id="chip-2" aria-pressed="false"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#f2e4da"/><path d="M8,16 Q8,3 20,3 Q32,3 32,16 Q20,9 8,16 Z" fill="#c9a45c"/><path d="M12,19 l3,-1 l1,3 l-3,1 Z M22,17 l3,1 l-1,3 l-3,-1 Z M17,24 l2,-1 l1,2 l-2,1 Z" fill="#d9bb7a"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg><b>金箔フレンチ</b><em id="fusoku-2" hidden>不足</em></button>
+      <button type="button" class="chip" id="chip-3" aria-pressed="false"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#dde6ee"/><path d="M20,20 L25,26 L20,32 L15,26 Z" fill="#ffffff" stroke="#7f95a6" stroke-width="1"/><path d="M15,26 H25 M20,20 L18,26 L20,32 L22,26 Z" fill="none" stroke="#7f95a6" stroke-width=".7"/><path d="M13,9 Q16,6 20,6" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg><b>ひと粒ストーン</b><em id="fusoku-3" hidden>不足</em></button>
+      <button type="button" class="chip" id="chip-4" aria-pressed="false"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#e9e2f1"/><path d="M12,12 l6,-3 l3,5 l-5,4 Z" fill="#bfe3df"/><path d="M22,17 l6,1 l-1,7 l-6,-2 Z" fill="#f4d3e6"/><path d="M12,23 l6,2 l-2,6 l-5,-2 Z" fill="#cfdcf4"/><path d="M21,28 l5,1 l-2,5 l-4,-2 Z" fill="#bfe3df"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg><b>シェルのきらめき</b><em id="fusoku-4" hidden>不足</em></button>
+      <button type="button" class="chip" id="chip-5" aria-pressed="false"><svg class="ko" viewBox="0,0,40,40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#f8efe9"/><circle cx="20" cy="8" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="14" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="20" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="26" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="32" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg><b>パールライン</b><em id="fusoku-5" hidden>不足</em></button>
+    </div>
+
+    <div class="fuda-oo" aria-live="polite">
+      <div>
+        <span class="oo-e" id="e-1" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="パールの小花の絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#f3d6d4"/><circle cx="20" cy="12" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="25" cy="16" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="23" cy="22" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="17" cy="22" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="15" cy="16" r="3" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="17" r="2.4" fill="#c9a45c"/><circle cx="14" cy="30" r="1.1" fill="#c9a45c"/><circle cx="26" cy="31" r="1.1" fill="#c9a45c"/><circle cx="20" cy="33" r="1.1" fill="#c9a45c"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg></span>
+        <span class="oo-e" id="e-2" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="金箔フレンチの絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#f2e4da"/><path d="M8,16 Q8,3 20,3 Q32,3 32,16 Q20,9 8,16 Z" fill="#c9a45c"/><path d="M12,19 l3,-1 l1,3 l-3,1 Z M22,17 l3,1 l-1,3 l-3,-1 Z M17,24 l2,-1 l1,2 l-2,1 Z" fill="#d9bb7a"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg></span>
+        <span class="oo-e" id="e-3" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="ひと粒ストーンの絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#dde6ee"/><path d="M20,20 L25,26 L20,32 L15,26 Z" fill="#ffffff" stroke="#7f95a6" stroke-width="1"/><path d="M15,26 H25 M20,20 L18,26 L20,32 L22,26 Z" fill="none" stroke="#7f95a6" stroke-width=".7"/><path d="M13,9 Q16,6 20,6" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg></span>
+        <span class="oo-e" id="e-4" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="シェルのきらめきの絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#e9e2f1"/><path d="M12,12 l6,-3 l3,5 l-5,4 Z" fill="#bfe3df"/><path d="M22,17 l6,1 l-1,7 l-6,-2 Z" fill="#f4d3e6"/><path d="M12,23 l6,2 l-2,6 l-5,-2 Z" fill="#cfdcf4"/><path d="M21,28 l5,1 l-2,5 l-4,-2 Z" fill="#bfe3df"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg></span>
+        <span class="oo-e" id="e-5" hidden><svg class="dai" viewBox="0,0,40,40" role="img" aria-label="パールラインの絵" xmlns="http://www.w3.org/2000/svg"><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="#f8efe9"/><circle cx="20" cy="8" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="14" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="20" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="26" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><circle cx="20" cy="32" r="2.2" fill="#ffffff" stroke="#c9b3ad" stroke-width=".8"/><path d="M8,38 V16 Q8,3 20,3 Q32,3 32,16 V38 Z" fill="none" stroke="#b79a93" stroke-width="1.2"/></svg></span>
+      </div>
+      <div class="naka">
+        <b id="d-na">パールの小花</b>
+        <span class="han" id="d-han">材料そろっています</span>
+        <ul><li id="li-0"><span id="li-na-0"></span><span id="li-su-0"></span></li><li id="li-1"><span id="li-na-1"></span><span id="li-su-1"></span></li></ul>
+      </div>
+    </div>
+
+    <div class="shita">
+      <p class="kazu">いま作れる<b id="kazu"></b></p>
+      <button type="button" class="osu koi" id="hajimeru">これで始める</button>
+      <button type="button" class="osu" data-go="パーツの残り">残りを直す</button>
+    </div>
+  </section>
+
+  <section data-screen="パーツの残り" hidden>
+    <div class="ue">
+      <div class="fuda"><h1>パーツの残り</h1><small>ATELIER MIO</small></div>
+    </div>
+    <div class="kaku">
+      <div class="setsu"><b>引き出しの残りを、ここで直します</b><span aria-live="polite" id="nokori-kazu"></span></div>
+      <div class="row"><span><b>小粒パール</b><small>残り <strong id="nokori-1"></strong>粒</small></span><button type="button" class="pm" id="hiku-1" aria-label="小粒パールを1つ減らす">−</button><button type="button" class="pm" id="tasu-1" aria-label="小粒パールを1つ増やす">＋</button></div>
+      <div class="row"><span><b>金のブリオン</b><small>残り <strong id="nokori-2"></strong>粒</small></span><button type="button" class="pm" id="hiku-2" aria-label="金のブリオンを1つ減らす">−</button><button type="button" class="pm" id="tasu-2" aria-label="金のブリオンを1つ増やす">＋</button></div>
+      <div class="row"><span><b>金箔</b><small>残り <strong id="nokori-3"></strong>枚</small></span><button type="button" class="pm" id="hiku-3" aria-label="金箔を1つ減らす">−</button><button type="button" class="pm" id="tasu-3" aria-label="金箔を1つ増やす">＋</button></div>
+      <div class="row"><span><b>クリアストーン</b><small>残り <strong id="nokori-4"></strong>粒</small></span><button type="button" class="pm" id="hiku-4" aria-label="クリアストーンを1つ減らす">−</button><button type="button" class="pm" id="tasu-4" aria-label="クリアストーンを1つ増やす">＋</button></div>
+      <div class="row"><span><b>シェル</b><small>残り <strong id="nokori-5"></strong>片</small></span><button type="button" class="pm" id="hiku-5" aria-label="シェルを1つ減らす">−</button><button type="button" class="pm" id="tasu-5" aria-label="シェルを1つ増やす">＋</button></div>
+      <div class="shita">
+        <button type="button" class="osu koi" data-go="いま作れるデザイン">デザインの画面へ戻る</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* デザインと、使うパーツの数（仮の値） */
+  var DESIGN = [
+    { ban: 1, na: 'パールの小花', tsukau: [[1, 10], [2, 5]] },
+    { ban: 2, na: '金箔フレンチ', tsukau: [[3, 2]] },
+    { ban: 3, na: 'ひと粒ストーン', tsukau: [[4, 2]] },
+    { ban: 4, na: 'シェルのきらめき', tsukau: [[5, 6]] },
+    { ban: 5, na: 'パールライン', tsukau: [[1, 30]] }
+  ];
+  /* 引き出しのパーツの残り（仮の値） */
+  var PARTS = [
+    { ban: 1, na: '小粒パール', tani: '粒', nokori: 24 },
+    { ban: 2, na: '金のブリオン', tani: '粒', nokori: 40 },
+    { ban: 3, na: '金箔', tani: '枚', nokori: 6 },
+    { ban: 4, na: 'クリアストーン', tani: '粒', nokori: 3 },
+    { ban: 5, na: 'シェル', tani: '片', nokori: 2 }
+  ];
+  var ZENBU = false;
+  var ERABI = 1;
+  function el(id) { return document.getElementById(id); }
+  function parts(ban) { return PARTS[ban - 1]; }
+  function design(ban) { return DESIGN[ban - 1]; }
+  function tsukureru(d) {
+    for (var i = 0; i < d.tsukau.length; i++) { if (parts(d.tsukau[i][0]).nokori < d.tsukau[i][1]) { return false; } }
+    return true;
+  }
+  function kaku() {
+    var kazu = 0;
+    var saisho = 0;
+    for (var i = 0; i < DESIGN.length; i++) {
+      if (tsukureru(DESIGN[i])) { kazu++; if (!saisho) { saisho = DESIGN[i].ban; } }
+    }
+    /* 作れるものだけを並べている時に、選んだデザインが作れなくなったら、作れる最初の物へ移す */
+    if (!ZENBU && !tsukureru(design(ERABI)) && saisho) { ERABI = saisho; }
+    for (var j = 0; j < DESIGN.length; j++) {
+      var d = DESIGN[j];
+      var ok = tsukureru(d);
+      var c = el('chip-' + d.ban);
+      c.hidden = !ZENBU && !ok && d.ban !== ERABI;
+      c.className = ok ? 'chip' : 'chip usui';
+      c.setAttribute('aria-pressed', d.ban === ERABI ? 'true' : 'false');
+      c.setAttribute('aria-label', d.na + (ok ? ' 材料そろっています' : ' パーツが足りません'));
+      el('fusoku-' + d.ban).hidden = ok;
+      el('e-' + d.ban).hidden = d.ban !== ERABI;
+    }
+    el('kr-0').setAttribute('aria-pressed', ZENBU ? 'false' : 'true');
+    el('kr-1').setAttribute('aria-pressed', ZENBU ? 'true' : 'false');
+    var s = design(ERABI);
+    var sok = tsukureru(s);
+    el('d-na').textContent = s.na;
+    el('d-han').textContent = sok ? '材料そろっています' : 'パーツが足りません';
+    el('d-han').className = sok ? 'han' : 'han tarinai';
+    for (var k = 0; k < 2; k++) {
+      var t = s.tsukau[k];
+      el('li-' + k).hidden = !t;
+      if (t) {
+        var p = parts(t[0]);
+        el('li-na-' + k).textContent = p.na;
+        el('li-su-' + k).textContent = '使う' + t[1] + p.tani + '・残り' + p.nokori + p.tani;
+        el('li-' + k).className = p.nokori < t[1] ? 'aka' : '';
+      }
+    }
+    el('hajimeru').disabled = !sok;
+    el('hajimeru').textContent = sok ? 'これで始める' : 'パーツが足りません';
+    el('kazu').textContent = kazu + '種類';
+    el('nokori-kazu').textContent = 'いま作れるデザイン ' + kazu + '種類';
+    for (var n = 0; n < PARTS.length; n++) { el('nokori-' + PARTS[n].ban).textContent = PARTS[n].nokori; }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      var sc = document.querySelectorAll('[data-screen]');
+      for (var i = 0; i < sc.length; i++) { sc[i].hidden = sc[i].getAttribute('data-screen') !== g.getAttribute('data-go'); }
+      window.scrollTo(0, 0);
+      return;
+    }
+    var kr = e.target.closest('.kr');
+    if (kr) { ZENBU = kr.id === 'kr-1'; kaku(); return; }
+    var c = e.target.closest('.chip');
+    if (c) { ERABI = +c.id.split('-')[1]; kaku(); return; }
+    var pm = e.target.closest('.pm');
+    if (pm) {
+      var p = parts(+pm.id.split('-')[1]);
+      if (pm.id.indexOf('tasu') === 0) { if (p.nokori < 99) { p.nokori++; } } else if (p.nokori > 0) { p.nokori--; }
+      kaku();
+      return;
+    }
+    if (e.target.closest('#hajimeru')) {
+      var s = design(ERABI);
+      if (!tsukureru(s)) { return; }
+      for (var k = 0; k < s.tsukau.length; k++) { parts(s.tsukau[k][0]).nokori -= s.tsukau[k][1]; }
+      kaku();
+    }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

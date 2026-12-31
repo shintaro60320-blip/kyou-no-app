@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 あおば録音室 採用テイクの引継ぎ表（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：録音テープの箱の生成り・調整卓の墨色・メーターの琥珀・録音ランプの赤・真ちゅうの金（設計書 §5.1） */
+    --bg: #f4efe6;
+    --men: #fffdf8;
+    --ink: #23262b;
+    --sub-ink: #5a5448;
+    --sumi: #23262b;
+    --sumi-usu: #33373e;
+    --kohaku: #f0b24a;
+    --kohaku-ink: #7a4d00;
+    --aka: #b3261e;
+    --nami: #8d939c;
+    --usu-ji: #d6d1c6;
+    --gold: #b08d57;
+    --gold-ink: #6a4f22;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p { margin: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #17191c; color: #f4efe6;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：録音テープの箱のラベル。右にオープンリール */
+  .hako { position: relative; display: flex; align-items: center; gap: 8px; min-height: 80px; padding: 6px 104px 6px 14px; background: var(--men);
+    border-bottom: 1px solid var(--gold); box-shadow: 0 1px 2px rgba(60, 45, 20, .16), 0 8px 16px rgba(60, 45, 20, .10); overflow: hidden; }
+  .hako small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .2em; color: var(--gold-ink); }
+  .hako h1 { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 26px; letter-spacing: .02em; white-space: nowrap; }
+  .kyoku { display: inline-block; margin-top: 3px; padding: 0 8px; border-left: 4px solid var(--aka); font-size: 13px; line-height: 20px; color: var(--sub-ink); }
+  .kyoku b { font-family: var(--serif); font-size: 15px; color: var(--ink); }
+  .reel { position: absolute; right: -14px; top: -8px; width: 122px; height: 100px; }
+
+  /* 主役：テイクごとの波形の帯。使うところだけ琥珀に光る */
+  .midashi { display: flex; align-items: center; gap: 8px; margin: 7px 14px 3px; }
+  .midashi h2 { font-family: var(--serif); font-size: 15px; line-height: 20px; }
+  .midashi span { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .lamp { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--aka); box-shadow: 0 0 0 3px rgba(179, 38, 30, .18); }
+  .lamp.kie { background: var(--nami); box-shadow: 0 0 0 3px rgba(141, 147, 156, .2); }
+  .obi { margin: 0 12px 6px; padding: 5px 8px 5px 10px; border-radius: 10px; background: var(--sumi); color: #f4efe6;
+    box-shadow: 0 1px 2px rgba(20, 22, 26, .3), 0 8px 16px rgba(20, 22, 26, .18); }
+  .obi.horyu { background: var(--sumi-usu); }
+  .ue { display: flex; align-items: center; gap: 8px; }
+  .fuda { flex: none; padding: 0 8px; border-radius: 3px; background: var(--bg); color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 26px;
+    border-bottom: 2px solid var(--gold); }
+  .tokoro { flex: 1; min-width: 0; font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 22px; white-space: nowrap; }
+  .kae { flex: none; appearance: none; cursor: pointer; min-width: 84px; min-height: 44px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--usu-ji); background: transparent; color: #f4efe6;
+    font-weight: 700; font-size: 13px; line-height: 16px; }
+  .nami { display: flex; align-items: center; gap: 2px; height: 24px; margin: 1px 0 2px; }
+  .nami span { flex: 1; min-width: 2px; height: 4px; border-radius: 1px; background: var(--nami); }
+  .nami span.on { background: var(--kohaku); }
+  .obi.horyu .nami span.on { background: var(--usu-ji); }
+  .nami span.t1 { height: 6px; }
+  .nami span.t2 { height: 8px; }
+  .nami span.t3 { height: 10px; }
+  .nami span.t4 { height: 12px; }
+  .nami span.t5 { height: 14px; }
+  .nami span.t6 { height: 16px; }
+  .nami span.t7 { height: 18px; }
+  .nami span.t8 { height: 20px; }
+  .nami span.t9 { height: 22px; }
+  .nami span.t10 { height: 24px; }
+  .shita-ji { display: flex; align-items: baseline; gap: 6px; font-size: 12px; line-height: 18px; color: var(--usu-ji); white-space: nowrap; }
+  .shita-ji b { font-family: var(--serif); font-size: 15px; color: var(--kohaku); }
+  .obi.horyu .shita-ji b { color: #f4efe6; }
+  .shita-ji em { font-style: normal; margin-left: auto; padding-left: 6px; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 下：ボタン */
+  .shita { display: flex; align-items: center; gap: 10px; padding: 2px 12px 8px; }
+  .kazu { flex: none; width: 96px; font-size: 12px; line-height: 17px; color: var(--sub-ink); text-align: center; }
+  .kazu b { display: block; font-family: var(--serif); font-size: 18px; line-height: 22px; color: var(--ink); }
+  .osu { flex: 1; appearance: none; cursor: pointer; min-height: 46px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--aka); background: var(--aka); color: #ffffff;
+    font-family: var(--serif); font-weight: 700; font-size: 16px; letter-spacing: .04em; box-shadow: 0 1px 0 #d2564e inset, 0 6px 14px rgba(120, 25, 20, .28); }
+  .osu.usui { background: var(--men); color: var(--ink); border-color: var(--ink); box-shadow: none; }
+  .osu:disabled { border-color: #bdb7aa; background: #e4dfd4; color: var(--sub-ink); box-shadow: none; cursor: default; }
+
+  /* 2枚目：テイクを入れる */
+  .ue2 { padding: 10px 14px 9px; background: var(--sumi); color: #f4efe6; border-bottom: 3px solid var(--gold); box-shadow: 0 8px 18px rgba(20, 22, 26, .26); }
+  .ue2 small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .2em; color: #dcc59a; }
+  .ue2 h1 { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 28px; }
+  .kaku { padding: 12px 12px 22px; }
+  .waku { margin-bottom: 10px; padding: 9px 12px 11px; border-radius: 10px; background: var(--men);
+    box-shadow: 0 1px 2px rgba(60, 45, 20, .14), 0 6px 14px rgba(60, 45, 20, .08); }
+  .waku h2 { font-family: var(--serif); font-size: 16px; line-height: 24px; margin-bottom: 6px; }
+  .erabu { display: flex; flex-wrap: wrap; gap: 8px; }
+  .er { appearance: none; cursor: pointer; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #b4ad9f; background: var(--men); color: var(--ink); font-size: 14px; }
+  .er[aria-pressed="true"] { border-color: var(--sumi); background: var(--sumi); color: #f4efe6; font-weight: 700; }
+  .hi { display: flex; align-items: center; gap: 12px; }
+  .hi b { flex: 1; font-family: var(--serif); font-size: 21px; line-height: 30px; text-align: center; }
+  .pm { flex: none; appearance: none; cursor: pointer; width: 46px; height: 46px; border-radius: 8px; border: 1px solid var(--ink); background: var(--men); color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1; }
+  .chui { font-size: 13px; line-height: 20px; color: var(--sub-ink); margin: 0 2px 8px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="テイク一覧">
+    <div class="hako">
+      <div>
+        <small>AOBA RECORDING</small>
+        <h1>採用テイクの引継ぎ表</h1>
+        <p class="kyoku">曲 <b>春の坂道</b>　歌の収録</p>
+      </div>
+      <svg class="reel" viewBox="0,0,244,200" role="img" aria-label="録音テープのリールの絵" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="150" width="232" height="44" rx="8" fill="#23262b"/>
+        <rect x="20" y="162" width="60" height="20" rx="3" fill="#33373e" stroke="#b08d57" stroke-width="2"/>
+        <rect x="26" y="168" width="34" height="8" rx="2" fill="#f0b24a"/>
+        <circle cx="206" cy="172" r="8" fill="#b3261e"/>
+        <circle cx="178" cy="172" r="8" fill="#8d939c"/>
+        <path d="M70,134 L112,158 L132,158 L174,134" fill="none" stroke="#5a3b22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="108" y="152" width="28" height="12" rx="3" fill="#b08d57"/>
+        <circle cx="70" cy="76" r="62" fill="#e9e2d3" stroke="#23262b" stroke-width="4"/>
+        <circle cx="70" cy="76" r="50" fill="#5a3b22"/>
+        <circle cx="70" cy="76" r="24" fill="#e9e2d3" stroke="#b08d57" stroke-width="3"/>
+        <path d="M70,58 V70 M54.4,85 L64.8,79 M85.6,85 L75.2,79" stroke="#23262b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="70" cy="76" r="5" fill="#23262b"/>
+        <circle cx="174" cy="76" r="62" fill="#e9e2d3" stroke="#23262b" stroke-width="4"/>
+        <circle cx="174" cy="76" r="34" fill="#5a3b22"/>
+        <circle cx="174" cy="76" r="24" fill="#e9e2d3" stroke="#b08d57" stroke-width="3"/>
+        <path d="M174,58 V70 M158.4,85 L168.8,79 M189.6,85 L179.2,79" stroke="#23262b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="174" cy="76" r="5" fill="#23262b"/>
+        <path d="M174,22 A54,54,0,0,1,228,76" fill="none" stroke="#b08d57" stroke-width="2"/>
+        <path d="M120,76 A54,54,0,0,1,136,38" fill="none" stroke="#b08d57" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="midashi"><span class="lamp"></span><h2>採用の候補</h2><span id="kazu-sai"></span></div>
+    <div id="narabi-sai">
+      <div class="obi" id="s-0"><div class="ue"><span class="fuda" id="s-no-0"></span><span class="tokoro" id="s-to-0"></span><button type="button" class="kae" id="s-kae-0">保留にする</button></div><div class="nami" id="s-nami-0" aria-hidden="true"></div><p class="shita-ji"><b id="s-kara-0"></b><span id="s-made-0"></span><em id="s-shi-0"></em></p></div>
+      <div class="obi" id="s-1"><div class="ue"><span class="fuda" id="s-no-1"></span><span class="tokoro" id="s-to-1"></span><button type="button" class="kae" id="s-kae-1">保留にする</button></div><div class="nami" id="s-nami-1" aria-hidden="true"></div><p class="shita-ji"><b id="s-kara-1"></b><span id="s-made-1"></span><em id="s-shi-1"></em></p></div>
+      <div class="obi" id="s-2"><div class="ue"><span class="fuda" id="s-no-2"></span><span class="tokoro" id="s-to-2"></span><button type="button" class="kae" id="s-kae-2">保留にする</button></div><div class="nami" id="s-nami-2" aria-hidden="true"></div><p class="shita-ji"><b id="s-kara-2"></b><span id="s-made-2"></span><em id="s-shi-2"></em></p></div>
+      <div class="obi" id="s-3"><div class="ue"><span class="fuda" id="s-no-3"></span><span class="tokoro" id="s-to-3"></span><button type="button" class="kae" id="s-kae-3">保留にする</button></div><div class="nami" id="s-nami-3" aria-hidden="true"></div><p class="shita-ji"><b id="s-kara-3"></b><span id="s-made-3"></span><em id="s-shi-3"></em></p></div>
+    </div>
+    <p class="chui" id="kara-sai" hidden style="margin: 4px 16px 8px;">採用の候補は、まだありません。</p>
+
+    <div class="midashi"><span class="lamp kie"></span><h2>保留</h2><span id="kazu-ho"></span></div>
+    <div id="narabi-ho">
+      <div class="obi horyu" id="h-0"><div class="ue"><span class="fuda" id="h-no-0"></span><span class="tokoro" id="h-to-0"></span><button type="button" class="kae" id="h-kae-0">採用にする</button></div><div class="nami" id="h-nami-0" aria-hidden="true"></div><p class="shita-ji"><b id="h-kara-0"></b><span id="h-made-0"></span><em id="h-shi-0"></em></p></div>
+      <div class="obi horyu" id="h-1"><div class="ue"><span class="fuda" id="h-no-1"></span><span class="tokoro" id="h-to-1"></span><button type="button" class="kae" id="h-kae-1">採用にする</button></div><div class="nami" id="h-nami-1" aria-hidden="true"></div><p class="shita-ji"><b id="h-kara-1"></b><span id="h-made-1"></span><em id="h-shi-1"></em></p></div>
+      <div class="obi horyu" id="h-2"><div class="ue"><span class="fuda" id="h-no-2"></span><span class="tokoro" id="h-to-2"></span><button type="button" class="kae" id="h-kae-2">採用にする</button></div><div class="nami" id="h-nami-2" aria-hidden="true"></div><p class="shita-ji"><b id="h-kara-2"></b><span id="h-made-2"></span><em id="h-shi-2"></em></p></div>
+      <div class="obi horyu" id="h-3"><div class="ue"><span class="fuda" id="h-no-3"></span><span class="tokoro" id="h-to-3"></span><button type="button" class="kae" id="h-kae-3">採用にする</button></div><div class="nami" id="h-nami-3" aria-hidden="true"></div><p class="shita-ji"><b id="h-kara-3"></b><span id="h-made-3"></span><em id="h-shi-3"></em></p></div>
+    </div>
+    <p class="chui" id="kara-ho" hidden style="margin: 4px 16px 8px;">保留のテイクは、ありません。</p>
+
+    <div class="shita">
+      <p class="kazu">この曲のテイク<b id="kazu"></b></p>
+      <button type="button" class="osu" id="ireru" data-go="テイクを入れる">テイクを入れる</button>
+    </div>
+  </section>
+
+  <section data-screen="テイクを入れる" hidden>
+    <div class="ue2"><small>AOBA RECORDING</small><h1>テイクを入れる</h1></div>
+    <div class="kaku">
+      <p class="chui">録り終えたその場で、使うところと指示を入れます。番号は録った順に付きます。</p>
+      <div class="waku">
+        <h2>使うところ　<span id="e-no"></span></h2>
+        <div class="erabu" role="group" aria-label="使うところを選ぶ">
+          <button type="button" class="er to" id="to-0" aria-pressed="true">出だし</button>
+          <button type="button" class="er to" id="to-1" aria-pressed="false">間奏のあと</button>
+          <button type="button" class="er to" id="to-2" aria-pressed="false">終わりの一節</button>
+        </div>
+      </div>
+      <div class="waku">
+        <h2>使い始めの時間</h2>
+        <div class="hi"><button type="button" class="pm" id="hiku" aria-label="時間を5秒早める">−</button><b id="e-kara" aria-live="polite"></b><button type="button" class="pm" id="tasu" aria-label="時間を5秒遅らせる">＋</button></div>
+      </div>
+      <div class="waku">
+        <h2>編集の人への指示</h2>
+        <div class="erabu" role="group" aria-label="指示を選ぶ">
+          <button type="button" class="er shi" id="shi-0" aria-pressed="true">そのまま使う</button>
+          <button type="button" class="er shi" id="shi-1" aria-pressed="false">語尾を短く</button>
+        </div>
+      </div>
+      <div class="waku">
+        <h2>分け方</h2>
+        <div class="erabu" role="group" aria-label="採用か保留かを選ぶ">
+          <button type="button" class="er wa" id="wa-0" aria-pressed="true">採用の候補</button>
+          <button type="button" class="er wa" id="wa-1" aria-pressed="false">保留</button>
+        </div>
+      </div>
+      <div class="shita" style="padding: 4px 0 0;">
+        <button type="button" class="osu usui" data-go="テイク一覧">もどる</button>
+        <button type="button" class="osu" id="oku">表に入れる</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 1曲ぶんのテイク（仮の値）。kara・made＝使うところの始まりと終わり（秒）。zen＝曲の長さ（秒） */
+  var ZEN = 240;
+  var TAKE = [
+    { no: 7, to: '二番のサビ', kara: 72, made: 100, shi: '息つぎを残す', sai: true },
+    { no: 9, to: '最後のサビ', kara: 171, made: 204, shi: '音程を聞き直す', sai: false }
+  ];
+  var TOKORO = ['出だし', '間奏のあと', '終わりの一節'];
+  var SHIJI = ['そのまま使う', '語尾を短く'];
+  var MAX = 4;
+  var BOU = 46;
+  var E_TO = 0;
+  var E_SHI = 0;
+  var E_WA = 0;
+  var E_KARA = 15;
+  var TSUGI = 10;
+  function el(id) { return document.getElementById(id); }
+  function jikan(s) { return s < 60 ? s + '秒' : Math.floor(s / 60) + '分' + (s % 60 < 10 ? '0' : '') + (s % 60) + '秒'; }
+  /* 波形の棒の高さ：テイクの番号から毎回同じ形を作る */
+  function takasa(no, i) {
+    var v = Math.sin(no * 12.9898 + i * 78.233) * 43758.5453;
+    v = v - Math.floor(v);
+    var yama = 0.55 + 0.45 * Math.sin((i / BOU) * 3.14159 * 3 + no);
+    return Math.max(1, Math.min(10, Math.round(1 + v * 6 * yama + 3 * yama)));
+  }
+  function nami(id, t) {
+    var hako = el(id);
+    hako.textContent = '';
+    for (var i = 0; i < BOU; i++) {
+      var b = document.createElement('span');
+      var byou = (i + 0.5) / BOU * ZEN;
+      b.className = 't' + takasa(t.no, i) + (byou >= t.kara && byou <= t.made ? ' on' : '');
+      hako.appendChild(b);
+    }
+  }
+  function wakeru(sai) { return TAKE.filter(function (t) { return t.sai === sai; }); }
+  function narabe(atama, list, botan) {
+    for (var i = 0; i < MAX; i++) {
+      var t = list[i];
+      el(atama + '-' + i).hidden = !t;
+      if (t) {
+        el(atama + '-no-' + i).textContent = 'テイク' + t.no;
+        el(atama + '-to-' + i).textContent = t.to;
+        el(atama + '-kara-' + i).textContent = jikan(t.kara) + 'から';
+        el(atama + '-made-' + i).textContent = jikan(t.made) + 'まで';
+        el(atama + '-shi-' + i).textContent = t.shi;
+        el(atama + '-kae-' + i).setAttribute('aria-label', 'テイク' + t.no + 'を' + botan);
+        nami(atama + '-nami-' + i, t);
+      }
+    }
+  }
+  function kaku() {
+    var sai = wakeru(true);
+    var ho = wakeru(false);
+    narabe('s', sai, '保留にする');
+    narabe('h', ho, '採用にする');
+    el('kara-sai').hidden = sai.length > 0;
+    el('kara-ho').hidden = ho.length > 0;
+    el('kazu-sai').textContent = sai.length + '本';
+    el('kazu-ho').textContent = ho.length + '本';
+    el('kazu').textContent = TAKE.length + '本';
+    el('ireru').disabled = TAKE.length >= MAX;
+    el('ireru').textContent = TAKE.length >= MAX ? '見本はここまでです' : 'テイクを入れる';
+    for (var k = 0; k < TOKORO.length; k++) { el('to-' + k).setAttribute('aria-pressed', k === E_TO ? 'true' : 'false'); }
+    for (var j = 0; j < SHIJI.length; j++) { el('shi-' + j).setAttribute('aria-pressed', j === E_SHI ? 'true' : 'false'); }
+    for (var w = 0; w < 2; w++) { el('wa-' + w).setAttribute('aria-pressed', w === E_WA ? 'true' : 'false'); }
+    el('e-no').textContent = 'テイク' + TSUGI;
+    el('e-kara').textContent = jikan(E_KARA) + 'から';
+  }
+  function utsuru(na) {
+    var sc = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < sc.length; i++) { sc[i].hidden = sc[i].getAttribute('data-screen') !== na; }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { if (!g.disabled) { utsuru(g.getAttribute('data-go')); } return; }
+    var k = e.target.closest('.kae');
+    if (k) {
+      var bu = k.id.split('-');
+      var mono = wakeru(bu[0] === 's')[+bu[2]];
+      if (mono) { mono.sai = !mono.sai; }
+      kaku();
+      return;
+    }
+    var to = e.target.closest('.to');
+    if (to) { E_TO = +to.id.split('-')[1]; kaku(); return; }
+    var shi = e.target.closest('.shi');
+    if (shi) { E_SHI = +shi.id.split('-')[1]; kaku(); return; }
+    var wa = e.target.closest('.wa');
+    if (wa) { E_WA = +wa.id.split('-')[1]; kaku(); return; }
+    if (e.target.closest('#hiku')) { if (E_KARA > 0) { E_KARA -= 5; } kaku(); return; }
+    if (e.target.closest('#tasu')) { if (E_KARA < ZEN - 30) { E_KARA += 5; } kaku(); return; }
+    if (e.target.closest('#oku')) {
+      if (TAKE.length < MAX) {
+        TAKE.push({ no: TSUGI, to: TOKORO[E_TO], kara: E_KARA, made: E_KARA + 25, shi: SHIJI[E_SHI], sai: E_WA === 0 });
+        TSUGI += 1;
+      }
+      kaku();
+      utsuru('テイク一覧');
+    }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 しらゆり会館 相談の要約と次の約束（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：白い百合・薄墨・藤色・生成りの便箋・金の細線（設計書 §5.1） */
+    --bg: #f4f2ee;
+    --men: #ffffff;
+    --ink: #2a2932;
+    --sub-ink: #5a5866;
+    --fuji: #e9e4f2;
+    --fuji-koi: #5b4a86;
+    --sumi: #3a3944;
+    --kami: #fbf8f1;
+    --kei: #ddd5c4;
+    --midori: #3f6a50;
+    --gold: #b39a66;
+    --gold-ink: #66501f;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p, ul { margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  button, input { font: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #2a2932; color: #f4f2ee;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：藤色の面に白い百合 */
+  .men-ue { position: relative; height: 80px; padding: 12px 138px 0 16px; background: var(--fuji); border-bottom: 1px solid var(--gold); overflow: hidden; }
+  .men-ue small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .26em; color: var(--fuji-koi); }
+  .men-ue h1 { margin-top: 3px; font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 26px; letter-spacing: .02em; white-space: nowrap; }
+  .yuri { position: absolute; right: -8px; bottom: -14px; width: 150px; height: auto; }
+
+  /* 相談の方 */
+  .kata { display: flex; align-items: center; gap: 10px; margin: 8px 12px 0; padding: 7px 12px; border-radius: 12px; background: var(--men);
+    box-shadow: 0 1px 2px rgba(50, 45, 70, .12), 0 8px 18px rgba(50, 45, 70, .08); }
+  .kata .na { flex: 1; min-width: 0; }
+  .kata .na b { display: block; font-family: var(--serif); font-size: 19px; line-height: 26px; }
+  .kata .na span { display: block; font-size: 12px; line-height: 17px; color: var(--sub-ink); }
+  .tan { flex: none; padding: 3px 9px; border-radius: 8px; background: var(--fuji); font-size: 12px; line-height: 17px; color: var(--fuji-koi); text-align: center; }
+  .tan b { display: block; font-size: 13px; }
+
+  /* 主役：前に伺ったことを書いた便箋 */
+  .bin { position: relative; margin: 8px 12px 0; padding: 8px 12px 6px 22px; background: var(--kami); border: 1px solid var(--kei); border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(80, 70, 40, .14), 0 10px 20px rgba(80, 70, 40, .10); }
+  .bin::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: var(--gold); }
+  .bin-ue { display: flex; align-items: baseline; justify-content: space-between; }
+  .bin h2 { font-family: var(--serif); font-size: 15px; line-height: 22px; }
+  .bin-ue span { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .gyo { display: flex; align-items: center; gap: 8px; min-height: 44px; border-bottom: 1px solid var(--kei); }
+  .gyo:last-child { border-bottom: 0; }
+  .gyo p { flex: 1; min-width: 0; font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 24px; }
+  .gyo p small { display: block; font-family: var(--font); font-weight: 400; font-size: 12px; line-height: 16px; color: var(--sub-ink); }
+  .kaku { flex: none; appearance: none; cursor: pointer; min-width: 78px; min-height: 40px; padding: 0 6px; border-radius: 20px; border: 1px solid var(--sumi); background: var(--men); color: var(--sumi);
+    font-size: 13px; font-weight: 700; line-height: 16px; }
+  .kaku[aria-pressed="true"] { border-color: var(--midori); background: var(--midori); color: #ffffff; }
+
+  /* 次のお約束：日めくりの札 */
+  .yaku { display: flex; align-items: center; gap: 12px; margin: 8px 12px 0; padding: 8px 12px; border-radius: 12px; background: var(--sumi); color: #ffffff;
+    box-shadow: 0 1px 2px rgba(30, 28, 45, .2), 0 10px 20px rgba(30, 28, 45, .18); }
+  .hime { flex: none; width: 62px; border-radius: 6px; overflow: hidden; background: var(--men); color: var(--ink); text-align: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+  .hime .tsuki { display: block; background: var(--fuji-koi); color: #ffffff; font-size: 12px; line-height: 18px; }
+  .hime b { display: block; font-family: var(--serif); font-size: 26px; line-height: 32px; }
+  .yaku-migi { flex: 1; min-width: 0; }
+  .yaku-migi span { display: block; font-size: 12px; line-height: 17px; letter-spacing: .12em; color: #d9d2ea; }
+  .yaku-migi b { display: block; font-family: var(--serif); font-size: 19px; line-height: 26px; }
+  .yaku-migi small { display: block; font-size: 12px; line-height: 17px; color: #e6e2ee; }
+
+  .shita { display: flex; align-items: center; gap: 10px; padding: 8px 12px 10px; }
+  .sumi-kazu { flex: 1; font-size: 13px; line-height: 19px; color: var(--sub-ink); }
+  .sumi-kazu b { font-family: var(--serif); font-size: 17px; color: var(--ink); }
+  .modoru { flex: none; appearance: none; cursor: pointer; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--fuji-koi); background: var(--men); color: var(--fuji-koi); font-weight: 700; font-size: 14px; }
+
+  /* 1枚目：電話でさがす */
+  .sagasu { margin: 12px 12px 0; }
+  .sagasu label { display: block; font-size: 13px; line-height: 20px; color: var(--sub-ink); margin-bottom: 4px; }
+  .sagasu input { display: block; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #a9a4b8; background: var(--men); font-size: 17px; }
+  .midashi { margin: 12px 14px 4px; font-family: var(--serif); font-size: 15px; line-height: 22px; }
+  .hito { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); min-height: 62px; margin: 0 12px 8px; padding: 8px 12px; text-align: left; appearance: none; cursor: pointer;
+    border-radius: 12px; border: 1px solid var(--kei); background: var(--men); box-shadow: 0 1px 2px rgba(50, 45, 70, .12), 0 6px 14px rgba(50, 45, 70, .07); }
+  .hito .ban { flex: none; width: 54px; padding: 3px 0; border-radius: 6px; background: var(--fuji); color: var(--fuji-koi); font-size: 12px; line-height: 16px; text-align: center; }
+  .hito .ban b { display: block; font-family: var(--serif); font-size: 16px; line-height: 20px; }
+  .hito .na { flex: 1; min-width: 0; }
+  .hito .na b { display: block; font-family: var(--serif); font-size: 17px; line-height: 24px; }
+  .hito .na span { display: block; font-size: 12px; line-height: 17px; color: var(--sub-ink); }
+  .hito .ya { flex: none; font-size: 13px; color: var(--fuji-koi); font-weight: 700; }
+  .nashi { margin: 6px 16px; font-size: 14px; color: var(--sub-ink); }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <section data-screen="電話でさがす">
+    <div class="men-ue"><small>SHIRAYURI HALL</small><h1>電話でさがす</h1><svg class="yuri" viewBox="0,0,170,120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M62,120 C66,96,78,84,96,66" fill="none" stroke="#5f7f68" stroke-width="3" stroke-linecap="round"/><path d="M70,120 C72,104,60,84,50,74" fill="none" stroke="#5f7f68" stroke-width="3" stroke-linecap="round"/><path d="M66,120 C70,100,96,96,128,98" fill="none" stroke="#5f7f68" stroke-width="2.4" stroke-linecap="round"/><path d="M66,104 C46,100,34,106,22,118 C40,118,56,114,66,104 Z" fill="#7d9a82"/><path d="M74,100 C92,104,100,112,104,120 C90,120,78,112,74,100 Z" fill="#6a8a72"/><path d="M128,98 C136,88,150,84,160,88 C154,98,140,102,128,98 Z" fill="#f6f3fa" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C105.3,39.6,120.1,24.7,135.4,21.1 C133.4,36.8,120.1,53,104,56 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C117.5,65.3,123.1,85.6,118.5,100.7 C105.9,91.1,98.5,71.5,104,56 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C89.2,63.1,68.9,57.7,58,46.2 C72.6,40.1,93.4,43.5,104,56 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C118.8,48.9,139.1,54.3,150,65.8 C135.4,71.9,114.6,68.5,104,56 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M109.9,57.2 L139.2,63.5" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M104,56 C102.7,72.4,87.9,87.3,72.6,90.9 C74.6,75.2,87.9,59,104,56 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M100,60.5 L79.9,82.8" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M104,56 C90.5,46.7,84.9,26.4,89.5,11.3 C102.1,20.9,109.5,40.5,104,56 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M102.1,50.3 L92.9,21.8" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M104,56 L107.5,39.4" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="108" cy="37.4" r="2.6" fill="#b9792b"/><path d="M104,56 L120.2,50.7" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="122.1" cy="50.1" r="2.6" fill="#b9792b"/><path d="M104,56 L116.6,67.4" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="118.1" cy="68.7" r="2.6" fill="#b9792b"/><path d="M104,56 L100.5,72.6" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="100" cy="74.6" r="2.6" fill="#b9792b"/><path d="M104,56 L87.8,61.3" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="85.9" cy="61.9" r="2.6" fill="#b9792b"/><path d="M104,56 L91.4,44.6" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="89.9" cy="43.3" r="2.6" fill="#b9792b"/><circle cx="104" cy="56" r="3.2" fill="#a9c09f"/><path d="M46,66 C39.3,55.1,41.8,38.9,49.8,29.5 C55.8,40.4,54.8,56.7,46,66 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M46,66 C58.8,65.6,71.6,75.9,75.7,87.5 C63.3,87.3,49.6,78.3,46,66 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M46,66 C39.9,77.2,24.6,83.2,12.5,80.9 C18.9,70.4,33.6,63,46,66 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M46,66 C52.1,54.8,67.4,48.8,79.5,51.1 C73.1,61.6,58.4,69,46,66 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M50.3,64.1 L71.7,54.6" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M46,66 C52.7,76.9,50.2,93.1,42.2,102.5 C36.2,91.6,37.2,75.3,46,66 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M45.5,70.7 L43.1,93.9" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M46,66 C33.2,66.4,20.4,56.1,16.3,44.5 C28.7,44.7,42.4,53.7,46,66 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M42.2,63.2 L23.3,49.5" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M46,66 L40.6,53.9" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="40" cy="52.5" r="2" fill="#b9792b"/><path d="M46,66 L53.8,55.3" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="54.7" cy="54" r="2" fill="#b9792b"/><path d="M46,66 L59.2,67.4" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="60.7" cy="67.5" r="2" fill="#b9792b"/><path d="M46,66 L51.4,78.1" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="52" cy="79.5" r="2" fill="#b9792b"/><path d="M46,66 L38.2,76.7" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="37.3" cy="78" r="2" fill="#b9792b"/><path d="M46,66 L32.8,64.6" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="31.3" cy="64.5" r="2" fill="#b9792b"/><circle cx="46" cy="66" r="2.5" fill="#a9c09f"/></svg></div>
+    <div class="sagasu">
+      <label for="kotoba">相談番号か、お名前の読みを入れます</label>
+      <input type="search" id="kotoba" autocomplete="off" placeholder="例：やまもと">
+    </div>
+    <h2 class="midashi">事前相談の方</h2>
+    <button type="button" class="hito" id="s-0" data-go="要約と次の連絡"><span class="ban">相談<b>412</b></span><span class="na"><b>山本 さま</b><span>お母さまのこと・担当 佐藤</span></span><span class="ya">ひらく</span></button>
+    <button type="button" class="hito" id="s-1" data-go="要約と次の連絡"><span class="ban">相談<b>398</b></span><span class="na"><b>小川 さま</b><span>ご自身のこと・担当 森</span></span><span class="ya">ひらく</span></button>
+    <button type="button" class="hito" id="s-2" data-go="要約と次の連絡"><span class="ban">相談<b>405</b></span><span class="na"><b>中野 さま</b><span>お父さまのこと・担当 佐藤</span></span><span class="ya">ひらく</span></button>
+    <p class="nashi" id="nashi" hidden>当てはまる方が見つかりません。</p>
+  </section>
+
+  <section data-screen="要約と次の連絡" hidden>
+    <div class="men-ue"><small>SHIRAYURI HALL</small><h1>相談の要約と次の約束</h1><svg class="yuri" viewBox="0,0,170,120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M62,120 C66,96,78,84,96,66" fill="none" stroke="#5f7f68" stroke-width="3" stroke-linecap="round"/><path d="M70,120 C72,104,60,84,50,74" fill="none" stroke="#5f7f68" stroke-width="3" stroke-linecap="round"/><path d="M66,120 C70,100,96,96,128,98" fill="none" stroke="#5f7f68" stroke-width="2.4" stroke-linecap="round"/><path d="M66,104 C46,100,34,106,22,118 C40,118,56,114,66,104 Z" fill="#7d9a82"/><path d="M74,100 C92,104,100,112,104,120 C90,120,78,112,74,100 Z" fill="#6a8a72"/><path d="M128,98 C136,88,150,84,160,88 C154,98,140,102,128,98 Z" fill="#f6f3fa" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C105.3,39.6,120.1,24.7,135.4,21.1 C133.4,36.8,120.1,53,104,56 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C117.5,65.3,123.1,85.6,118.5,100.7 C105.9,91.1,98.5,71.5,104,56 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C89.2,63.1,68.9,57.7,58,46.2 C72.6,40.1,93.4,43.5,104,56 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M104,56 C118.8,48.9,139.1,54.3,150,65.8 C135.4,71.9,114.6,68.5,104,56 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M109.9,57.2 L139.2,63.5" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M104,56 C102.7,72.4,87.9,87.3,72.6,90.9 C74.6,75.2,87.9,59,104,56 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M100,60.5 L79.9,82.8" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M104,56 C90.5,46.7,84.9,26.4,89.5,11.3 C102.1,20.9,109.5,40.5,104,56 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M102.1,50.3 L92.9,21.8" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M104,56 L107.5,39.4" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="108" cy="37.4" r="2.6" fill="#b9792b"/><path d="M104,56 L120.2,50.7" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="122.1" cy="50.1" r="2.6" fill="#b9792b"/><path d="M104,56 L116.6,67.4" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="118.1" cy="68.7" r="2.6" fill="#b9792b"/><path d="M104,56 L100.5,72.6" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="100" cy="74.6" r="2.6" fill="#b9792b"/><path d="M104,56 L87.8,61.3" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="85.9" cy="61.9" r="2.6" fill="#b9792b"/><path d="M104,56 L91.4,44.6" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="89.9" cy="43.3" r="2.6" fill="#b9792b"/><circle cx="104" cy="56" r="3.2" fill="#a9c09f"/><path d="M46,66 C39.3,55.1,41.8,38.9,49.8,29.5 C55.8,40.4,54.8,56.7,46,66 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M46,66 C58.8,65.6,71.6,75.9,75.7,87.5 C63.3,87.3,49.6,78.3,46,66 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M46,66 C39.9,77.2,24.6,83.2,12.5,80.9 C18.9,70.4,33.6,63,46,66 Z" fill="#efebf6" stroke="#b9b1cc" stroke-width="1"/><path d="M46,66 C52.1,54.8,67.4,48.8,79.5,51.1 C73.1,61.6,58.4,69,46,66 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M50.3,64.1 L71.7,54.6" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M46,66 C52.7,76.9,50.2,93.1,42.2,102.5 C36.2,91.6,37.2,75.3,46,66 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M45.5,70.7 L43.1,93.9" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M46,66 C33.2,66.4,20.4,56.1,16.3,44.5 C28.7,44.7,42.4,53.7,46,66 Z" fill="#ffffff" stroke="#b9b1cc" stroke-width="1"/><path d="M42.2,63.2 L23.3,49.5" stroke="#d9d3e6" stroke-width="1" fill="none"/><path d="M46,66 L40.6,53.9" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="40" cy="52.5" r="2" fill="#b9792b"/><path d="M46,66 L53.8,55.3" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="54.7" cy="54" r="2" fill="#b9792b"/><path d="M46,66 L59.2,67.4" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="60.7" cy="67.5" r="2" fill="#b9792b"/><path d="M46,66 L51.4,78.1" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="52" cy="79.5" r="2" fill="#b9792b"/><path d="M46,66 L38.2,76.7" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="37.3" cy="78" r="2" fill="#b9792b"/><path d="M46,66 L32.8,64.6" stroke="#8fa58f" stroke-width="1.2" fill="none"/><circle cx="31.3" cy="64.5" r="2" fill="#b9792b"/><circle cx="46" cy="66" r="2.5" fill="#a9c09f"/></svg></div>
+    <div class="kata">
+      <span class="na"><b id="k-na">山本 さま</b><span id="k-sub">お母さまの事前相談・相談 412</span></span>
+      <span class="tan">担当<b id="k-tan">佐藤</b></span>
+    </div>
+    <div class="bin">
+      <div class="bin-ue"><h2>前に伺ったこと</h2><span id="k-hi">12月25日に伺いました</span></div>
+      <div class="gyo"><p id="g-0">お花は白い百合</p><button type="button" class="kaku" id="c-0" aria-pressed="false">確かめる</button></div>
+      <div class="gyo"><p id="g-1">ご家族だけで静かに</p><button type="button" class="kaku" id="c-1" aria-pressed="false">確かめる</button></div>
+    </div>
+    <div class="yaku">
+      <span class="hime"><span class="tsuki" id="y-tsuki">1月</span><b id="y-hi">12</b></span>
+      <span class="yaku-migi"><span>次のお約束</span><b id="y-toki">午前10時 ご来館</b><small id="y-nani">お見積もりのご説明</small></span>
+    </div>
+    <div class="shita">
+      <p class="sumi-kazu" aria-live="polite">この電話で確かめた <b id="kazu">0</b> / 2</p>
+      <button type="button" class="modoru" data-go="電話でさがす">もどる</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 事前相談の方（仮の値） */
+  var HITO = [
+    { na: '山本 さま', yomi: 'やまもと', ban: '412', dare: 'お母さま', tan: '佐藤', hi: '12月25日', kiita: ['お花は白い百合', 'ご家族だけで静かに'], tsuki: '1月', nichi: '12', toki: '午前10時 ご来館', nani: 'お見積もりのご説明' },
+    { na: '小川 さま', yomi: 'おがわ', ban: '398', dare: 'ご自身', tan: '森', hi: '12月18日', kiita: ['音楽は好きな唱歌', 'お花は季節のもの'], tsuki: '1月', nichi: '8', toki: '午後2時 お電話', nani: 'ご家族へのご説明の日取り' },
+    { na: '中野 さま', yomi: 'なかの', ban: '405', dare: 'お父さま', tan: '佐藤', hi: '12月22日', kiita: ['お花は菊を多めに', 'ご親族は15名ほど'], tsuki: '1月', nichi: '15', toki: '午前11時 ご来館', nani: '会場の下見' }
+  ];
+  var IMA = 0;
+  var SUMI = [false, false];
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var h = HITO[IMA];
+    el('k-na').textContent = h.na;
+    el('k-sub').textContent = h.dare + 'の事前相談・相談 ' + h.ban;
+    el('k-tan').textContent = h.tan;
+    el('k-hi').textContent = h.hi + 'に伺いました';
+    var n = 0;
+    for (var i = 0; i < 2; i++) {
+      el('g-' + i).textContent = h.kiita[i];
+      el('c-' + i).setAttribute('aria-pressed', SUMI[i] ? 'true' : 'false');
+      el('c-' + i).textContent = SUMI[i] ? '確かめた' : '確かめる';
+      el('c-' + i).setAttribute('aria-label', h.kiita[i] + 'を確かめた印');
+      if (SUMI[i]) { n++; }
+    }
+    el('kazu').textContent = n;
+    el('y-tsuki').textContent = h.tsuki;
+    el('y-hi').textContent = h.nichi;
+    el('y-toki').textContent = h.toki;
+    el('y-nani').textContent = h.nani;
+  }
+  function shiboru() {
+    var k = el('kotoba').value.replace(/\s/g, '');
+    var aru = 0;
+    for (var i = 0; i < HITO.length; i++) {
+      var h = HITO[i];
+      var ok = !k || h.yomi.indexOf(k) >= 0 || h.na.indexOf(k) >= 0 || h.ban.indexOf(k) >= 0;
+      el('s-' + i).hidden = !ok;
+      if (ok) { aru++; }
+    }
+    el('nashi').hidden = aru > 0;
+  }
+  function utsuru(na) {
+    var sc = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < sc.length; i++) { sc[i].hidden = sc[i].getAttribute('data-screen') !== na; }
+    window.scrollTo(0, 0);
+  }
+  el('kotoba').addEventListener('input', shiboru);
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) {
+      if (g.classList.contains('hito')) { IMA = +g.id.split('-')[1]; SUMI = [false, false]; kaku(); }
+      utsuru(g.getAttribute('data-go'));
+      return;
+    }
+    var c = e.target.closest('.kaku');
+    if (c) { var i = +c.id.split('-')[1]; SUMI[i] = !SUMI[i]; kaku(); }
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本用 お直し工房いとぐるま お直しの図解票（画面の見本）</title>
+<style>
+  :root {
+    /* 装い：藍の前掛け・生成りの型紙・チャコの赤・巻き尺の黄・真ちゅうの細線（設計書 §5.1） */
+    --bg: #efe9dd;
+    --men: #ffffff;
+    --ink: #232a36;
+    --sub-ink: #56606f;
+    --ai: #223249;
+    --ai-usu: #dfe5ee;
+    --kami: #fbf7ee;
+    --kei: #d8cdb6;
+    --chako: #a83a30;
+    --maki: #ecc94b;
+    --maki-ink: #4a3b06;
+    --midori: #2f6a4c;
+    --gold: #b08d4f;
+    --gold-ink: #66501f;
+    --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "BIZ UDPMincho", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-wrap: break-word; }
+  h1, h2, p, ul, dl, dd, dt { margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; }
+  #mihon-obi { position: sticky; top: 0; z-index: 10; display: block; padding: 6px 16px; background: #1a2130; color: #f4f1ea;
+    font-size: 12px; line-height: 1.6; text-align: center; text-wrap: balance; word-break: auto-phrase; }
+  .haba { max-width: 480px; margin: 0 auto; }
+
+  /* 上の面：藍の面に裁ちばさみと糸巻き。下の縁は巻き尺 */
+  .men-ue { position: relative; height: 70px; padding: 11px 150px 0 16px; background: var(--ai); color: #ffffff; overflow: hidden; }
+  .men-ue small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .24em; color: #cfd8e6; white-space: nowrap; }
+  .men-ue h1 { margin-top: 2px; font-family: var(--serif); font-weight: 700; font-size: 21px; line-height: 30px; letter-spacing: .04em; white-space: nowrap; }
+  .hasami { position: absolute; right: -6px; top: -4px; width: 158px; height: auto; }
+  .makijaku { height: 16px; background: var(--maki); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); overflow: hidden; }
+  .makijaku svg { display: block; width: 480px; height: 14px; }
+
+  /* 主役：品物に添える紙の票 */
+  .hyo { position: relative; margin: 12px 12px 0; padding: 12px 12px 10px; background: var(--kami); border: 1px solid var(--kei); border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(70, 55, 25, .16), 0 12px 22px rgba(70, 55, 25, .12); }
+  .hyo::before { content: ""; position: absolute; inset: 5px; border: 1px dashed var(--gold); border-radius: 3px; pointer-events: none; }
+  .ana { position: absolute; left: 50%; top: -8px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+  .hyo-ue { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px; }
+  .hyo-ue b { font-family: var(--serif); font-size: 16px; line-height: 22px; }
+  .hyo-ue span { font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .naka { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 0 4px; }
+  .uwagi { flex: none; width: 84px; border-radius: 4px; background: var(--men); border: 1px solid var(--kei); }
+  .e { position: relative; }
+  .e > svg { display: block; width: 100%; height: auto; }
+  .in { position: absolute; width: 23%; transform: translate(-50%, -50%); }
+  .in svg { display: block; width: 100%; height: auto; }
+  .in.p0 { left: 11.7%; top: 74.3%; }
+  .in.p1 { left: 88.3%; top: 74.3%; }
+  .in.p2 { left: 50%; top: 90%; }
+  .in.m1 svg { transform: rotate(180deg); }
+  .migi { flex: 1; min-width: 0; }
+  .naosu-gyo { display: flex; align-items: baseline; gap: 10px; margin: 2px 4px 0; padding-bottom: 2px; border-bottom: 2px solid var(--chako); }
+  .naosu-gyo small { flex: none; font-size: 12px; line-height: 16px; letter-spacing: .1em; color: var(--chako); font-weight: 700; }
+  .naosu { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 34px; letter-spacing: .01em; white-space: nowrap; }
+  .meisai { border-top: 1px solid var(--kei); }
+  .meisai div { display: flex; align-items: baseline; gap: 8px; min-height: 34px; padding-top: 5px; border-bottom: 1px solid var(--kei); }
+  .meisai dt { flex: none; width: 48px; font-size: 12px; line-height: 18px; color: var(--sub-ink); }
+  .meisai dd { flex: 1; min-width: 0; font-family: var(--serif); font-weight: 700; font-size: 15px; line-height: 22px; }
+
+  /* 確かめた印：はんこ */
+  .han-gyo { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 0 4px; }
+  .han { flex: none; display: block; width: 86px; padding: 4px 0; border: 2px solid var(--chako); border-radius: 8px; color: var(--chako); text-align: center; transform: rotate(-4deg); background: var(--kami); }
+  .han small { display: block; font-size: 12px; line-height: 15px; }
+  .han b { display: block; font-family: var(--serif); font-size: 15px; line-height: 20px; letter-spacing: .06em; }
+  .nuu { flex: 1; appearance: none; cursor: pointer; min-height: 46px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--ai); background: var(--men); color: var(--ai);
+    font-weight: 700; font-size: 14px; line-height: 18px; box-shadow: 0 1px 2px rgba(30, 40, 60, .14), 0 6px 12px rgba(30, 40, 60, .10); }
+  .nuu[aria-pressed="true"] { border-color: var(--midori); background: var(--midori); color: #ffffff; }
+
+  .shita { display: flex; align-items: center; gap: 10px; padding: 10px 12px 12px; }
+  .soeru { flex: 1; appearance: none; cursor: pointer; min-height: 46px; border-radius: 8px; border: 0; background: var(--ai); color: #ffffff; font-family: var(--serif); font-weight: 700; font-size: 16px; letter-spacing: .06em;
+    box-shadow: 0 1px 2px rgba(20, 30, 50, .3), 0 8px 16px rgba(20, 30, 50, .22); }
+  .modoru { flex: none; appearance: none; cursor: pointer; min-height: 46px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--ai); background: var(--men); color: var(--ai); font-weight: 700; font-size: 14px; }
+  .shirase { margin: 0 14px 10px; font-size: 13px; line-height: 19px; color: var(--sub-ink); }
+
+  /* 1枚目：写真に印を付ける */
+  .midashi { margin: 12px 14px 0; font-family: var(--serif); font-size: 16px; line-height: 24px; }
+  .setsumei { margin: 0 14px; font-size: 13px; line-height: 19px; color: var(--sub-ink); }
+  .shashin { position: relative; width: 190px; margin: 8px auto 0; padding: 6px; background: var(--men); border-radius: 6px; box-shadow: 0 1px 2px rgba(70, 55, 25, .16), 0 10px 20px rgba(70, 55, 25, .12); }
+  .shashin .e > svg { background: #f3efe6; border-radius: 3px; }
+  .basho { display: flex; gap: 8px; margin: 10px 12px 0; }
+  .basho button, .muki button { flex: 1; appearance: none; cursor: pointer; min-height: 44px; border-radius: 22px; border: 1px solid var(--ai); background: var(--men); color: var(--ai); font-weight: 700; font-size: 15px; }
+  .basho button[aria-pressed="true"] { background: var(--ai); color: #ffffff; }
+  .muki { display: flex; gap: 8px; margin: 8px 12px 0; }
+  .muki button { border-radius: 8px; border-color: var(--chako); color: var(--chako); }
+  .muki button[aria-pressed="true"] { background: var(--chako); color: #ffffff; }
+  .sunpo { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 12px 0; }
+  .sunpo button { appearance: none; cursor: pointer; width: 48px; height: 44px; border-radius: 8px; border: 1px solid var(--kei); background: var(--men); font-size: 22px; font-weight: 700; line-height: 1; }
+  .sunpo b { min-width: 110px; text-align: center; font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 30px; }
+</style>
+</head>
+<body>
+<p id="mihon-obi" role="note">見本です。この見本には保存・送信の機能はありません。名前や数字は仮のものです。</p>
+
+<main class="haba">
+  <header>
+    <div class="men-ue">
+      <small>ATELIER ITOGURUMA</small>
+      <h1>お直しの図解票</h1>
+      <svg class="hasami" viewBox="0,0,170,90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <!-- 糸巻き -->
+        <path d="M22,62 L60,62 L56,70 L26,70 Z" fill="#c9a66b" stroke="#6d5630" stroke-width="1.2"/>
+        <path d="M26,18 L56,18 L60,26 L22,26 Z" fill="#c9a66b" stroke="#6d5630" stroke-width="1.2"/>
+        <path d="M27,26 L55,26 L55,62 L27,62 Z" fill="#b5443a" stroke="#7d2a22" stroke-width="1.2"/>
+        <path d="M27,31 L55,29 M27,36 L55,34 M27,41 L55,39 M27,46 L55,44 M27,51 L55,49 M27,56 L55,54" stroke="#d9837a" stroke-width="1.1" fill="none"/>
+        <path d="M55,40 C72,36,70,58,86,54 C100,50,96,76,120,72" fill="none" stroke="#d9837a" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- 針 -->
+        <path d="M120,72 L158,84" stroke="#e9edf3" stroke-width="2" stroke-linecap="round"/>
+        <path d="M121,71.4 L126,73" stroke="#223249" stroke-width="0.9" stroke-linecap="round"/>
+        <!-- 裁ちばさみ -->
+        <path d="M66,10 L136,40 L132,47 L64,16 Z" fill="#dfe5ec" stroke="#56606f" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M68,52 L136,33 L138,41 L70,58 Z" fill="#c4ccd6" stroke="#56606f" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M70,13 L128,39" stroke="#ffffff" stroke-width="1.2" fill="none"/>
+        <circle cx="129" cy="39.5" r="3.2" fill="#b08d4f" stroke="#66501f" stroke-width="1"/>
+        <path d="M134,36 C146,22,166,22,166,36 C166,48,148,50,138,42" fill="none" stroke="#1a2130" stroke-width="6" stroke-linecap="round"/>
+        <path d="M134,36 C146,22,166,22,166,36 C166,48,148,50,138,42" fill="none" stroke="#3b4a63" stroke-width="3" stroke-linecap="round"/>
+        <path d="M134,45 C140,62,160,68,166,56 C170,46,152,40,140,44" fill="none" stroke="#1a2130" stroke-width="6" stroke-linecap="round"/>
+        <path d="M134,45 C140,62,160,68,166,56 C170,46,152,40,140,44" fill="none" stroke="#3b4a63" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="makijaku"><svg viewBox="0,0,480,14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4,0 L4,5 M12,0 L12,5 M20,0 L20,5 M28,0 L28,5 M36,0 L36,5 M44,0 L44,5 M52,0 L52,5 M60,0 L60,5 M68,0 L68,5 M76,0 L76,5 M84,0 L84,5 M92,0 L92,5 M100,0 L100,5 M108,0 L108,5 M116,0 L116,5 M124,0 L124,5 M132,0 L132,5 M140,0 L140,5 M148,0 L148,5 M156,0 L156,5 M164,0 L164,5 M172,0 L172,5 M180,0 L180,5 M188,0 L188,5 M196,0 L196,5 M204,0 L204,5 M212,0 L212,5 M220,0 L220,5 M228,0 L228,5 M236,0 L236,5 M244,0 L244,5 M252,0 L252,5 M260,0 L260,5 M268,0 L268,5 M276,0 L276,5 M284,0 L284,5 M292,0 L292,5 M300,0 L300,5 M308,0 L308,5 M316,0 L316,5 M324,0 L324,5 M332,0 L332,5 M340,0 L340,5 M348,0 L348,5 M356,0 L356,5 M364,0 L364,5 M372,0 L372,5 M380,0 L380,5 M388,0 L388,5 M396,0 L396,5 M404,0 L404,5 M412,0 L412,5 M420,0 L420,5 M428,0 L428,5 M436,0 L436,5 M444,0 L444,5 M452,0 L452,5 M460,0 L460,5 M468,0 L468,5 M476,0 L476,5" stroke="#4a3b06" stroke-width="1" fill="none"/><path d="M4,0 L4,10 M44,0 L44,10 M84,0 L84,10 M124,0 L124,10 M164,0 L164,10 M204,0 L204,10 M244,0 L244,10 M284,0 L284,10 M324,0 L324,10 M364,0 L364,10 M404,0 L404,10 M444,0 L444,10" stroke="#4a3b06" stroke-width="1.6" fill="none"/></svg></div>
+  </header>
+
+  <section data-screen="写真に印を付ける" hidden>
+    <h2 class="midashi">直す所をえらびます</h2>
+    <p class="setsumei">場所・向き・寸法をえらぶと、写真に印が付きます。</p>
+    <div class="shashin"><div class="e">
+      <svg viewBox="0,0,120,140" role="img" aria-label="上着の写真の見本。直す所に赤い印" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24,34 L10,44 L6,112 L22,114 L28,62 Z" fill="#8b9099" stroke="#474c56" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M96,34 L110,44 L114,112 L98,114 L92,62 Z" fill="#8b9099" stroke="#474c56" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M38,20 L82,20 L96,34 L92,132 L28,132 L24,34 Z" fill="#9a9fa8" stroke="#474c56" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M46,20 L60,66 L74,20 Z" fill="#ffffff" stroke="#474c56" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M38,20 L46,20 L60,66 L42,46 Z" fill="#7d828c" stroke="#474c56" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M82,20 L74,20 L60,66 L78,46 Z" fill="#7d828c" stroke="#474c56" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M60,66 L60,132" stroke="#474c56" stroke-width="1.2" fill="none"/>
+        <circle cx="64" cy="84" r="2.4" fill="#3a3f49"/><circle cx="64" cy="104" r="2.4" fill="#3a3f49"/>
+        <path d="M34,98 L50,98 M70,98 L86,98 M72,50 L84,50" stroke="#474c56" stroke-width="1.2" fill="none"/>
+      </svg><span class="in p0 m0" id="in-a-0-0" aria-hidden="true"><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p0 m1" id="in-a-0-1" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p1 m0" id="in-a-1-0" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p1 m1" id="in-a-1-1" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p2 m0" id="in-a-2-0" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p2 m1" id="in-a-2-1" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+    </div></div>
+    <div class="basho" role="group" aria-label="直す場所">
+      <button type="button" id="b-0" aria-pressed="true">右袖</button>
+      <button type="button" id="b-1" aria-pressed="false">左袖</button>
+      <button type="button" id="b-2" aria-pressed="false">裾</button>
+    </div>
+    <div class="muki" role="group" aria-label="向き">
+      <button type="button" id="m-0" aria-pressed="true">詰める</button>
+      <button type="button" id="m-1" aria-pressed="false">出す</button>
+    </div>
+    <div class="sunpo">
+      <button type="button" id="heru" aria-label="寸法を減らす">−</button>
+      <b id="sun" aria-live="polite">2センチ</b>
+      <button type="button" id="fueru" aria-label="寸法を増やす">＋</button>
+    </div>
+    <div class="shita">
+      <button type="button" class="soeru" data-go="作業票">作業票にする</button>
+    </div>
+  </section>
+
+  <section data-screen="作業票">
+    <div class="hyo">
+      <span class="ana" aria-hidden="true"></span>
+      <div class="hyo-ue"><b>お預かり 0142 上着</b><span>受付 森</span></div>
+      <div class="naosu-gyo"><small>直す所</small><p class="naosu" id="naosu">右袖 詰める 2センチ</p></div>
+      <div class="naka">
+        <div class="e uwagi"><svg viewBox="0,0,120,140" role="img" aria-label="上着の写真の見本。直す所に赤い印" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24,34 L10,44 L6,112 L22,114 L28,62 Z" fill="#8b9099" stroke="#474c56" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M96,34 L110,44 L114,112 L98,114 L92,62 Z" fill="#8b9099" stroke="#474c56" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M38,20 L82,20 L96,34 L92,132 L28,132 L24,34 Z" fill="#9a9fa8" stroke="#474c56" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M46,20 L60,66 L74,20 Z" fill="#ffffff" stroke="#474c56" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M38,20 L46,20 L60,66 L42,46 Z" fill="#7d828c" stroke="#474c56" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M82,20 L74,20 L60,66 L78,46 Z" fill="#7d828c" stroke="#474c56" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M60,66 L60,132" stroke="#474c56" stroke-width="1.2" fill="none"/>
+          <circle cx="64" cy="84" r="2.4" fill="#3a3f49"/><circle cx="64" cy="104" r="2.4" fill="#3a3f49"/>
+          <path d="M34,98 L50,98 M70,98 L86,98 M72,50 L84,50" stroke="#474c56" stroke-width="1.2" fill="none"/>
+        </svg><span class="in p0 m0" id="in-b-0-0" aria-hidden="true"><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p0 m1" id="in-b-0-1" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p1 m0" id="in-b-1-0" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p1 m1" id="in-b-1-1" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p2 m0" id="in-b-2-0" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span class="in p2 m1" id="in-b-2-1" aria-hidden="true" hidden><svg viewBox="0,0,28,28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="12" fill="none" stroke="#a83a30" stroke-width="2.4"/><path d="M14,23 L14,7" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M9,12 L14,6 L19,12" stroke="#a83a30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div>
+        <div class="migi">
+          <dl class="meisai">
+            <div><dt>仕上げ</dt><dd>まつり縫い</dd></div>
+            <div><dt>希望日</dt><dd>1月8日 午前</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="han-gyo">
+        <span class="han"><small>受けた人</small><b>確認済み</b></span>
+        <button type="button" class="nuu" id="nuu" aria-pressed="false">縫う人も確認する</button>
+      </div>
+    </div>
+    <div class="shita">
+      <button type="button" class="soeru" id="soeru">印刷して品物に添える</button>
+      <button type="button" class="modoru" data-go="写真に印を付ける">直す</button>
+    </div>
+    <p class="shirase" id="shirase" aria-live="polite" hidden>見本では印刷しません。本番では、この票を印刷して品物に添えます。</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 直す場所（仮の値） */
+  var BASHO = [
+    { na: '右袖' },
+    { na: '左袖' },
+    { na: '裾' }
+  ];
+  var MUKI = ['詰める', '出す'];
+  var ima = { basho: 0, muki: 0, sun: 2, nuu: false };
+  function el(id) { return document.getElementById(id); }
+  function kaku() {
+    var b = BASHO[ima.basho];
+    var men = ['a', 'b'];
+    for (var k = 0; k < men.length; k++) {
+      for (var bi = 0; bi < BASHO.length; bi++) {
+        for (var mi = 0; mi < MUKI.length; mi++) { el('in-' + men[k] + '-' + bi + '-' + mi).hidden = !(bi === ima.basho && mi === ima.muki); }
+      }
+    }
+    for (var i = 0; i < BASHO.length; i++) { el('b-' + i).setAttribute('aria-pressed', i === ima.basho ? 'true' : 'false'); }
+    for (var j = 0; j < MUKI.length; j++) { el('m-' + j).setAttribute('aria-pressed', j === ima.muki ? 'true' : 'false'); }
+    el('sun').textContent = ima.sun + 'センチ';
+    el('naosu').textContent = b.na + ' ' + MUKI[ima.muki] + ' ' + ima.sun + 'センチ';
+    el('nuu').setAttribute('aria-pressed', ima.nuu ? 'true' : 'false');
+    el('nuu').textContent = ima.nuu ? '縫う人 確認済み' : '縫う人も確認する';
+  }
+  function utsuru(na) {
+    var sc = document.querySelectorAll('[data-screen]');
+    for (var i = 0; i < sc.length; i++) { sc[i].hidden = sc[i].getAttribute('data-screen') !== na; }
+    el('shirase').hidden = true;
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t) { return; }
+    var go = t.getAttribute('data-go');
+    if (go) { if (go === '写真に印を付ける') { ima.nuu = false; } kaku(); utsuru(go); return; }
+    var id = t.id;
+    if (id.indexOf('b-') === 0) { ima.basho = +id.split('-')[1]; ima.nuu = false; }
+    else if (id.indexOf('m-') === 0) { ima.muki = +id.split('-')[1]; ima.nuu = false; }
+    else if (id === 'heru') { if (ima.sun > 1) { ima.sun--; } }
+    else if (id === 'fueru') { if (ima.sun < 9) { ima.sun++; } }
+    else if (id === 'nuu') { ima.nuu = !ima.nuu; }
+    else if (id === 'soeru') { el('shirase').hidden = false; return; }
+    kaku();
+  });
+  kaku();
+})();
+</script>
+<!-- アプリエの入口 -->
+<nav class="aprie-iriguchi" aria-label="ほかのページへ">
+<style>
+  .aprie-iriguchi { margin: 28px 0 0; padding: 22px 16px 26px; background: #faf9f5; border-top: 1px solid rgba(25,23,19,.13);
+    text-align: center; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+  .aprie-iriguchi p { margin: 0 0 14px; font-size: 13px; color: #5d594f; line-height: 1.7; }
+  .aprie-iriguchi a { display: flex; align-items: center; justify-content: center; max-width: 300px; min-height: 44px; margin: 0 auto 10px;
+    padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-decoration: none; line-height: 1.4; }
+  .aprie-iriguchi .ichiran { color: #2f6b4f; box-shadow: 0 0 0 1px rgba(47,107,79,.4) inset; }
+  .aprie-iriguchi .hp { background: #2f6b4f; color: #fff; margin-bottom: 0; }
+</style>
+<p>アプリエの「今日のアプリ」で紹介した見本です。</p>
+<a class="ichiran" href="../">ほかの見本も見る</a>
+<a class="hp" href="https://urue-app-koubou.web.app/aprie/">アプリエのホームページを見る</a>
+</nav>
+</body>
+</html>
